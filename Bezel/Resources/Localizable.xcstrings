@@ -1,0 +1,7186 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@  %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@  %@"
+          }
+        }
+      }
+    },
+    "%@ %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
+          }
+        }
+      }
+    },
+    "%@ is overdue.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está vencido."
+          }
+        }
+      }
+    },
+    "%@ of %@, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@, %@"
+          }
+        }
+      }
+    },
+    "%@ priority": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prioridad %@"
+          }
+        }
+      }
+    },
+    "%@ years ago": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hace %@ años"
+          }
+        }
+      }
+    },
+    "%@ — %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — %@"
+          }
+        }
+      }
+    },
+    "%@: it can't be negative.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: no puede ser un valor negativo."
+          }
+        }
+      }
+    },
+    "%@: it must be a sensible positive number.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: debe ser un número positivo razonable."
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@"
+          }
+        }
+      }
+    },
+    "%lld %@ attached": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@ adjuntos"
+          }
+        }
+      }
+    },
+    "%lld %@ before": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@ antes"
+          }
+        }
+      }
+    },
+    "%lld month ago": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hace %lld mes"
+          }
+        }
+      }
+    },
+    "%lld months ago": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hace %lld meses"
+          }
+        }
+      }
+    },
+    "%lld need attention": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld requieren atención"
+          }
+        }
+      }
+    },
+    "%lld upcoming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld próximos"
+          }
+        }
+      }
+    },
+    "%lld watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld reloj"
+          }
+        }
+      }
+    },
+    "%lld watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld relojes"
+          }
+        }
+      }
+    },
+    "%lld watches in %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld relojes en %@"
+          }
+        }
+      }
+    },
+    "1-Year Average": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media de 1 año"
+          }
+        }
+      }
+    },
+    "30-Day Average": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media de 30 días"
+          }
+        }
+      }
+    },
+    "90-Day Average": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media de 90 días"
+          }
+        }
+      }
+    },
+    "A best overnight position is suggested once the wrist and at least two resting positions each have 12 hours of data.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se sugerirá la mejor posición nocturna cuando la muñeca y al menos dos posiciones de reposo tengan 12 horas de datos cada una."
+          }
+        }
+      }
+    },
+    "A measurement can't be taken in the future. Check the clock on this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una medición no puede tener fecha futura. Comprueba el reloj de este Mac."
+          }
+        }
+      }
+    },
+    "A printable list of the watches you own with photos, purchase prices and estimated values. Handy for insurers or advisors.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una lista imprimible de los relojes que tienes, con fotos, precios de compra y valores estimados. Útil para aseguradoras o asesores."
+          }
+        }
+      }
+    },
+    "A rate needs at least two measurements.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una marcha necesita al menos dos mediciones."
+          }
+        }
+      }
+    },
+    "A readable JSON copy of everything. Spreadsheet exports are in Reports.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia legible en JSON de todo. Las exportaciones a hoja de cálculo están en Informes."
+          }
+        }
+      }
+    },
+    "A repeating reminder is rescheduled from this service date.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un recordatorio periódico se reprograma a partir de la fecha de esta revisión."
+          }
+        }
+      }
+    },
+    "A service record is for work already done. To plan future work, add a reminder instead.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un registro de servicio es para trabajo ya hecho. Para planificar trabajo futuro, añade un recordatorio."
+          }
+        }
+      }
+    },
+    "A session needs at least one measurement. Cancel it instead if you don't want to keep it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una sesión necesita al menos una medición. Si no quieres conservarla, cancélala."
+          }
+        }
+      }
+    },
+    "A valuation can't be dated in the future.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una valoración no puede tener fecha futura."
+          }
+        }
+      }
+    },
+    "Accessories": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesorios"
+          }
+        }
+      }
+    },
+    "Accuracy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisión"
+          }
+        }
+      }
+    },
+    "Accuracy and Care": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisión y cuidado"
+          }
+        }
+      }
+    },
+    "Accuracy figures use only timing sessions with medium or high confidence.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las cifras de precisión usan solo sesiones de medición con confianza media o alta."
+          }
+        }
+      }
+    },
+    "Accuracy is stable across measurements.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La precisión es estable entre mediciones."
+          }
+        }
+      }
+    },
+    "Accuracy is within ±%lld s/day. Last measured: %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La precisión está dentro de ±%lld s/día. Última medición: %@."
+          }
+        }
+      }
+    },
+    "Acquisitions by Year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adquisiciones por año"
+          }
+        }
+      }
+    },
+    "Acquisitions by year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adquisiciones por año"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        }
+      }
+    },
+    "Add Dream Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir reloj deseado"
+          }
+        }
+      }
+    },
+    "Add Dream Watch…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir reloj deseado…"
+          }
+        }
+      }
+    },
+    "Add Measurement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir medición"
+          }
+        }
+      }
+    },
+    "Add Photos…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir fotos…"
+          }
+        }
+      }
+    },
+    "Add Reminder…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir recordatorio…"
+          }
+        }
+      }
+    },
+    "Add Service Record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir registro de servicio"
+          }
+        }
+      }
+    },
+    "Add Service Record…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir registro de servicio…"
+          }
+        }
+      }
+    },
+    "Add Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir reloj"
+          }
+        }
+      }
+    },
+    "Add a note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir una nota"
+          }
+        }
+      }
+    },
+    "Add a reminder to track one": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un recordatorio para hacer seguimiento"
+          }
+        }
+      }
+    },
+    "Add a watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir un reloj"
+          }
+        }
+      }
+    },
+    "Add watches from a CSV file. Columns are matched by name (Brand, Model, Reference, Year, Purchase Price…); you'll see a preview first.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade relojes desde un archivo CSV. Las columnas se reconocen por su nombre (Marca, Modelo, Referencia, Año, Precio de compra…); primero verás una vista previa."
+          }
+        }
+      }
+    },
+    "Added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido"
+          }
+        }
+      }
+    },
+    "Added to collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido a la colección"
+          }
+        }
+      }
+    },
+    "Alert on a material change": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar ante un cambio importante"
+          }
+        }
+      }
+    },
+    "Alert when the value reaches my target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar cuando el valor alcance mi objetivo"
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos"
+          }
+        }
+      }
+    },
+    "Alerts are checked each time you record a new value for a dream watch. This app doesn't watch the market by itself: no market-data service is connected.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los avisos se comprueban cada vez que registras un valor nuevo de un reloj deseado. La app no vigila el mercado por sí sola: no hay ningún servicio de datos de mercado conectado."
+          }
+        }
+      }
+    },
+    "Alerts are checked each time you record a new value for this watch. This app doesn't watch the market by itself: no market-data service is connected.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los avisos se comprueban cada vez que registras un valor nuevo de este reloj. La app no vigila el mercado por sí sola: no hay ningún servicio de datos de mercado conectado."
+          }
+        }
+      }
+    },
+    "All Time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo el tiempo"
+          }
+        }
+      }
+    },
+    "All Types": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los tipos"
+          }
+        }
+      }
+    },
+    "All time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo el tiempo"
+          }
+        }
+      }
+    },
+    "Allow Notifications": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir notificaciones"
+          }
+        }
+      }
+    },
+    "Already in your collection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya está en tu colección."
+          }
+        }
+      }
+    },
+    "An estimate from your own data, not regulation advice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una estimación a partir de tus propios datos, no un consejo de regulación."
+          }
+        }
+      }
+    },
+    "Analysis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apariencia"
+          }
+        }
+      }
+    },
+    "Archive": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivar"
+          }
+        }
+      }
+    },
+    "Archive Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivar reloj"
+          }
+        }
+      }
+    },
+    "Archived": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivado"
+          }
+        }
+      }
+    },
+    "Archived and sold watches are kept here for your records.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los relojes archivados y vendidos se guardan aquí como parte de tu historial."
+          }
+        }
+      }
+    },
+    "Attach Files…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjuntar archivos…"
+          }
+        }
+      }
+    },
+    "Attach as": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjuntar como"
+          }
+        }
+      }
+    },
+    "Attention": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atención"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático"
+          }
+        }
+      }
+    },
+    "Average Watch Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor medio por reloj"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad"
+          }
+        }
+      }
+    },
+    "Base": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base"
+          }
+        }
+      }
+    },
+    "Basic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Básico"
+          }
+        }
+      }
+    },
+    "Battery Replacement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio de pila"
+          }
+        }
+      }
+    },
+    "Best Overnight Position: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor posición nocturna: %@"
+          }
+        }
+      }
+    },
+    "Box": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caja"
+          }
+        }
+      }
+    },
+    "Bracelet Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio del brazalete"
+          }
+        }
+      }
+    },
+    "Bracelet or Strap": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brazalete o correa"
+          }
+        }
+      }
+    },
+    "Bracelet polished": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brazalete pulido"
+          }
+        }
+      }
+    },
+    "Brand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca"
+          }
+        }
+      }
+    },
+    "Bring In Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traer datos"
+          }
+        }
+      }
+    },
+    "Build the collection you want next. Track what each watch is worth and the price you're waiting for.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Construye la colección que quieres a continuación. Sigue lo que vale cada reloj y el precio que esperas."
+          }
+        }
+      }
+    },
+    "By Brand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por marca"
+          }
+        }
+      }
+    },
+    "By Movement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por movimiento"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cancel Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar sesión"
+          }
+        }
+      }
+    },
+    "Cancel Session…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar sesión…"
+          }
+        }
+      }
+    },
+    "Cancel this session?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cancelar esta sesión?"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelada"
+          }
+        }
+      }
+    },
+    "Cancel…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar…"
+          }
+        }
+      }
+    },
+    "Captured at %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrado a las %@"
+          }
+        }
+      }
+    },
+    "Case Diameter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diámetro de la caja"
+          }
+        }
+      }
+    },
+    "Case Diameter (mm)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diámetro de la caja (mm)"
+          }
+        }
+      }
+    },
+    "Case Material": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Material de la caja"
+          }
+        }
+      }
+    },
+    "Case polished": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caja pulida"
+          }
+        }
+      }
+    },
+    "Certificate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificado"
+          }
+        }
+      }
+    },
+    "Change Since Added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio desde que se añadió"
+          }
+        }
+      }
+    },
+    "Change of %@%% or more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio del %@%% o más"
+          }
+        }
+      }
+    },
+    "Change since added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio desde que se añadió"
+          }
+        }
+      }
+    },
+    "Choose Photo…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir foto…"
+          }
+        }
+      }
+    },
+    "Choose a Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un reloj"
+          }
+        }
+      }
+    },
+    "Choose a watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un reloj"
+          }
+        }
+      }
+    },
+    "Choose which watches to show": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige qué relojes mostrar"
+          }
+        }
+      }
+    },
+    "Bezel Help": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda de Bezel"
+          }
+        }
+      }
+    },
+    "Bezel · Estimated values are your own estimates, not appraisals.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezel · Los valores estimados son tus propias estimaciones, no tasaciones."
+          }
+        }
+      }
+    },
+    "BezelPreviewDocuments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BezelPreviewDocuments"
+          }
+        }
+      }
+    },
+    "BezelPreviewImages": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BezelPreviewImages"
+          }
+        }
+      }
+    },
+    "Closest to Target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más cerca del objetivo"
+          }
+        }
+      }
+    },
+    "Collapses section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrae la sección"
+          }
+        }
+      }
+    },
+    "Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección"
+          }
+        }
+      }
+    },
+    "Collection Report": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de la colección"
+          }
+        }
+      }
+    },
+    "Collection Report (PDF)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de la colección (PDF)"
+          }
+        }
+      }
+    },
+    "Collection Summary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen de la colección"
+          }
+        }
+      }
+    },
+    "Completed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completada"
+          }
+        }
+      }
+    },
+    "Composition": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Composición"
+          }
+        }
+      }
+    },
+    "Confidence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza"
+          }
+        }
+      }
+    },
+    "Consistency": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consistencia"
+          }
+        }
+      }
+    },
+    "Cost": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coste"
+          }
+        }
+      }
+    },
+    "Cost per Wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coste por uso"
+          }
+        }
+      }
+    },
+    "Couldn't Export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar"
+          }
+        }
+      }
+    },
+    "Couldn't Save": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar"
+          }
+        }
+      }
+    },
+    "Couldn't Update": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar"
+          }
+        }
+      }
+    },
+    "Couldn't Update Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la foto"
+          }
+        }
+      }
+    },
+    "Couldn't Update Photos": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron actualizar las fotos"
+          }
+        }
+      }
+    },
+    "Couldn't Update Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la sesión"
+          }
+        }
+      }
+    },
+    "Couldn't Update Valuations": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron actualizar las valoraciones"
+          }
+        }
+      }
+    },
+    "Couldn't Update Wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar el uso"
+          }
+        }
+      }
+    },
+    "Crown Down": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corona abajo"
+          }
+        }
+      }
+    },
+    "Crown Left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corona a la izquierda"
+          }
+        }
+      }
+    },
+    "Crown Right": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corona a la derecha"
+          }
+        }
+      }
+    },
+    "Crown Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corona arriba"
+          }
+        }
+      }
+    },
+    "Currencies are shown separately and are not converted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las monedas se muestran por separado y no se convierten."
+          }
+        }
+      }
+    },
+    "Currency": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moneda"
+          }
+        }
+      }
+    },
+    "Current Rate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcha actual"
+          }
+        }
+      }
+    },
+    "Current Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor actual"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizado"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuro"
+          }
+        }
+      }
+    },
+    "Data & Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos y copia de seguridad"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha"
+          }
+        }
+      }
+    },
+    "Date Added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de alta"
+          }
+        }
+      }
+    },
+    "Day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día"
+          }
+        }
+      }
+    },
+    "Days Worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días de uso"
+          }
+        }
+      }
+    },
+    "Default position": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición por defecto"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete %lld documents?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar %lld documentos?"
+          }
+        }
+      }
+    },
+    "Delete %lld measurements?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar %lld mediciones?"
+          }
+        }
+      }
+    },
+    "Delete Measurement…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar medición…"
+          }
+        }
+      }
+    },
+    "Delete Note…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar nota…"
+          }
+        }
+      }
+    },
+    "Delete Valuation…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar valoración…"
+          }
+        }
+      }
+    },
+    "Delete this document?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este documento?"
+          }
+        }
+      }
+    },
+    "Delete this measurement?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta medición?"
+          }
+        }
+      }
+    },
+    "Delete this note?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta nota?"
+          }
+        }
+      }
+    },
+    "Delete this reminder?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este recordatorio?"
+          }
+        }
+      }
+    },
+    "Delete this service record?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este registro de servicio?"
+          }
+        }
+      }
+    },
+    "Delete this valuation?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta valoración?"
+          }
+        }
+      }
+    },
+    "Delete this watch?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este reloj?"
+          }
+        }
+      }
+    },
+    "Delete…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar…"
+          }
+        }
+      }
+    },
+    "Description": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descripción"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles"
+          }
+        }
+      }
+    },
+    "Dial": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esfera"
+          }
+        }
+      }
+    },
+    "Dial Down": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esfera abajo"
+          }
+        }
+      }
+    },
+    "Dial Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esfera arriba"
+          }
+        }
+      }
+    },
+    "Distance to Target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distancia al objetivo"
+          }
+        }
+      }
+    },
+    "Document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento"
+          }
+        }
+      }
+    },
+    "Document Details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles del documento"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documentos"
+          }
+        }
+      }
+    },
+    "Documents Inventory": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventario de documentos"
+          }
+        }
+      }
+    },
+    "Documents attached to it are kept. This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los documentos adjuntos se conservan. Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        }
+      }
+    },
+    "Double-click a session for its measurements and chart.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz doble clic en una sesión para ver sus mediciones y su gráfico."
+          }
+        }
+      }
+    },
+    "Dream": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deseado"
+          }
+        }
+      }
+    },
+    "Dream Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección deseada"
+          }
+        }
+      }
+    },
+    "Dream watch price alerts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos de precio de relojes deseados"
+          }
+        }
+      }
+    },
+    "Dream watches can't be worn. Move it to My Watches first.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los relojes deseados no se pueden usar. Muévelo primero a Mis relojes."
+          }
+        }
+      }
+    },
+    "Drop image files here, or choose Add Photos. Your photos stay on this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta aquí archivos de imagen o elige Añadir fotos. Tus fotos se quedan en este Mac."
+          }
+        }
+      }
+    },
+    "Due": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
+    "Edit Details…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar detalles…"
+          }
+        }
+      }
+    },
+    "Edit Dream Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar reloj deseado"
+          }
+        }
+      }
+    },
+    "Edit Reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar recordatorio"
+          }
+        }
+      }
+    },
+    "Edit Service Record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar registro de servicio"
+          }
+        }
+      }
+    },
+    "Edit Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar reloj"
+          }
+        }
+      }
+    },
+    "Edit this watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar este reloj"
+          }
+        }
+      }
+    },
+    "Edit…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar…"
+          }
+        }
+      }
+    },
+    "Elapsed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcurrido"
+          }
+        }
+      }
+    },
+    "End Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminar sesión"
+          }
+        }
+      }
+    },
+    "End time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de fin"
+          }
+        }
+      }
+    },
+    "Ended": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminada"
+          }
+        }
+      }
+    },
+    "Enter a brand and a model.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una marca y un modelo."
+          }
+        }
+      }
+    },
+    "Enter a production year between 1800 and next year, or leave it empty.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un año de producción entre 1800 y el año que viene, o déjalo vacío."
+          }
+        }
+      }
+    },
+    "Enter a target price greater than zero, or leave it empty.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un precio objetivo mayor que cero, o déjalo vacío."
+          }
+        }
+      }
+    },
+    "Enter a value greater than zero.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un valor mayor que cero."
+          }
+        }
+      }
+    },
+    "Enter an estimated value greater than zero, or leave it empty.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce un valor estimado mayor que cero, o déjalo vacío."
+          }
+        }
+      }
+    },
+    "Entered manually": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introducido manualmente"
+          }
+        }
+      }
+    },
+    "Entered manually (estimate)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introducido manualmente (estimación)"
+          }
+        }
+      }
+    },
+    "Estimated Market Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de mercado estimado"
+          }
+        }
+      }
+    },
+    "Estimated Market Value (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de mercado estimado (%@)"
+          }
+        }
+      }
+    },
+    "Estimated Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor estimado"
+          }
+        }
+      }
+    },
+    "Estimated market value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de mercado estimado"
+          }
+        }
+      }
+    },
+    "Estimated value %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor estimado %@"
+          }
+        }
+      }
+    },
+    "Every %lld %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada %lld %@"
+          }
+        }
+      }
+    },
+    "Every archived document with its type, watch, date and whether the file is present.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada documento archivado con su tipo, reloj, fecha y si el archivo está presente."
+          }
+        }
+      }
+    },
+    "Every watch with its purchase price, estimated value, gain or loss and wear.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada reloj con su precio de compra, valor estimado, ganancia o pérdida y uso."
+          }
+        }
+      }
+    },
+    "Everything in one JSON file: watches, valuations, timing, service, wear, documents and notes. Photo and document files stay in the app's folders.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo en un único archivo JSON: relojes, valoraciones, mediciones, servicio, uso, documentos y notas. Los archivos de fotos y documentos se quedan en las carpetas de la app."
+          }
+        }
+      }
+    },
+    "Excellent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excelente"
+          }
+        }
+      }
+    },
+    "Expands section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expande la sección"
+          }
+        }
+      }
+    },
+    "Expires": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caduca"
+          }
+        }
+      }
+    },
+    "Export Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar copia…"
+          }
+        }
+      }
+    },
+    "Export CSV…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar CSV…"
+          }
+        }
+      }
+    },
+    "Export Collection…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar colección…"
+          }
+        }
+      }
+    },
+    "Export Full Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar copia completa…"
+          }
+        }
+      }
+    },
+    "Export PDF…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar PDF…"
+          }
+        }
+      }
+    },
+    "Export your collection as spreadsheets or a full backup. Files are saved where you choose and never leave this Mac unless you send them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta tu colección como hojas de cálculo o como copia completa. Los archivos se guardan donde elijas y no salen de este Mac a menos que tú los envíes."
+          }
+        }
+      }
+    },
+    "Extra Links": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eslabones extra"
+          }
+        }
+      }
+    },
+    "Fair": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptable"
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo"
+          }
+        }
+      }
+    },
+    "File missing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el archivo"
+          }
+        }
+      }
+    },
+    "Files": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos"
+          }
+        }
+      }
+    },
+    "Files are copied into this app. Your originals aren't changed. Only PDFs and images are accepted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos se copian dentro de la app. Tus originales no se modifican. Solo se aceptan PDF e imágenes."
+          }
+        }
+      }
+    },
+    "Filter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar"
+          }
+        }
+      }
+    },
+    "Filter by document type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar por tipo de documento"
+          }
+        }
+      }
+    },
+    "Fit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar"
+          }
+        }
+      }
+    },
+    "Full Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad completa"
+          }
+        }
+      }
+    },
+    "Full Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio completo"
+          }
+        }
+      }
+    },
+    "Full service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio completo"
+          }
+        }
+      }
+    },
+    "Gain / Loss": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganancia / Pérdida"
+          }
+        }
+      }
+    },
+    "Gain/Loss": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganancia/Pérdida"
+          }
+        }
+      }
+    },
+    "Gallery": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galería"
+          }
+        }
+      }
+    },
+    "Gallery View": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista de galería"
+          }
+        }
+      }
+    },
+    "Gallery view / list view in My Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista de galería / lista en Mis relojes"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "Good": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bueno"
+          }
+        }
+      }
+    },
+    "Hang Tags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiquetas colgantes"
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alta"
+          }
+        }
+      }
+    },
+    "High confidence for a human-timed session. Pressing SYNC is accurate to about a quarter of a second.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza alta para una sesión medida por una persona. Pulsar SYNC tiene una precisión de aproximadamente un cuarto de segundo."
+          }
+        }
+      }
+    },
+    "Highest Appreciation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayor revalorización"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        }
+      }
+    },
+    "Hours": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horas"
+          }
+        }
+      }
+    },
+    "How is the collection made up?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo se compone la colección?"
+          }
+        }
+      }
+    },
+    "How timing works": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona la medición"
+          }
+        }
+      }
+    },
+    "Human timing is accurate to about a quarter of a second, so take measurements hours or days apart. This isn't a substitute for a watchmaker's equipment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La medición humana tiene una precisión de aproximadamente un cuarto de segundo, así que separa las mediciones por horas o días. No sustituye al equipo de un relojero."
+          }
+        }
+      }
+    },
+    "Identity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identidad"
+          }
+        }
+      }
+    },
+    "Ignored columns: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Columnas ignoradas: %@"
+          }
+        }
+      }
+    },
+    "Import": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        }
+      }
+    },
+    "Import %lld Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar %lld relojes"
+          }
+        }
+      }
+    },
+    "Import 1 Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar 1 reloj"
+          }
+        }
+      }
+    },
+    "Import CSV…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar CSV…"
+          }
+        }
+      }
+    },
+    "Import Documents": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar documentos"
+          }
+        }
+      }
+    },
+    "Import Document…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar documento…"
+          }
+        }
+      }
+    },
+    "Import Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar relojes"
+          }
+        }
+      }
+    },
+    "Import a document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar un documento"
+          }
+        }
+      }
+    },
+    "Import from a Spreadsheet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar desde una hoja de cálculo"
+          }
+        }
+      }
+    },
+    "Imported 1 watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se importó 1 reloj."
+          }
+        }
+      }
+    },
+    "In your measurements this position runs %@, against %@ on the wrist. With about %lld%% of the day worn, the day's rate would be about %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En tus mediciones esta posición marcha %@, frente a %@ en la muñeca. Con aproximadamente un %lld%% del día puesto, la marcha del día sería de unos %@."
+          }
+        }
+      }
+    },
+    "Insights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadísticas"
+          }
+        }
+      }
+    },
+    "Inspection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspección"
+          }
+        }
+      }
+    },
+    "Inspector": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector"
+          }
+        }
+      }
+    },
+    "Insurance Inventory": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventario para seguro"
+          }
+        }
+      }
+    },
+    "Insurance Valuation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valoración para seguro"
+          }
+        }
+      }
+    },
+    "Insurance Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor asegurado"
+          }
+        }
+      }
+    },
+    "Invested %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertido %@"
+          }
+        }
+      }
+    },
+    "Invested Capital": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capital invertido"
+          }
+        }
+      }
+    },
+    "Invoices or reports for this work. Files are copied into this app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facturas o informes de este trabajo. Los archivos se copian dentro de la app."
+          }
+        }
+      }
+    },
+    "It is removed from the valuation history. The current estimated value is recalculated.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se elimina del historial de valoraciones. El valor estimado actual se recalcula."
+          }
+        }
+      }
+    },
+    "It joins your collection with its price history. Its target and alerts are removed, and you can add the purchase details next.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasa a tu colección con su historial de precios. Se quitan su objetivo y sus avisos, y después puedes añadir los datos de compra."
+          }
+        }
+      }
+    },
+    "Item": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elemento"
+          }
+        }
+      }
+    },
+    "Its measurements are kept, but they no longer count toward the watch's rate.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sus mediciones se conservan, pero ya no cuentan para la marcha del reloj."
+          }
+        }
+      }
+    },
+    "Keep invoices, warranty cards, service reports and certificates together. Drop PDFs or images here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda juntas facturas, tarjetas de garantía, informes de servicio y certificados. Suelta aquí PDF o imágenes."
+          }
+        }
+      }
+    },
+    "Keyboard Shortcuts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos de teclado"
+          }
+        }
+      }
+    },
+    "Largest Depreciation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayor depreciación"
+          }
+        }
+      }
+    },
+    "Last 12 Months": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 12 meses"
+          }
+        }
+      }
+    },
+    "Last 90 Days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 90 días"
+          }
+        }
+      }
+    },
+    "Last Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último servicio"
+          }
+        }
+      }
+    },
+    "Last Worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último uso"
+          }
+        }
+      }
+    },
+    "Last measured: %@, more than %lld s/day from the right time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última medición: %@, a más de %lld s/día de la hora correcta."
+          }
+        }
+      }
+    },
+    "Last measured: %@, within ±%lld s/day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última medición: %@, dentro de ±%lld s/día."
+          }
+        }
+      }
+    },
+    "Last service %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último servicio %@."
+          }
+        }
+      }
+    },
+    "Last service, next planned check, water resistance check and status for each watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último servicio, próxima revisión prevista, prueba de resistencia al agua y estado de cada reloj."
+          }
+        }
+      }
+    },
+    "Latest Timing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última medición"
+          }
+        }
+      }
+    },
+    "Latest measured rate, confidence and session counts for each watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última marcha medida, confianza y número de sesiones de cada reloj."
+          }
+        }
+      }
+    },
+    "Least Worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos usado"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro"
+          }
+        }
+      }
+    },
+    "List": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista"
+          }
+        }
+      }
+    },
+    "List View": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista de lista"
+          }
+        }
+      }
+    },
+    "Log Another Day…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar otro día…"
+          }
+        }
+      }
+    },
+    "Log Wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar uso"
+          }
+        }
+      }
+    },
+    "Log Wear Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar uso hoy"
+          }
+        }
+      }
+    },
+    "Log Wear on Another Day…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar uso otro día…"
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baja"
+          }
+        }
+      }
+    },
+    "Low confidence: this session is short or has few measurements, so the rate could be off by several seconds a day. Measure again after a day or more.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza baja: esta sesión es corta o tiene pocas mediciones, así que la marcha podría desviarse varios segundos al día. Vuelve a medir pasado un día o más."
+          }
+        }
+      }
+    },
+    "Maintenance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenimiento"
+          }
+        }
+      }
+    },
+    "Maintenance Report": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de mantenimiento"
+          }
+        }
+      }
+    },
+    "Make Primary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer principal"
+          }
+        }
+      }
+    },
+    "Manual": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual"
+          }
+        }
+      }
+    },
+    "Manuals": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuales"
+          }
+        }
+      }
+    },
+    "Mark Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como hecho"
+          }
+        }
+      }
+    },
+    "Mark the watch you're wearing today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca el reloj que llevas hoy"
+          }
+        }
+      }
+    },
+    "Mark “%@” as done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar «%@» como hecho"
+          }
+        }
+      }
+    },
+    "Market Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de mercado"
+          }
+        }
+      }
+    },
+    "Market Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de mercado"
+          }
+        }
+      }
+    },
+    "Market data (estimate)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de mercado (estimación)"
+          }
+        }
+      }
+    },
+    "Market values are estimates you record, not prices anyone has offered.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los valores de mercado son estimaciones que registras tú, no precios que alguien haya ofrecido."
+          }
+        }
+      }
+    },
+    "Market values are estimates, not transaction prices.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los valores de mercado son estimaciones, no precios de transacciones."
+          }
+        }
+      }
+    },
+    "Marks this watch as worn today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca este reloj como usado hoy"
+          }
+        }
+      }
+    },
+    "Measurement History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de mediciones"
+          }
+        }
+      }
+    },
+    "Measurement Saved": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medición guardada"
+          }
+        }
+      }
+    },
+    "Measurement saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medición guardada."
+          }
+        }
+      }
+    },
+    "Measurements": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediciones"
+          }
+        }
+      }
+    },
+    "Measurements vary by about %@ s, so the rate is less certain.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las mediciones varían unos %@ s, así que la marcha es menos segura."
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media"
+          }
+        }
+      }
+    },
+    "Medium confidence. More measurements over a longer period would narrow the range.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza media. Más mediciones durante más tiempo acotarían el rango."
+          }
+        }
+      }
+    },
+    "Missing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta"
+          }
+        }
+      }
+    },
+    "Mock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulado"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo"
+          }
+        }
+      }
+    },
+    "Most Accurate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más preciso"
+          }
+        }
+      }
+    },
+    "Most Stable": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más estable"
+          }
+        }
+      }
+    },
+    "Most Valuable": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más valioso"
+          }
+        }
+      }
+    },
+    "Most Worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más usado"
+          }
+        }
+      }
+    },
+    "Move this watch to My Watches?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Mover este reloj a Mis relojes?"
+          }
+        }
+      }
+    },
+    "Move to My Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a Mis relojes"
+          }
+        }
+      }
+    },
+    "Move to My Watches…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a Mis relojes…"
+          }
+        }
+      }
+    },
+    "Movement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimiento"
+          }
+        }
+      }
+    },
+    "Movement Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio del movimiento"
+          }
+        }
+      }
+    },
+    "Movement Type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de movimiento"
+          }
+        }
+      }
+    },
+    "Movement serviced": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimiento revisado"
+          }
+        }
+      }
+    },
+    "My Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi colección"
+          }
+        }
+      }
+    },
+    "My Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis relojes"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Needs a purchase price and an estimated value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita un precio de compra y un valor estimado"
+          }
+        }
+      }
+    },
+    "Needs a timing session of a day or more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita una sesión de medición de un día o más"
+          }
+        }
+      }
+    },
+    "Needs two watches owned for 30+ days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita dos relojes con más de 30 días en la colección"
+          }
+        }
+      }
+    },
+    "Never logged": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca registrado"
+          }
+        }
+      }
+    },
+    "Never recorded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca registrado"
+          }
+        }
+      }
+    },
+    "New Dream Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo reloj deseado"
+          }
+        }
+      }
+    },
+    "New Reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo recordatorio"
+          }
+        }
+      }
+    },
+    "New Service Record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo registro de servicio"
+          }
+        }
+      }
+    },
+    "New Timing Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva sesión de medición"
+          }
+        }
+      }
+    },
+    "New Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo reloj"
+          }
+        }
+      }
+    },
+    "Next Check": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima revisión"
+          }
+        }
+      }
+    },
+    "Next Reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo recordatorio"
+          }
+        }
+      }
+    },
+    "Next Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo servicio"
+          }
+        }
+      }
+    },
+    "Nickname": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apodo"
+          }
+        }
+      }
+    },
+    "No Documents": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin documentos"
+          }
+        }
+      }
+    },
+    "No Dream Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin relojes deseados"
+          }
+        }
+      }
+    },
+    "No Matches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin resultados"
+          }
+        }
+      }
+    },
+    "No Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin selección"
+          }
+        }
+      }
+    },
+    "No Timing Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin datos de medición"
+          }
+        }
+      }
+    },
+    "No Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin relojes"
+          }
+        }
+      }
+    },
+    "No data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin datos"
+          }
+        }
+      }
+    },
+    "No date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin fecha"
+          }
+        }
+      }
+    },
+    "No documents for this watch yet. Drop PDFs or images here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay documentos de este reloj. Suelta aquí PDF o imágenes."
+          }
+        }
+      }
+    },
+    "No due date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin fecha de vencimiento"
+          }
+        }
+      }
+    },
+    "No estimate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin estimación"
+          }
+        }
+      }
+    },
+    "No estimated value yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía sin valor estimado"
+          }
+        }
+      }
+    },
+    "No events match the current filter.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún evento coincide con el filtro actual."
+          }
+        }
+      }
+    },
+    "No file attached": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin archivo adjunto"
+          }
+        }
+      }
+    },
+    "No market-data service is connected. Estimated values are entered by you, and every change is kept in the watch's valuation history. Nothing is looked up online.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ningún servicio de datos de mercado conectado. Los valores estimados los introduces tú y cada cambio se guarda en el historial de valoraciones del reloj. No se consulta nada en internet."
+          }
+        }
+      }
+    },
+    "No photos yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay fotos"
+          }
+        }
+      }
+    },
+    "No reminders. Add one to be told when a service or water resistance test is due.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin recordatorios. Añade uno para que te avisen cuando toque un servicio o una prueba de resistencia al agua."
+          }
+        }
+      }
+    },
+    "No service history or reminders recorded.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay historial de servicio ni recordatorios registrados."
+          }
+        }
+      }
+    },
+    "No service history recorded.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay historial de servicio registrado."
+          }
+        }
+      }
+    },
+    "No sessions in this period.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay sesiones en este periodo."
+          }
+        }
+      }
+    },
+    "No target set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin objetivo definido"
+          }
+        }
+      }
+    },
+    "No timing measurements yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay mediciones."
+          }
+        }
+      }
+    },
+    "No timing measurements yet. Start a timing session to see how this watch performs over time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay mediciones. Inicia una sesión de medición para ver cómo marcha este reloj con el tiempo."
+          }
+        }
+      }
+    },
+    "No unusual timing trend detected.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se detecta ninguna tendencia inusual en la marcha."
+          }
+        }
+      }
+    },
+    "No valuation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin valoración"
+          }
+        }
+      }
+    },
+    "No valuations recorded. Edit the watch to add an estimated market value.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay valoraciones registradas. Edita el reloj para añadir un valor de mercado estimado."
+          }
+        }
+      }
+    },
+    "No wear logged": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin usos registrados"
+          }
+        }
+      }
+    },
+    "No wear logged in this period. Use Wear Today in the toolbar to start.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay usos registrados en este periodo. Usa «Usar hoy» en la barra de herramientas para empezar."
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno"
+          }
+        }
+      }
+    },
+    "None planned": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada previsto"
+          }
+        }
+      }
+    },
+    "None recorded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno registrado"
+          }
+        }
+      }
+    },
+    "None yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno todavía"
+          }
+        }
+      }
+    },
+    "Not enough data yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay datos suficientes"
+          }
+        }
+      }
+    },
+    "Not enough history to draw a chart yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay historial suficiente para dibujar un gráfico."
+          }
+        }
+      }
+    },
+    "Not enough measurements yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay mediciones suficientes"
+          }
+        }
+      }
+    },
+    "Not set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin definir"
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notas"
+          }
+        }
+      }
+    },
+    "Nothing Archived": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada archivado"
+          }
+        }
+      }
+    },
+    "Nothing has been changed or deleted. Quit and reopen the app; if the problem continues, restore from a backup.\n\n%@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha cambiado ni eliminado nada. Cierra y vuelve a abrir la app; si el problema continúa, restaura una copia de seguridad.\n\n%@"
+          }
+        }
+      }
+    },
+    "Nothing needs attention.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada requiere atención."
+          }
+        }
+      }
+    },
+    "Nothing recorded yet. Valuations, timing, service and documents will appear here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay nada registrado. Aquí aparecerán valoraciones, mediciones, servicios y documentos."
+          }
+        }
+      }
+    },
+    "Nothing to show yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay nada que mostrar."
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaciones"
+          }
+        }
+      }
+    },
+    "Notifications are allowed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están permitidas."
+          }
+        }
+      }
+    },
+    "Notifications are off for Bezel, so you won't be alerted. The reminder is saved and shown in the app. You can allow notifications in System Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones de Bezel están desactivadas, así que no recibirás avisos. El recordatorio se guarda y se muestra en la app. Puedes permitir las notificaciones en Ajustes del Sistema."
+          }
+        }
+      }
+    },
+    "Notifications are off for this app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas para esta app."
+          }
+        }
+      }
+    },
+    "Notify me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisarme"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado"
+          }
+        }
+      }
+    },
+    "Offset": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desviación"
+          }
+        }
+      }
+    },
+    "Offset Over Time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desviación a lo largo del tiempo"
+          }
+        }
+      }
+    },
+    "Offset over time chart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico de desviación a lo largo del tiempo"
+          }
+        }
+      }
+    },
+    "On Wrist": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la muñeca"
+          }
+        }
+      }
+    },
+    "On the due date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El día del vencimiento"
+          }
+        }
+      }
+    },
+    "One per line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uno por línea"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes del Sistema"
+          }
+        }
+      }
+    },
+    "Open at launch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir al iniciar"
+          }
+        }
+      }
+    },
+    "Open in New Window": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en una ventana nueva"
+          }
+        }
+      }
+    },
+    "Open the selected watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el reloj seleccionado"
+          }
+        }
+      }
+    },
+    "Open the selected watch in its own window": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el reloj seleccionado en su propia ventana"
+          }
+        }
+      }
+    },
+    "Optional": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional"
+          }
+        }
+      }
+    },
+    "Optional, e.g. where the estimate came from": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional, p. ej. de dónde sale la estimación"
+          }
+        }
+      }
+    },
+    "Original": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        }
+      }
+    },
+    "Original name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre original"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro"
+          }
+        }
+      }
+    },
+    "Outlier, not used": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor atípico, no se usa"
+          }
+        }
+      }
+    },
+    "Overnight": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por la noche"
+          }
+        }
+      }
+    },
+    "Overview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Owned": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En colección"
+          }
+        }
+      }
+    },
+    "Owned watches with identifying details, serial numbers, set contents and insured values.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relojes en propiedad con sus datos identificativos, números de serie, contenido del conjunto y valores asegurados."
+          }
+        }
+      }
+    },
+    "Ownership": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Propiedad"
+          }
+        }
+      }
+    },
+    "Ownership Document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento de propiedad"
+          }
+        }
+      }
+    },
+    "Ownership History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de propiedad"
+          }
+        }
+      }
+    },
+    "Papers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papeles"
+          }
+        }
+      }
+    },
+    "Parts Replaced": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piezas sustituidas"
+          }
+        }
+      }
+    },
+    "Past 5 years": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 5 años"
+          }
+        }
+      }
+    },
+    "Past 6 months": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 6 meses"
+          }
+        }
+      }
+    },
+    "Past month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último mes"
+          }
+        }
+      }
+    },
+    "Past year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último año"
+          }
+        }
+      }
+    },
+    "Performance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendimiento"
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periodo"
+          }
+        }
+      }
+    },
+    "Permission": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permiso"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
+          }
+        }
+      }
+    },
+    "Photo Import": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importación de fotos"
+          }
+        }
+      }
+    },
+    "Photograph": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografía"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos"
+          }
+        }
+      }
+    },
+    "Polishing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulido"
+          }
+        }
+      }
+    },
+    "Poor": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malo"
+          }
+        }
+      }
+    },
+    "Portfolio Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de la colección"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición"
+          }
+        }
+      }
+    },
+    "Position Analysis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis por posición"
+          }
+        }
+      }
+    },
+    "Position since last measurement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición desde la última medición"
+          }
+        }
+      }
+    },
+    "Power Reserve": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva de marcha"
+          }
+        }
+      }
+    },
+    "Power Reserve (h)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva de marcha (h)"
+          }
+        }
+      }
+    },
+    "Preferred currency": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moneda preferida"
+          }
+        }
+      }
+    },
+    "Press SYNC at that instant, as you did last time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa SYNC en ese instante, como la última vez."
+          }
+        }
+      }
+    },
+    "Press SYNC at that instant. This first measurement is your starting point.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa SYNC en ese instante. Esta primera medición es tu punto de partida."
+          }
+        }
+      }
+    },
+    "Press when the second hand reaches 12. Return also works.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa cuando el segundero llegue a las 12. También funciona Intro."
+          }
+        }
+      }
+    },
+    "Price alert": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso de precio"
+          }
+        }
+      }
+    },
+    "Primary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Principal"
+          }
+        }
+      }
+    },
+    "Primary photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto principal"
+          }
+        }
+      }
+    },
+    "Priority": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prioridad"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        }
+      }
+    },
+    "Production Year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Año de producción"
+          }
+        }
+      }
+    },
+    "Provider": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proveedor"
+          }
+        }
+      }
+    },
+    "Purchase": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra"
+          }
+        }
+      }
+    },
+    "Purchase Invoice": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factura de compra"
+          }
+        }
+      }
+    },
+    "Purchase Location": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugar de compra"
+          }
+        }
+      }
+    },
+    "Purchase Price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio de compra"
+          }
+        }
+      }
+    },
+    "Purchase Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor de compra"
+          }
+        }
+      }
+    },
+    "Purchase date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de compra"
+          }
+        }
+      }
+    },
+    "Purchase price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio de compra"
+          }
+        }
+      }
+    },
+    "Purchase price divided by every day the watch has been worn.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio de compra dividido entre cada día que se ha usado el reloj."
+          }
+        }
+      }
+    },
+    "Purchased": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprado"
+          }
+        }
+      }
+    },
+    "Purchased From": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprado a"
+          }
+        }
+      }
+    },
+    "Quartz": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuarzo"
+          }
+        }
+      }
+    },
+    "Quick Actions search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsqueda de acciones rápidas"
+          }
+        }
+      }
+    },
+    "Quick Actions: run a command or jump to a watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acciones rápidas: ejecuta un comando o salta a un reloj"
+          }
+        }
+      }
+    },
+    "Quick Actions…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acciones rápidas…"
+          }
+        }
+      }
+    },
+    "Quick Look": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista rápida"
+          }
+        }
+      }
+    },
+    "Quick Look the selected document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista rápida del documento seleccionado"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir"
+          }
+        }
+      }
+    },
+    "Range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango"
+          }
+        }
+      }
+    },
+    "Rate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcha"
+          }
+        }
+      }
+    },
+    "Rate History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de marcha"
+          }
+        }
+      }
+    },
+    "Rate history chart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico del historial de marcha"
+          }
+        }
+      }
+    },
+    "Rate moved from about %@ to %@ (previous year versus the last 90 days).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha pasó de unos %@ a unos %@ (año anterior frente a los últimos 90 días)."
+          }
+        }
+      }
+    },
+    "Rates by position appear once you record measurements with a position, such as on the wrist overnight and dial up.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las marchas por posición aparecen cuando registras mediciones con una posición, como en la muñeca por la noche y con la esfera hacia arriba."
+          }
+        }
+      }
+    },
+    "Read a Full Backup file made by this app. Existing watches are never overwritten.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee un archivo de copia de seguridad completa hecho por esta app. Los relojes existentes nunca se sobrescriben."
+          }
+        }
+      }
+    },
+    "Recent Activity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actividad reciente"
+          }
+        }
+      }
+    },
+    "Recent Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio reciente"
+          }
+        }
+      }
+    },
+    "Record Valuation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar valoración"
+          }
+        }
+      }
+    },
+    "Record Valuation…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar valoración…"
+          }
+        }
+      }
+    },
+    "Record services, polishes and checks to keep a complete history.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra servicios, pulidos y revisiones para mantener un historial completo."
+          }
+        }
+      }
+    },
+    "Reference": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referencia"
+          }
+        }
+      }
+    },
+    "Reference time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de referencia"
+          }
+        }
+      }
+    },
+    "Regulation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regulación"
+          }
+        }
+      }
+    },
+    "Remind me before it expires": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordarme antes de que caduque"
+          }
+        }
+      }
+    },
+    "Reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorio"
+          }
+        }
+      }
+    },
+    "Reminder Saved": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorio guardado"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios"
+          }
+        }
+      }
+    },
+    "Reminders are local to this Mac. Nothing is sent to any server.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los recordatorios son locales de este Mac. No se envía nada a ningún servidor."
+          }
+        }
+      }
+    },
+    "Reminders are still saved and shown in the app. To be alerted, allow notifications in System Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los recordatorios se siguen guardando y mostrando en la app. Para recibir avisos, permite las notificaciones en Ajustes del Sistema."
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
+          }
+        }
+      }
+    },
+    "Remove Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar foto"
+          }
+        }
+      }
+    },
+    "Remove Photo…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar foto…"
+          }
+        }
+      }
+    },
+    "Remove Primary Photo…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar foto principal…"
+          }
+        }
+      }
+    },
+    "Remove This Day…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar este día…"
+          }
+        }
+      }
+    },
+    "Remove this photo?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar esta foto?"
+          }
+        }
+      }
+    },
+    "Remove this wear day?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar este día de uso?"
+          }
+        }
+      }
+    },
+    "Removes today's wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quita el uso de hoy"
+          }
+        }
+      }
+    },
+    "Repair": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparación"
+          }
+        }
+      }
+    },
+    "Repeat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir"
+          }
+        }
+      }
+    },
+    "Replace File…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar archivo…"
+          }
+        }
+      }
+    },
+    "Replacement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituido"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe"
+          }
+        }
+      }
+    },
+    "Reports": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informes"
+          }
+        }
+      }
+    },
+    "Required": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obligatorio"
+          }
+        }
+      }
+    },
+    "Required for a custom reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obligatorio para un recordatorio personalizado"
+          }
+        }
+      }
+    },
+    "Resting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En reposo"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        }
+      }
+    },
+    "Restore Backup?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Restaurar copia de seguridad?"
+          }
+        }
+      }
+    },
+    "Restore Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar copia…"
+          }
+        }
+      }
+    },
+    "Restore a Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar una copia"
+          }
+        }
+      }
+    },
+    "Restore to Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver a la colección"
+          }
+        }
+      }
+    },
+    "Restored 1 watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se restauró 1 reloj."
+          }
+        }
+      }
+    },
+    "Retake": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir"
+          }
+        }
+      }
+    },
+    "Row %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fila %lld"
+          }
+        }
+      }
+    },
+    "SYNC": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SYNC"
+          }
+        }
+      }
+    },
+    "Sample data (not a real value)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de ejemplo (no es un valor real)"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        }
+      }
+    },
+    "Save Measurement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar medición"
+          }
+        }
+      }
+    },
+    "Search Watches for “%@”": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar relojes con «%@»"
+          }
+        }
+      }
+    },
+    "Search collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en la colección"
+          }
+        }
+      }
+    },
+    "Search the collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en la colección"
+          }
+        }
+      }
+    },
+    "Section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sección"
+          }
+        }
+      }
+    },
+    "Select a document and press Space for Quick Look. Drag PDFs or images here to add them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un documento y pulsa Espacio para la vista rápida. Arrastra aquí PDF o imágenes para añadirlos."
+          }
+        }
+      }
+    },
+    "Select a document to see its details.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un documento para ver sus detalles."
+          }
+        }
+      }
+    },
+    "Select a watch to see its details.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona un reloj para ver sus detalles."
+          }
+        }
+      }
+    },
+    "Selected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionado"
+          }
+        }
+      }
+    },
+    "Serial Number": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de serie"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie"
+          }
+        }
+      }
+    },
+    "Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio"
+          }
+        }
+      }
+    },
+    "Service History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de servicio"
+          }
+        }
+      }
+    },
+    "Service Invoice": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factura de servicio"
+          }
+        }
+      }
+    },
+    "Service Provider": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taller"
+          }
+        }
+      }
+    },
+    "Service Records": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros de servicio"
+          }
+        }
+      }
+    },
+    "Service Report": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de servicio"
+          }
+        }
+      }
+    },
+    "Service reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorio de servicio"
+          }
+        }
+      }
+    },
+    "Service reminder notifications are turned off in Settings, so you won't be notified. The reminder is saved and shown in the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones de recordatorios de servicio están desactivadas en Ajustes, así que no recibirás avisos. El recordatorio se guarda y se muestra en la app."
+          }
+        }
+      }
+    },
+    "Service reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios de servicio"
+          }
+        }
+      }
+    },
+    "Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión"
+          }
+        }
+      }
+    },
+    "Session in progress": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión en curso"
+          }
+        }
+      }
+    },
+    "Session so far: %@ (%@ confidence)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión hasta ahora: %@ (confianza %@)"
+          }
+        }
+      }
+    },
+    "Sessions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesiones"
+          }
+        }
+      }
+    },
+    "Set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conjunto"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Share of Wear This Year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proporción de uso este año"
+          }
+        }
+      }
+    },
+    "Share…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir…"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar"
+          }
+        }
+      }
+    },
+    "Show All": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar todo"
+          }
+        }
+      }
+    },
+    "Show All %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar los %lld"
+          }
+        }
+      }
+    },
+    "Show Data Folder in Finder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar la carpeta de datos en el Finder"
+          }
+        }
+      }
+    },
+    "Show Fewer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar menos"
+          }
+        }
+      }
+    },
+    "Show Inspector": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar inspector"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Finder"
+          }
+        }
+      }
+    },
+    "Show or hide the inspector": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar u ocultar el inspector"
+          }
+        }
+      }
+    },
+    "Show or hide the inspector (⌥⌘I)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar u ocultar el inspector (⌥⌘I)"
+          }
+        }
+      }
+    },
+    "Since Previous": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde la anterior"
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Slowing Down": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrasando"
+          }
+        }
+      }
+    },
+    "Sold": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendido"
+          }
+        }
+      }
+    },
+    "Some Files Weren't Attached": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos archivos no se adjuntaron"
+          }
+        }
+      }
+    },
+    "Some watches have no value data for part of this period, so earlier totals may be understated.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos relojes no tienen datos de valor durante parte de este periodo, así que los totales anteriores pueden estar infravalorados."
+          }
+        }
+      }
+    },
+    "Something Went Wrong": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo ha salido mal"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar"
+          }
+        }
+      }
+    },
+    "Sort dream watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar relojes deseados"
+          }
+        }
+      }
+    },
+    "Source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origen"
+          }
+        }
+      }
+    },
+    "Speeding Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adelantando"
+          }
+        }
+      }
+    },
+    "Spring Drive": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring Drive"
+          }
+        }
+      }
+    },
+    "Stable": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estable"
+          }
+        }
+      }
+    },
+    "Start Timing Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión de medición"
+          }
+        }
+      }
+    },
+    "Start time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de inicio"
+          }
+        }
+      }
+    },
+    "Started": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciada"
+          }
+        }
+      }
+    },
+    "Started %@ · %lld %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciada %@ · %lld %@"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado"
+          }
+        }
+      }
+    },
+    "Stored on this Mac": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en este Mac"
+          }
+        }
+      }
+    },
+    "Suggestion: about every %lld months. Intervals are your call; follow your watchmaker's or the manufacturer's advice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencia: cada %lld meses aproximadamente. Los intervalos los decides tú; sigue el consejo de tu relojero o del fabricante."
+          }
+        }
+      }
+    },
+    "Switch between gallery (⌘1) and list (⌘2)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar entre galería (⌘1) y lista (⌘2)"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
+          }
+        }
+      }
+    },
+    "Take another measurement later to calculate the watch's rate more accurately.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz otra medición más adelante para calcular con más exactitud la marcha del reloj."
+          }
+        }
+      }
+    },
+    "Take at least two measurements, hours or days apart, to calculate a rate.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz al menos dos mediciones, separadas por horas o días, para calcular una marcha."
+          }
+        }
+      }
+    },
+    "Target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo"
+          }
+        }
+      }
+    },
+    "Target %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo %@"
+          }
+        }
+      }
+    },
+    "Target Price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio objetivo"
+          }
+        }
+      }
+    },
+    "Target reached": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo alcanzado"
+          }
+        }
+      }
+    },
+    "Technical": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnico"
+          }
+        }
+      }
+    },
+    "That measurement isn't a valid number of seconds.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esa medición no es un número válido de segundos."
+          }
+        }
+      }
+    },
+    "The amount you insure it for. It is not a market value.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El importe por el que lo aseguras. No es un valor de mercado."
+          }
+        }
+      }
+    },
+    "The case diameter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El diámetro de la caja"
+          }
+        }
+      }
+    },
+    "The cost can't be negative.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El coste no puede ser negativo."
+          }
+        }
+      }
+    },
+    "The end time is before the start time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La hora de fin es anterior a la de inicio."
+          }
+        }
+      }
+    },
+    "The estimate is what the watch is roughly worth now, from your own research. The target is the price you'd be glad to see it reach.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La estimación es lo que vale aproximadamente el reloj ahora, según tu propia investigación. El objetivo es el precio que te encantaría ver alcanzar."
+          }
+        }
+      }
+    },
+    "The estimated market value must be greater than zero, or left empty.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El valor de mercado estimado debe ser mayor que cero, o quedar vacío."
+          }
+        }
+      }
+    },
+    "The file isn't an image this app can read.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no es una imagen que esta app pueda leer."
+          }
+        }
+      }
+    },
+    "The file isn't readable text.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no es texto legible."
+          }
+        }
+      }
+    },
+    "The image couldn't be saved. Check that your disk has free space.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar la imagen. Comprueba que el disco tenga espacio libre."
+          }
+        }
+      }
+    },
+    "The image file is deleted from this Mac. This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo de imagen se elimina de este Mac. Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "The insurance value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El valor asegurado"
+          }
+        }
+      }
+    },
+    "The latest estimate is from %@. Record a new valuation to keep this current.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La última estimación es de %@. Registra una valoración nueva para mantenerla al día."
+          }
+        }
+      }
+    },
+    "The power reserve": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La reserva de marcha"
+          }
+        }
+      }
+    },
+    "The price you'd be glad to see this watch reach.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El precio que te encantaría ver alcanzar a este reloj."
+          }
+        }
+      }
+    },
+    "The purchase date can't be in the future.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fecha de compra no puede ser futura."
+          }
+        }
+      }
+    },
+    "The purchase price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El precio de compra"
+          }
+        }
+      }
+    },
+    "The purchase price isn't a valuation. Edit the watch to change it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El precio de compra no es una valoración. Edita el reloj para cambiarlo."
+          }
+        }
+      }
+    },
+    "The service record was saved.\n\n%@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El registro de servicio se guardó.\n\n%@"
+          }
+        }
+      }
+    },
+    "The session's rate is recalculated without it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha de la sesión se recalcula sin ella."
+          }
+        }
+      }
+    },
+    "The stored file is deleted from this Mac too. Your original file isn't affected. This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo guardado también se elimina de este Mac. Tu archivo original no se ve afectado. Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "The stored file is missing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el archivo guardado"
+          }
+        }
+      }
+    },
+    "The watch matches the reference time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El reloj coincide con la hora de referencia."
+          }
+        }
+      }
+    },
+    "The water resistance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La resistencia al agua"
+          }
+        }
+      }
+    },
+    "There are no watches in the collection yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay relojes en la colección."
+          }
+        }
+      }
+    },
+    "These files couldn't be imported:\n": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron importar estos archivos:\n"
+          }
+        }
+      }
+    },
+    "This Year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este año"
+          }
+        }
+      }
+    },
+    "This backup holds %lld %@ from %@. Watches already in your collection are left as they are; only missing ones are added. Photos and document files aren't part of the backup.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia contiene %lld %@ del %@. Los relojes que ya están en tu colección se dejan como están; solo se añaden los que faltan. Las fotos y los archivos de documentos no forman parte de la copia."
+          }
+        }
+      }
+    },
+    "This date has already passed, so no notification is scheduled. The reminder is shown as overdue in the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta fecha ya ha pasado, así que no se programa ninguna notificación. El recordatorio aparece como vencido en la app."
+          }
+        }
+      }
+    },
+    "This file isn't a Bezel backup.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo no es una copia de seguridad de Bezel."
+          }
+        }
+      }
+    },
+    "This is saved as an estimate in your valuation history. Earlier valuations are kept.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guarda como una estimación en tu historial de valoraciones. Las valoraciones anteriores se conservan."
+          }
+        }
+      }
+    },
+    "This permanently deletes the watch with its valuations, timing, service history and documents. This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto elimina de forma permanente el reloj con sus valoraciones, mediciones, historial de servicio y documentos. Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "This timing session has ended. Start a new session to add measurements.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta sesión de medición ha terminado. Inicia una nueva sesión para añadir mediciones."
+          }
+        }
+      }
+    },
+    "This watch is already logged for that day. Saving updates that entry.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este reloj ya está registrado ese día. Al guardar se actualiza esa entrada."
+          }
+        }
+      }
+    },
+    "This watch is no longer in your collection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este reloj ya no está en tu colección."
+          }
+        }
+      }
+    },
+    "Time Since Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo desde el servicio"
+          }
+        }
+      }
+    },
+    "Time range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalo de tiempo"
+          }
+        }
+      }
+    },
+    "Times are optional. Whole days are enough.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las horas son opcionales. Bastan los días completos."
+          }
+        }
+      }
+    },
+    "Timing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medición"
+          }
+        }
+      }
+    },
+    "Timing Health": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de la medición"
+          }
+        }
+      }
+    },
+    "Timing Report": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de mediciones"
+          }
+        }
+      }
+    },
+    "Timing Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión de medición"
+          }
+        }
+      }
+    },
+    "Timing Status": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de medición"
+          }
+        }
+      }
+    },
+    "Timing adjusted": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcha ajustada"
+          }
+        }
+      }
+    },
+    "Timing behavior has changed noticeably over the last 90 days. Consider checking the watch if the trend continues.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha ha cambiado de forma notable en los últimos 90 días. Plantéate revisar el reloj si la tendencia continúa."
+          }
+        }
+      }
+    },
+    "Timing has moved closer to zero over the last 90 days.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha se ha acercado a cero en los últimos 90 días."
+          }
+        }
+      }
+    },
+    "Timing health: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de la medición: %@"
+          }
+        }
+      }
+    },
+    "Timing is measured by you pressing SYNC when the second hand reaches 12, which is accurate to about a quarter of a second. Rates are estimates from your own measurements, not a replacement for a watchmaker's equipment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La medición la haces tú pulsando SYNC cuando el segundero llega a las 12, con una precisión de aproximadamente un cuarto de segundo. Las marchas son estimaciones a partir de tus propias mediciones, no un sustituto del equipo de un relojero."
+          }
+        }
+      }
+    },
+    "Timing session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión de medición"
+          }
+        }
+      }
+    },
+    "Timing session in progress": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión de medición en curso"
+          }
+        }
+      }
+    },
+    "Timing sessions so far are too short to judge accuracy. Measure over at least a day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las sesiones de medición hasta ahora son demasiado cortas para juzgar la precisión. Mide durante al menos un día."
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        }
+      }
+    },
+    "Type a command or a watch name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un comando o el nombre de un reloj"
+          }
+        }
+      }
+    },
+    "Unavailable: purchase and value use different currencies": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible: la compra y el valor usan monedas distintas"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconocido"
+          }
+        }
+      }
+    },
+    "Unrealized Gain/Loss": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganancia/pérdida latente"
+          }
+        }
+      }
+    },
+    "Unworn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin estrenar"
+          }
+        }
+      }
+    },
+    "Upcoming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo"
+          }
+        }
+      }
+    },
+    "Usage": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso"
+          }
+        }
+      }
+    },
+    "Valuation History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de valoraciones"
+          }
+        }
+      }
+    },
+    "Valuations": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valoraciones"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor"
+          }
+        }
+      }
+    },
+    "Value When Added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor al añadirlo"
+          }
+        }
+      }
+    },
+    "Value and Target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor y objetivo"
+          }
+        }
+      }
+    },
+    "Value by brand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor por marca"
+          }
+        }
+      }
+    },
+    "Value by movement type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor por tipo de movimiento"
+          }
+        }
+      }
+    },
+    "Value history chart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráfico del historial de valor"
+          }
+        }
+      }
+    },
+    "Values are estimates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los valores son estimaciones"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver"
+          }
+        }
+      }
+    },
+    "Wait until the second hand reaches 12.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que el segundero llegue a las 12."
+          }
+        }
+      }
+    },
+    "Warranty": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantía"
+          }
+        }
+      }
+    },
+    "Warranty Card": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjeta de garantía"
+          }
+        }
+      }
+    },
+    "Warranty Expiration": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de garantía"
+          }
+        }
+      }
+    },
+    "Warranty expires": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La garantía vence"
+          }
+        }
+      }
+    },
+    "Warranty on this work": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantía de este trabajo"
+          }
+        }
+      }
+    },
+    "Warranty until %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantía hasta %@"
+          }
+        }
+      }
+    },
+    "Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloj"
+          }
+        }
+      }
+    },
+    "Watch Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección de relojes"
+          }
+        }
+      }
+    },
+    "Watch Health": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salud del reloj"
+          }
+        }
+      }
+    },
+    "Watch Not Found": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloj no encontrado"
+          }
+        }
+      }
+    },
+    "Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relojes"
+          }
+        }
+      }
+    },
+    "Water Check": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba de agua"
+          }
+        }
+      }
+    },
+    "Water Resistance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resistencia al agua"
+          }
+        }
+      }
+    },
+    "Water Resistance (m)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resistencia al agua (m)"
+          }
+        }
+      }
+    },
+    "Water Resistance Test": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba de resistencia al agua"
+          }
+        }
+      }
+    },
+    "Water resistance test": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba de resistencia al agua"
+          }
+        }
+      }
+    },
+    "Water resistance tested": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resistencia al agua comprobada"
+          }
+        }
+      }
+    },
+    "Wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso"
+          }
+        }
+      }
+    },
+    "Wear Days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días de uso"
+          }
+        }
+      }
+    },
+    "Wear Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar hoy"
+          }
+        }
+      }
+    },
+    "What do I actually wear?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué me pongo de verdad?"
+          }
+        }
+      }
+    },
+    "What do I own, and what is it worth?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué tengo y cuánto vale?"
+          }
+        }
+      }
+    },
+    "What has gained or lost value?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué ha ganado o perdido valor?"
+          }
+        }
+      }
+    },
+    "What runs best, and what needs attention next?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué marcha mejor y qué necesita atención a continuación?"
+          }
+        }
+      }
+    },
+    "What you paid. This is a fact you recorded, not an estimate.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que pagaste. Es un dato que registraste, no una estimación."
+          }
+        }
+      }
+    },
+    "When each watch was acquired, from whom, at what price, and whether it left the collection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo se adquirió cada reloj, a quién, a qué precio y si salió de la colección."
+          }
+        }
+      }
+    },
+    "Where your data lives": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde están tus datos"
+          }
+        }
+      }
+    },
+    "Work Performed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trabajo realizado"
+          }
+        }
+      }
+    },
+    "Worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado"
+          }
+        }
+      }
+    },
+    "Worn Normally": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso normal"
+          }
+        }
+      }
+    },
+    "Worn Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado hoy"
+          }
+        }
+      }
+    },
+    "Year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Año"
+          }
+        }
+      }
+    },
+    "You can't log a wear for a day that hasn't happened yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puedes registrar el uso de un día que aún no ha llegado."
+          }
+        }
+      }
+    },
+    "You'll be asked for permission when you add your first reminder.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se te pedirá permiso cuando añadas tu primer recordatorio."
+          }
+        }
+      }
+    },
+    "You'll be notified before the due date if notifications are allowed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se te avisará antes del vencimiento si las notificaciones están permitidas."
+          }
+        }
+      }
+    },
+    "Your collection couldn't be opened": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir tu colección"
+          }
+        }
+      }
+    },
+    "Your collection starts here. Add your first watch to track its value, accuracy and history.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección empieza aquí. Añade tu primer reloj para seguir su valor, su precisión y su historial."
+          }
+        }
+      }
+    },
+    "Your collection, in one place": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección, en un solo lugar"
+          }
+        }
+      }
+    },
+    "Your collection, photos and documents are stored only on this Mac. Nothing is sent to any server, and cloud sync isn't enabled.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección, tus fotos y tus documentos se guardan solo en este Mac. No se envía nada a ningún servidor y la sincronización en la nube no está activada."
+          }
+        }
+      }
+    },
+    "Your collection, purchase prices, serial numbers and documents are stored only on this Mac. Nothing is sent to any server, and cloud sync and market-data services are not enabled.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección, los precios de compra, los números de serie y los documentos se guardan solo en este Mac. No se envía nada a ningún servidor y la sincronización en la nube y los servicios de datos de mercado no están activados."
+          }
+        }
+      }
+    },
+    "Your data and privacy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos y tu privacidad"
+          }
+        }
+      }
+    },
+    "Zero": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cero"
+          }
+        }
+      }
+    },
+    "e.g. Calibre 3235": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "p. ej. Calibre 3235"
+          }
+        }
+      }
+    },
+    "hours since first measurement": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "horas desde la primera medición"
+          }
+        }
+      }
+    },
+    "offset (s)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desviación (s)"
+          }
+        }
+      }
+    },
+    "s/day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "s/día"
+          }
+        }
+      }
+    },
+    "this month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este mes"
+          }
+        }
+      }
+    },
+    "± %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± %@"
+          }
+        }
+      }
+    },
+    "± %@ s/day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± %@ s/día"
+          }
+        }
+      }
+    },
+    "± %@ s/day · %@ confidence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± %@ s/día · confianza %@"
+          }
+        }
+      }
+    },
+    "± %@ · %@ confidence": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "± %@ · confianza %@"
+          }
+        }
+      }
+    },
+    "—": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        }
+      }
+    },
+    "Measure": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medir"
+          }
+        }
+      }
+    },
+    "More Actions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más acciones"
+          }
+        }
+      }
+    },
+    "More Sections": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más secciones"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

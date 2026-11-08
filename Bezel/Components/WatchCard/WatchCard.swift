@@ -1,0 +1,67 @@
+import SwiftUI
+
+/// Gallery item: photography first, then a short hierarchy. Not a SaaS card.
+struct WatchCard: View {
+    let watch: Watch
+    var isSelected = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 520)
+                .aspectRatio(1, contentMode: .fit)
+                .clipShape(.rect(cornerRadius: 10))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(watch.brand.uppercased())
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Text(watch.model)
+                    .font(.headline)
+                    .lineLimit(2, reservesSpace: true)
+                if !watch.reference.isEmpty {
+                    Text(watch.reference)
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+            }
+
+            if let value = watch.currentEstimatedValue {
+                Text(MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: value))
+                    .font(.title3.monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            } else {
+                Text("No valuation")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: Spacing.s) {
+                if let fraction = watch.gainFraction {
+                    Text(PercentageFormatter.signedString(fromFraction: fraction))
+                }
+                if let rate = watch.latestTimingRate {
+                    Text(TimingRateFormatter.string(secondsPerDay: rate))
+                }
+            }
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+        }
+        .padding(Spacing.s)
+        .background {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(isSelected ? Color.accentColor.opacity(0.16) : .clear)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 1.5)
+        }
+        .contentShape(.rect(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
