@@ -99,7 +99,7 @@ struct WatchTimingPanel: View {
                 Spacer()
                 TimingRangePicker(range: $range)
             }
-            RateHistoryChart(points: visible)
+            RateHistoryChart(points: visible, allowsExpand: true)
         }
     }
 

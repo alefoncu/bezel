@@ -8,8 +8,11 @@ struct ValueChart: View {
     /// Optional dashed reference line, e.g. the purchase price.
     var reference: (value: Double, label: String)?
     var height: CGFloat = 200
+    /// Shows a button that opens the chart full size in a sheet.
+    var allowsExpand = false
 
     @State private var selectedDate: Date?
+    @State private var isExpanded = false
 
     private var money: MoneyFormatter { MoneyFormatter(currencyCode: currencyCode) }
 
@@ -34,9 +37,25 @@ struct ValueChart: View {
                 .frame(maxWidth: .infinity, minHeight: height, alignment: .center)
         } else {
             chart
+                .chartReveal()
                 .frame(height: height)
                 .accessibilityLabel("Value history chart")
                 .accessibilityValue(summary)
+                .accessibilityChartDescriptor(ValueChartDescriptor(points: points, currencyCode: currencyCode))
+                .overlay(alignment: .topLeading) {
+                    if allowsExpand {
+                        Button("Expand Chart", systemImage: "arrow.up.left.and.arrow.down.right") { isExpanded = true }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.glass)
+                            .controlSize(.small)
+                            .help("Expand Chart")
+                    }
+                }
+                .sheet(isPresented: $isExpanded) {
+                    ChartFocusSheet(title: "Value history") {
+                        ValueChart(points: points, currencyCode: currencyCode, reference: reference, height: 480)
+                    }
+                }
         }
     }
 
@@ -116,5 +135,28 @@ struct RangePicker: View {
         .labelsHidden()
         .fixedSize()
         .accessibilityLabel("Time range")
+    }
+}
+
+
+/// A chart shown large, for reading values by hovering along it.
+struct ChartFocusSheet<Content: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder var content: Content
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            HStack {
+                Text(title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+            content
+            Text("Move the pointer along the chart to read each value.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(Spacing.xl)
+        .frame(minWidth: 760, minHeight: 600)
     }
 }

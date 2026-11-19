@@ -24,7 +24,7 @@ struct DreamCard: View {
 
             HStack(alignment: .firstTextBaseline) {
                 if let value = watch.currentEstimatedValue {
-                    Text(money.string(from: value)).font(.title3.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(money.string(from: value)).font(.title3.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7).sensitive()
                 } else {
                     Text("No estimate").foregroundStyle(.secondary)
                 }
@@ -36,6 +36,7 @@ struct DreamCard: View {
                         .foregroundStyle(.secondary)
                         .labelStyle(.titleAndIcon)
                         .lineLimit(1)
+                        .sensitive()
                         .help("Change since added")
                 }
             }
@@ -63,7 +64,7 @@ struct DreamCard: View {
         let status = watch.dreamTargetStatus
         VStack(alignment: .leading, spacing: 2) {
             if let target = watch.dreamTarget {
-                Text("Target \(money.string(from: target))").font(.caption).foregroundStyle(.secondary)
+                Text("Target \(money.string(from: target))").font(.caption).foregroundStyle(.secondary).sensitive()
             }
             Label(status.summary(currencyCode: watch.valuationCurrency),
                   systemImage: status.isReached ? "checkmark.circle.fill" : "scope")

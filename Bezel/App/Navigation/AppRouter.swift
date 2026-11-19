@@ -15,6 +15,8 @@ enum AppSheet: Identifiable, Hashable {
     case reminder(UUID)
     case addDream
     case wearLog(UUID)
+    case surprise
+    case compare
 
     var id: String {
         switch self {
@@ -26,6 +28,8 @@ enum AppSheet: Identifiable, Hashable {
         case .reminder(let id): "reminder-\(id)"
         case .addDream: "add-dream"
         case .wearLog(let id): "wear-\(id)"
+        case .surprise: "surprise"
+        case .compare: "compare"
         }
     }
 }
@@ -127,6 +131,7 @@ final class AppRouter {
         case .addWatch: true
         case .editWatch, .archiveWatch, .recordValuation: watchExists(selectedWatchID) && (section == .myWatches || section == .overview)
         case .showGalleryView, .showListView: section == .myWatches
+        case .surpriseMe, .compareWatches: true
         }
     }
 
@@ -155,6 +160,8 @@ final class AppRouter {
         case .archiveWatch: setArchived(true, ids: selectedWatchIDs)
         case .showGalleryView: viewMode = .gallery
         case .showListView: viewMode = .list
+        case .surpriseMe: activeSheet = .surprise
+        case .compareWatches: activeSheet = .compare
         }
     }
 
@@ -164,6 +171,7 @@ final class AppRouter {
         run {
             for watch in self.watches(with: ids) where !WearService.isWorn(watch) {
                 try WearService.wear(watch, in: modelContext)
+                Haptics.tap()
             }
         }
     }

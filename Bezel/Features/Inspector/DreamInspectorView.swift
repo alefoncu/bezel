@@ -24,19 +24,20 @@ struct DreamInspectorView: View {
             }
 
             Section("Value") {
-                LabeledContent("Estimated Market Value", value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set"))
+                LabeledContent("Estimated Market Value", value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set")).sensitive()
                 if let added = watch.dreamMetadata?.valueWhenAdded {
-                    LabeledContent("Value When Added", value: money.string(from: added))
+                    LabeledContent("Value When Added", value: money.string(from: added)).sensitive()
                 }
                 if let change = watch.dreamChangeSinceAdded, let fraction = watch.dreamChangeFraction {
-                    LabeledContent("Change Since Added", value: "\(money.signedString(from: change)) (\(PercentageFormatter.signedString(fromFraction: fraction)))")
+                    LabeledContent("Change Since Added", value: "\(money.signedString(from: change)) (\(PercentageFormatter.signedString(fromFraction: fraction)))").sensitive()
                 }
             }
 
             Section("Target") {
-                LabeledContent("Target Price", value: watch.dreamTarget.map { money.string(from: $0) } ?? loc("Not set"))
+                LabeledContent("Target Price", value: watch.dreamTarget.map { money.string(from: $0) } ?? loc("Not set")).sensitive()
                 Text(watch.dreamTargetStatus.summary(currencyCode: watch.valuationCurrency))
                     .foregroundStyle(watch.dreamTargetStatus.isReached ? Color.green : .secondary)
+                    .sensitive()
                 if let meta = watch.dreamMetadata {
                     LabeledContent("Priority", value: meta.priority.title)
                     LabeledContent("Alerts", value: alertSummary(meta))

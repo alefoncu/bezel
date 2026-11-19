@@ -23,6 +23,7 @@ struct SettingsView: View {
 private struct GeneralSettingsView: View {
     @AppStorage(SettingsKey.startupSection) private var startupSection: AppSection = .overview
     @AppStorage(SettingsKey.preferredCurrency) private var currency = CurrencyPreference.defaultCode
+    @AppStorage(SettingsKey.showMenuBarItem) private var showMenuBarItem = true
 
     var body: some View {
         Form {
@@ -32,6 +33,7 @@ private struct GeneralSettingsView: View {
             Picker("Open at launch", selection: $startupSection) {
                 ForEach(AppSection.allCases) { Text($0.title).tag($0) }
             }
+            Toggle("Show Bezel in the menu bar", isOn: $showMenuBarItem)
         }
         .formStyle(.grouped)
     }
@@ -39,6 +41,7 @@ private struct GeneralSettingsView: View {
 
 private struct AppearanceSettingsView: View {
     @AppStorage(SettingsKey.appearance) private var appearance: AppearancePreference = .system
+    @AppStorage(SettingsKey.reduceAnimations) private var reduceAnimations = false
 
     var body: some View {
         Form {
@@ -46,6 +49,11 @@ private struct AppearanceSettingsView: View {
                 ForEach(AppearancePreference.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.inline)
+            Section {
+                Toggle("Reduce animations and haptics", isOn: $reduceAnimations)
+            } footer: {
+                Text("Bezel already follows the system Reduce Motion setting. This switch also turns off the drifting backdrop and trackpad haptics.")
+            }
         }
         .formStyle(.grouped)
     }
@@ -166,6 +174,8 @@ private struct DataBackupSettingsView: View {
                 Text("A readable JSON copy of everything. Spreadsheet exports are in Reports.")
             }
 
+            EncryptedBackupSection(watches: watches)
+
             Section {
                 Button("Show Data Folder in Finder") {
                     try? FileManager.default.createDirectory(at: dataFolder, withIntermediateDirectories: true)
@@ -208,8 +218,17 @@ private struct MarketDataSettingsView: View {
 }
 
 private struct PrivacySettingsView: View {
+    @AppStorage(SettingsKey.hideValues) private var hideValues = false
+    @AppStorage(SettingsKey.spotlightEnabled) private var spotlightEnabled = true
+
     var body: some View {
         Form {
+            Section {
+                Toggle("Hide values", isOn: $hideValues)
+                Toggle("Show watches in Spotlight", isOn: $spotlightEnabled)
+            } footer: {
+                Text("Blurs prices and estimated values across the app, handy for screen sharing (also View ▸ Hide Values, ⇧⌘H). Spotlight shows only brand, model and reference, never prices.")
+            }
             Section {
                 Text("Your collection, purchase prices, serial numbers and documents are stored only on this Mac. Nothing is sent to any server, and cloud sync and market-data services are not enabled.")
                     .foregroundStyle(.secondary)

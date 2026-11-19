@@ -155,7 +155,7 @@ struct WatchServiceTab: View {
                 if !record.serviceProvider.isEmpty { Text(record.serviceProvider).foregroundStyle(.secondary) }
                 Spacer()
                 if let cost = record.cost {
-                    Text(MoneyFormatter(currencyCode: record.currency).string(from: cost)).monospacedDigit()
+                    Text(MoneyFormatter(currencyCode: record.currency).string(from: cost)).monospacedDigit().sensitive()
                 }
                 Text(record.date.formatted(date: .abbreviated, time: .omitted))
                     .foregroundStyle(.secondary).monospacedDigit()

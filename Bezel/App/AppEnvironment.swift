@@ -26,6 +26,13 @@ extension EnvironmentValues {
     @Entry var services: AppServices = .live
 }
 
+enum AppRuntime {
+    /// True when the app is hosting unit tests. System integrations (Spotlight, widgets, menu bar, animation
+    /// loops) stay off so tests never touch the user's index or wait on background services.
+    static let isRunningTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || NSClassFromString("XCTestCase") != nil
+}
+
 enum SettingsKey {
     static let appearance = "settings.appearance"
     static let startupSection = "settings.startupSection"
@@ -41,6 +48,10 @@ enum SettingsKey {
     static let dreamSort = "dream.sort"
     static let insightsPeriod = "insights.period"
     static let reminderLeadDays = "settings.reminderLeadDays"
+    static let reduceAnimations = "settings.reduceAnimations"
+    static let hideValues = "settings.hideValues"
+    static let spotlightEnabled = "settings.spotlightEnabled"
+    static let showMenuBarItem = "settings.showMenuBarItem"
 }
 
 enum AppearancePreference: String, CaseIterable, Identifiable {

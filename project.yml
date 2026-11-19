@@ -17,7 +17,7 @@ targets:
   Bezel:
     type: application
     platform: macOS
-    sources: [Bezel]
+    sources: [Bezel, Shared]
     entitlements:
       path: Bezel/Bezel.entitlements
       properties:
@@ -35,6 +35,27 @@ targets:
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         STRING_CATALOG_GENERATE_SYMBOLS: NO
         # macOS stamps a provenance attribute on the entitlements file during builds, which Xcode reads as a modification.
+        CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
+  # Widgets are defined but not built or embedded by default: sharing data with them needs the App Group
+  # entitlement, which requires signing with a development team. See BezelWidgets/README.md to turn them on.
+  BezelWidgets:
+    type: app-extension
+    platform: macOS
+    sources: [BezelWidgets, Shared]
+    entitlements:
+      path: BezelWidgets/BezelWidgets.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    info:
+      path: BezelWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Bezel Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chronocomparador.app.widgets
+        SKIP_INSTALL: YES
         CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
   BezelTests:
     type: bundle.unit-test

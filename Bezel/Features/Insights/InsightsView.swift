@@ -52,14 +52,13 @@ struct InsightsView: View {
         section(loc("Collection"), question: loc("What do I own, and what is it worth?")) {
             LazyVGrid(columns: tiles, alignment: .leading, spacing: Spacing.l) {
                 MetricView(title: loc("Watches"), value: "\(insights.summary.watchCount)")
-                MetricView(title: loc("Portfolio Value"), value: money.string(from: insights.summary.currentValue))
-                MetricView(title: loc("Invested Capital"), value: money.string(from: insights.summary.investedCapital))
+                MetricView(title: loc("Portfolio Value"), value: money.string(from: insights.summary.currentValue), isSensitive: true)
+                MetricView(title: loc("Invested Capital"), value: money.string(from: insights.summary.investedCapital), isSensitive: true)
                 MetricView(
                     title: loc("Unrealized Gain/Loss"),
                     value: money.signedString(from: insights.summary.gainLoss),
-                    detail: insights.summary.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) }
-                )
-                MetricView(title: loc("Average Watch Value"), value: insights.averageValue.map { money.string(from: $0) } ?? "—")
+                    detail: insights.summary.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) }, isSensitive: true)
+                MetricView(title: loc("Average Watch Value"), value: insights.averageValue.map { money.string(from: $0) } ?? "—", isSensitive: true)
             }
         }
     }
@@ -73,6 +72,7 @@ struct InsightsView: View {
                 figureTile(loc("Largest Depreciation"), insights.largestDepreciation,
                            detail: { $0.fraction.map { PercentageFormatter.signedString(fromFraction: $0) } ?? "" })
             }
+            .sensitive()
         }
     }
 
@@ -120,7 +120,7 @@ struct InsightsView: View {
                         HStack {
                             Text(row.name)
                             Spacer()
-                            Text(MoneyFormatter(currencyCode: row.currency).string(from: row.costPerWear ?? 0)).monospacedDigit()
+                            Text(MoneyFormatter(currencyCode: row.currency).string(from: row.costPerWear ?? 0)).monospacedDigit().sensitive()
                         }
                         .padding(.vertical, 5)
                         if row.id != rows.last?.id { Divider() }
@@ -153,10 +153,10 @@ struct InsightsView: View {
         section(loc("Composition"), question: loc("How is the collection made up?")) {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 chartBlock(loc("By Brand")) {
-                    HorizontalBarChart(items: insights.brandAllocation.map { allocationItem($0, money) }, accessibilityTitle: loc("Value by brand"))
+                    HorizontalBarChart(items: insights.brandAllocation.map { allocationItem($0, money) }, accessibilityTitle: loc("Value by brand")).sensitive()
                 }
                 chartBlock(loc("By Movement")) {
-                    HorizontalBarChart(items: insights.movementAllocation.map { allocationItem($0, money) }, accessibilityTitle: loc("Value by movement type"))
+                    HorizontalBarChart(items: insights.movementAllocation.map { allocationItem($0, money) }, accessibilityTitle: loc("Value by movement type")).sensitive()
                 }
                 chartBlock(loc("Acquisitions by Year")) {
                     HorizontalBarChart(
@@ -166,6 +166,7 @@ struct InsightsView: View {
                         },
                         accessibilityTitle: loc("Acquisitions by year")
                     )
+                    .sensitive()
                 }
             }
         }

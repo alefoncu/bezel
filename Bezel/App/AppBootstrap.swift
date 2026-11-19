@@ -7,10 +7,22 @@ enum AppBootstrap {
     case ready(ModelContainer)
     case failed(String)
 
+    /// The one store container for the process. App Intents and the menu bar item use it too, so every
+    /// part of the app sees the same data.
+    @MainActor private(set) static var shared: ModelContainer?
+
+    @MainActor
+    static func container() throws -> ModelContainer {
+        if let shared { return shared }
+        let container = try PersistenceController.makeAppContainer()
+        shared = container
+        return container
+    }
+
     @MainActor
     static func load() -> AppBootstrap {
         do {
-            return .ready(try PersistenceController.makeAppContainer())
+            return .ready(try container())
         } catch {
             return .failed(error.localizedDescription)
         }

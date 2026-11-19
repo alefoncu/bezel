@@ -188,14 +188,13 @@ struct WatchDetailView: View {
     private var dreamMetrics: some View {
         let money = MoneyFormatter(currencyCode: watch.valuationCurrency)
         return LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
-            MetricView(title: loc("Estimated Market Value"), value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set"))
+            MetricView(title: loc("Estimated Market Value"), value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set"), isSensitive: true)
             MetricView(
                 title: loc("Change Since Added"),
                 value: watch.dreamChangeSinceAdded.map { money.signedString(from: $0) } ?? "—",
-                detail: watch.dreamChangeFraction.map { PercentageFormatter.signedString(fromFraction: $0) }
-            )
-            MetricView(title: loc("Target Price"), value: watch.dreamTarget.map { money.string(from: $0) } ?? loc("Not set"))
-            MetricView(title: loc("Distance to Target"), value: watch.dreamTargetStatus.summary(currencyCode: watch.valuationCurrency))
+                detail: watch.dreamChangeFraction.map { PercentageFormatter.signedString(fromFraction: $0) }, isSensitive: true)
+            MetricView(title: loc("Target Price"), value: watch.dreamTarget.map { money.string(from: $0) } ?? loc("Not set"), isSensitive: true)
+            MetricView(title: loc("Distance to Target"), value: watch.dreamTargetStatus.summary(currencyCode: watch.valuationCurrency), isSensitive: true)
             MetricView(title: loc("Priority"), value: watch.dreamMetadata?.priority.title ?? "—")
         }
     }
@@ -205,13 +204,11 @@ struct WatchDetailView: View {
         return LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
             MetricView(
                 title: loc("Estimated Market Value"),
-                value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set")
-            )
+                value: watch.currentEstimatedValue.map { money.string(from: $0) } ?? loc("Not set"), isSensitive: true)
             MetricView(
                 title: loc("Gain/Loss"),
                 value: watch.gainLoss.map { money.signedString(from: $0) } ?? "—",
-                detail: watch.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) }
-            )
+                detail: watch.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) }, isSensitive: true)
             MetricView(
                 title: loc("Latest Timing"),
                 value: watch.latestTimingRate.map { TimingRateFormatter.string(secondsPerDay: $0) } ?? loc("No data")
@@ -242,7 +239,7 @@ struct WatchDetailView: View {
     private var tabContent: some View {
         switch tab {
         case .overview: WatchOverviewTab(watch: watch)
-        case .value: WatchValueTab(watch: watch)
+        case .value: WatchValueTab(watch: watch).sensitive()
         case .timing: WatchTimingTab(watch: watch)
         case .service: WatchServiceTab(watch: watch)
         case .documents: WatchDocumentsTab(watch: watch)

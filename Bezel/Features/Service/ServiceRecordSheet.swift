@@ -33,6 +33,11 @@ struct ServiceRecordSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                InvoiceReaderSection { extracted, url in
+                    ServiceInvoiceExtractor.apply(extracted, to: &draft)
+                    if !pendingFiles.contains(url) { pendingFiles.append(url) }
+                }
+
                 Section("Service") {
                     Picker("Type", selection: $draft.serviceType) {
                         ForEach(ServiceType.allCases, id: \.self) { Text($0.title).tag($0) }

@@ -6,8 +6,11 @@ import SwiftUI
 struct RateHistoryChart: View {
     let points: [RatePoint]
     var height: CGFloat = 220
+    /// Shows a button that opens the chart full size in a sheet.
+    var allowsExpand = false
 
     @State private var selectedDate: Date?
+    @State private var isExpanded = false
 
     private var yDomain: ClosedRange<Double> {
         let highs = points.map { $0.rate + $0.uncertainty } + [0]
@@ -30,9 +33,23 @@ struct RateHistoryChart: View {
                 .frame(maxWidth: .infinity, minHeight: height)
         } else {
             chart
+                .chartReveal()
                 .frame(height: height)
                 .accessibilityLabel("Rate history chart")
                 .accessibilityValue(summary)
+                .accessibilityChartDescriptor(RateChartDescriptor(points: points))
+                .overlay(alignment: .topLeading) {
+                    if allowsExpand {
+                        Button("Expand Chart", systemImage: "arrow.up.left.and.arrow.down.right") { isExpanded = true }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.glass)
+                            .controlSize(.small)
+                            .help("Expand Chart")
+                    }
+                }
+                .sheet(isPresented: $isExpanded) {
+                    ChartFocusSheet(title: "Rate history") { RateHistoryChart(points: points, height: 480) }
+                }
         }
     }
 

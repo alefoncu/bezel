@@ -79,10 +79,10 @@ struct WatchInspectorView: View {
 
             Section("Value") {
                 if let price = watch.purchasePrice {
-                    LabeledContent("Purchase Price", value: MoneyFormatter(currencyCode: watch.purchaseCurrency).string(from: price))
+                    LabeledContent("Purchase Price", value: MoneyFormatter(currencyCode: watch.purchaseCurrency).string(from: price)).sensitive()
                 }
                 if let value = watch.currentEstimatedValue {
-                    LabeledContent("Estimated Market Value", value: MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: value))
+                    LabeledContent("Estimated Market Value", value: MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: value)).sensitive()
                 } else {
                     LabeledContent("Estimated Market Value", value: loc("Not set"))
                 }
@@ -91,6 +91,7 @@ struct WatchInspectorView: View {
                         loc("Gain/Loss"),
                         value: "\(MoneyFormatter(currencyCode: watch.valuationCurrency).signedString(from: gain)) (\(PercentageFormatter.signedString(fromFraction: fraction)))"
                     )
+                    .sensitive()
                 }
             }
 

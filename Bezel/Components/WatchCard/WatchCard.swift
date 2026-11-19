@@ -4,6 +4,7 @@ import SwiftUI
 struct WatchCard: View {
     let watch: Watch
     var isSelected = false
+    @State private var isHovering = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
@@ -33,6 +34,7 @@ struct WatchCard: View {
                     .font(.title3.monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .sensitive()
             } else {
                 Text("No valuation")
                     .font(.callout)
@@ -41,7 +43,7 @@ struct WatchCard: View {
 
             HStack(spacing: Spacing.s) {
                 if let fraction = watch.gainFraction {
-                    Text(PercentageFormatter.signedString(fromFraction: fraction))
+                    Text(PercentageFormatter.signedString(fromFraction: fraction)).sensitive()
                 }
                 if let rate = watch.latestTimingRate {
                     Text(TimingRateFormatter.string(secondsPerDay: rate))
@@ -52,14 +54,17 @@ struct WatchCard: View {
             .lineLimit(1)
         }
         .padding(Spacing.s)
-        .background {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(isSelected ? Color.accentColor.opacity(0.16) : .clear)
-        }
+        .glassEffect(
+            isSelected ? .regular.tint(Color.accentColor.opacity(0.28)) : (isHovering ? .regular : .identity),
+            in: .rect(cornerRadius: 14)
+        )
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 1.5)
         }
+        .onHover { isHovering = $0 }
+        .bezelAnimation(.smooth(duration: 0.2), value: isHovering)
+        .bezelAnimation(.smooth(duration: 0.2), value: isSelected)
         .contentShape(.rect(cornerRadius: 14))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

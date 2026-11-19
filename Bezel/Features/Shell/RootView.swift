@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftData
 import SwiftUI
 
@@ -6,6 +7,9 @@ struct RootView: View {
     @State private var router: AppRouter
     @Environment(\.modelContext) private var modelContext
     @Environment(\.services) private var services
+    @Query private var allWatches: [Watch]
+    @AppStorage(SettingsKey.spotlightEnabled) private var spotlightEnabled = true
+    @AppStorage(SettingsKey.hideValues) private var hideValues = false
 
     init() {
         let stored = UserDefaults.standard.string(forKey: SettingsKey.startupSection)
@@ -39,6 +43,13 @@ struct RootView: View {
             router.services = services
         }
         .task { await ReminderService.syncAll(in: modelContext, scheduler: services.notifications) }
+        .task(id: spotlightSignature) { if !AppRuntime.isRunningTests { await SpotlightIndexer.reindex(allWatches) } }
+        .task(id: widgetSignature) { if !AppRuntime.isRunningTests { WidgetSnapshotWriter.update(allWatches) } }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let id = SpotlightIndexer.watchID(from: activity),
+                  let watch = allWatches.first(where: { $0.id == id }) else { return }
+            router.reveal(watch)
+        }
         .sheet(item: $router.activeSheet) { sheet in
             switch sheet {
             case .addWatch: AddWatchSheet()
@@ -49,6 +60,8 @@ struct RootView: View {
             case .reminder(let id): ReminderHost(watchID: id)
             case .addDream: DreamWatchSheet()
             case .wearLog(let id): WearLogHost(watchID: id)
+            case .surprise: SurpriseWatchSheet()
+            case .compare: CompareWatchesSheet(preselected: router.selectedWatchIDs)
             }
         }
         .confirmationDialog(
@@ -81,6 +94,26 @@ struct RootView: View {
 }
 
 private extension RootView {
+    /// Changes whenever something the widgets show may have changed.
+    var widgetSignature: Int {
+        var hasher = Hasher()
+        hasher.combine(hideValues)
+        for watch in allWatches {
+            hasher.combine(watch.id); hasher.combine(watch.currentEstimatedValue); hasher.combine(watch.ownershipStatus)
+            hasher.combine(watch.allWearLogs.count)
+            for task in watch.allServiceTasks { hasher.combine(task.dueDate); hasher.combine(task.isCompleted) }
+        }
+        return hasher.finalize()
+    }
+
+    /// Changes whenever something Spotlight shows about a watch changes.
+    var spotlightSignature: Int {
+        var hasher = Hasher()
+        hasher.combine(spotlightEnabled)
+        for watch in allWatches { hasher.combine(watch.id); hasher.combine(watch.displayName); hasher.combine(watch.reference); hasher.combine(watch.ownershipStatus) }
+        return hasher.finalize()
+    }
+
     var deletionTitle: String {
         router.pendingDeletion.count == 1 ? loc("Delete this watch?") : "Delete \(router.pendingDeletion.count) watches?"
     }
@@ -139,6 +172,13 @@ struct MainToolbar: ToolbarContent {
         }
         if router.section == .overview || router.section == .myWatches {
             ToolbarItem(placement: .primaryAction) { WearTodayMenu() }
+            ToolbarItem(placement: .primaryAction) {
+                Menu("Tools", systemImage: "wand.and.sparkles") {
+                    ActionButton(.surpriseMe, router: router)
+                    ActionButton(.compareWatches, router: router)
+                }
+                .help("Surprise Me and Compare Watches")
+            }
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Inspector", systemImage: "sidebar.trailing") {

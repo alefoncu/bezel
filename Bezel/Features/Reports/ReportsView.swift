@@ -31,7 +31,7 @@ struct ReportsView: View {
                 }
 
                 if watches.isEmpty {
-                    NoWatchesView(router: router)
+                    NoWatchesView(router: router, showsImport: false)
                         .frame(maxWidth: .infinity, minHeight: 240)
                     bringInSection
                 } else {
@@ -130,6 +130,10 @@ struct ReportsView: View {
                 }
                 importPlan = try CSVImporter.analyze(text, existing: watches, defaultCurrency: CurrencyPreference.stored)
             case .backup:
+                if BackupVault.isEncrypted(data) {
+                    errorMessage = loc("This backup is encrypted. Open it from Settings ▸ Data & Backup ▸ Check or Restore a Backup.")
+                    return
+                }
                 pendingBackup = try CollectionRestore.load(data)
             }
         } catch {

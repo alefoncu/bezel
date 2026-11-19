@@ -11,7 +11,14 @@ struct WatchGalleryView: View {
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
             ForEach(watches, id: \.id) { watch in
-                WatchCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
+                MotionReader { allowed in
+                    WatchCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
+                        .scrollTransition(.animated(.smooth).threshold(.visible(0.85))) { content, phase in
+                            content
+                                .opacity(allowed && !phase.isIdentity ? 0.55 : 1)
+                                .scaleEffect(allowed && !phase.isIdentity ? 0.96 : 1)
+                        }
+                }
                     .onTapGesture(count: 2) {
                         openWindow(id: WindowID.watchDetail, value: watch.id)
                     }

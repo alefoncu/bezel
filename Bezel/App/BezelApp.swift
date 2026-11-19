@@ -6,6 +6,7 @@ import SwiftUI
 struct BezelApp: App {
     @NSApplicationDelegateAdaptor(BezelApplicationDelegate.self) private var appDelegate
     private let bootstrap = AppBootstrap.load()
+    @AppStorage(SettingsKey.showMenuBarItem) private var showMenuBarItem = true
 
     var body: some Scene {
         // Main collection window.
@@ -38,6 +39,15 @@ struct BezelApp: App {
         Settings {
             content { SettingsView() }
         }
+
+        // SwiftUI writes this binding back even when the value hasn't changed; only store real changes.
+        MenuBarExtra(loc("Bezel"), systemImage: "watch.analog", isInserted: Binding(
+            get: { showMenuBarItem && !AppRuntime.isRunningTests },
+            set: { if showMenuBarItem != $0 { showMenuBarItem = $0 } }
+        )) {
+            content { MenuBarContent() }
+        }
+        .menuBarExtraStyle(.menu)
     }
 
     @ViewBuilder

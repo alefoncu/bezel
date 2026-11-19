@@ -51,13 +51,13 @@ struct WatchTableView: View {
                 .customizationID("year")
 
                 TableColumn("Purchase Price", value: \CollectionRow.purchaseSort) { row in
-                    Text(money(row.watch.purchasePrice, row.watch.purchaseCurrency)).monospacedDigit()
+                    Text(money(row.watch.purchasePrice, row.watch.purchaseCurrency)).monospacedDigit().sensitive()
                 }
                 .width(min: 90, ideal: 110)
                 .customizationID("purchasePrice")
 
                 TableColumn("Current Value", value: \CollectionRow.valueSort) { row in
-                    Text(money(row.watch.currentEstimatedValue, row.watch.valuationCurrency)).monospacedDigit()
+                    Text(money(row.watch.currentEstimatedValue, row.watch.valuationCurrency)).monospacedDigit().sensitive()
                 }
                 .width(min: 90, ideal: 110)
                 .customizationID("currentValue")
@@ -70,6 +70,7 @@ struct WatchTableView: View {
                         Text("\(formatter.signedString(from: gain))  \(PercentageFormatter.signedString(fromFraction: fraction))")
                             .monospacedDigit()
                             .lineLimit(1)
+                            .sensitive()
                     } else {
                         Text("—").foregroundStyle(.secondary)
                     }

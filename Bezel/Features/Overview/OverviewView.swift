@@ -9,6 +9,8 @@ struct OverviewView: View {
     private var watches: [Watch]
     @AppStorage(SettingsKey.preferredCurrency) private var currency = CurrencyPreference.defaultCode
     @AppStorage(SettingsKey.overviewRange) private var range: HistoryRange = .oneYear
+    @AppStorage(SettingsKey.hideValues) private var hideValues = false
+    @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 44
 
     private var owned: [Watch] { watches.filter { $0.ownershipStatus == .owned } }
 
@@ -25,11 +27,24 @@ struct OverviewView: View {
                     header(summary, series: series)
                     chartSection(series, currency: summary.currency, excluded: history.excluded)
                     summaryGrid(summary)
+                    CollectionSummaryCard(
+                        facts: CollectionNarrator.facts(
+                            summary: summary, attention: attention,
+                            performance: series.performance.map { ($0.change, $0.fraction, range.description) },
+                            hideValues: hideValues
+                        ),
+                        mode: .summary,
+                        title: "Collection Summary"
+                    )
                     if !attention.isEmpty { attentionSection(attention) }
                     collectionSection
                 }
                 .padding(Spacing.xl)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .background(alignment: .top) {
+                    DialBackdrop(fileName: (owned.first(where: { WearService.isWorn($0) }) ?? owned.first)?.primaryImageFileName)
+                        .frame(height: 340)
+                }
             }
         }
     }
@@ -43,10 +58,16 @@ struct OverviewView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(.secondary)
+            Text(DailyGreeting.message(for: watches))
+                .font(.callout)
+                .foregroundStyle(.secondary)
             Text(money.string(from: summary.currentValue))
-                .font(.system(size: 44, weight: .semibold).monospacedDigit())
+                .font(.system(size: heroSize, weight: .semibold).monospacedDigit())
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .contentTransition(.numericText())
+                .bezelAnimation(.smooth, value: summary.currentValue)
+                .sensitive()
             if let performance = series.performance {
                 let change = Decimal(performance.change)
                 Label {
@@ -60,6 +81,7 @@ struct OverviewView: View {
                 }
                 .font(.title3)
                 .foregroundStyle(performance.change >= 0 ? Color.green : Color.red)
+                .sensitive()
                 .accessibilityLabel("\(performance.change >= 0 ? "Gain" : "Loss") of \(money.string(from: Decimal(abs(performance.change)))), \(range.description)")
             }
             Text("Estimated market value")
@@ -77,8 +99,10 @@ struct OverviewView: View {
             ValueChart(
                 points: ValueHistory.downsample(series.points, maxCount: 120),
                 currencyCode: currency,
-                height: 220
+                height: 220,
+                allowsExpand: true
             )
+            .sensitive()
             ForEach(series.notes + (excluded > 0 ? ["\(excluded) \(excluded == 1 ? "watch uses" : "watches use") another currency and \(excluded == 1 ? "is" : "are") not in this chart."] : []), id: \.self) { note in
                 Text(note).font(.caption).foregroundStyle(.secondary)
             }
@@ -90,9 +114,9 @@ struct OverviewView: View {
         return VStack(alignment: .leading, spacing: Spacing.s) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
                 MetricView(title: loc("Watches"), value: "\(summary.watchCount)")
-                MetricView(title: loc("Invested Capital"), value: money.string(from: summary.investedCapital))
-                MetricView(title: loc("Estimated Value"), value: money.string(from: summary.currentValue))
-                MetricView(title: loc("Gain/Loss"), value: money.signedString(from: summary.gainLoss))
+                MetricView(title: loc("Invested Capital"), value: money.string(from: summary.investedCapital), isSensitive: true)
+                MetricView(title: loc("Estimated Value"), value: money.string(from: summary.currentValue), isSensitive: true)
+                MetricView(title: loc("Gain/Loss"), value: money.signedString(from: summary.gainLoss), isSensitive: true)
             }
             ForEach(notes(for: summary), id: \.self) { note in
                 Text(note).font(.caption).foregroundStyle(.secondary)
@@ -123,6 +147,7 @@ struct OverviewView: View {
                         HStack(spacing: Spacing.m) {
                             Image(systemName: symbol(for: item.kind))
                                 .foregroundStyle(.orange)
+                                .symbolEffect(.pulse, options: .repeat(2), isActive: item.kind == .serviceOverdue)
                                 .frame(width: 20)
                             Text(item.message)
                                 .multilineTextAlignment(.leading)

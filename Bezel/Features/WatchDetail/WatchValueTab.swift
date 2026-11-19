@@ -98,7 +98,8 @@ struct WatchValueTab: View {
             ValueChart(
                 points: visible,
                 currencyCode: watch.valuationCurrency,
-                reference: referenceLine
+                reference: referenceLine,
+                allowsExpand: true
             )
             if MarketValueService.isStale(watch), let latest = MarketValueService.latestEstimate(of: watch) {
                 Label("The latest estimate is from \(RelativeDateFormatter.string(from: latest.date)). Record a new valuation to keep this current.",

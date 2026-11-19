@@ -30,6 +30,8 @@ struct DetailSection: View {
     let title: String
     let rows: [(label: String, value: String?)]
     var footnote: String?
+    /// Labels whose values are private figures, blurred while Hide Values is on.
+    var sensitiveLabels: Set<String> = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
@@ -41,6 +43,7 @@ struct DetailSection: View {
                         Spacer(minLength: Spacing.l)
                         if let value = row.value, !value.isEmpty {
                             Text(value).multilineTextAlignment(.trailing).textSelection(.enabled)
+                                .modifier(ConditionalSensitive(isOn: sensitiveLabels.contains(row.label)))
                         } else {
                             Text("—").foregroundStyle(.tertiary)
                         }
@@ -54,5 +57,13 @@ struct DetailSection: View {
                 Text(footnote).font(.caption).foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+/// Applies `.sensitive()` only when asked.
+struct ConditionalSensitive: ViewModifier {
+    let isOn: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+        if isOn { content.sensitive() } else { content }
     }
 }

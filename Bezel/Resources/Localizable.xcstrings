@@ -7180,6 +7180,996 @@
           }
         }
       }
+    },
+    "%lld watches, %lld valuations, %lld timing measurements, %lld service records, %lld document entries and %lld wear days.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld relojes, %lld valoraciones, %lld mediciones de precisión, %lld registros de servicio, %lld entradas de documentos y %lld días de uso."
+          }
+        }
+      }
+    },
+    "A new day. The wrist is still free.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un día nuevo. La muñeca aún está libre."
+          }
+        }
+      }
+    },
+    "A sample watch to explore Bezel. Delete it any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un reloj de ejemplo para explorar Bezel. Puedes borrarlo cuando quieras."
+          }
+        }
+      }
+    },
+    "Add a Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir un reloj"
+          }
+        }
+      }
+    },
+    "Add a watch to your collection first.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero añade un reloj a tu colección."
+          }
+        }
+      }
+    },
+    "Add your first watch to track its value, accuracy and history.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade tu primer reloj para seguir su valor, precisión e historial."
+          }
+        }
+      }
+    },
+    "Already worn today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya lo has llevado hoy."
+          }
+        }
+      }
+    },
+    "An encrypted backup is locked with a passphrase that only you know. It can't be opened without it, and it can't be recovered if forgotten. Every backup is read back after saving so you know what it holds.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia cifrada se protege con una contraseña que solo tú conoces. No se puede abrir sin ella ni recuperar si la olvidas. Cada copia se vuelve a leer tras guardarla para que sepas qué contiene."
+          }
+        }
+      }
+    },
+    "Another": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro"
+          }
+        }
+      }
+    },
+    "At least 8 characters. If you forget it, the backup can't be opened by anyone, including us.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al menos 8 caracteres. Si la olvidas, nadie podrá abrir la copia, tampoco nosotros."
+          }
+        }
+      }
+    },
+    "Bezel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezel"
+          }
+        }
+      }
+    },
+    "Bezel already follows the system Reduce Motion setting. This switch also turns off the drifting backdrop and trackpad haptics.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezel ya respeta el ajuste «Reducir movimiento» del sistema. Este interruptor también desactiva el fondo animado y los hápticos del trackpad."
+          }
+        }
+      }
+    },
+    "Blurs prices and estimated values across the app, handy for screen sharing (also View ▸ Hide Values, ⇧⌘H). Spotlight shows only brand, model and reference, never prices.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difumina precios y valores estimados en toda la app, útil al compartir pantalla (también en Visualización ▸ Ocultar valores, ⇧⌘H). Spotlight solo muestra marca, modelo y referencia, nunca precios."
+          }
+        }
+      }
+    },
+    "Bring Your Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae tus datos"
+          }
+        }
+      }
+    },
+    "Case": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caja"
+          }
+        }
+      }
+    },
+    "Check or Restore a Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar o restaurar una copia…"
+          }
+        }
+      }
+    },
+    "Choose Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir relojes"
+          }
+        }
+      }
+    },
+    "Choose Watches to Compare": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige relojes para comparar"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Compare Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar relojes"
+          }
+        }
+      }
+    },
+    "Compare Watches…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar relojes…"
+          }
+        }
+      }
+    },
+    "Early start. Pick something worth the sunrise.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madrugón. Elige algo que merezca el amanecer."
+          }
+        }
+      }
+    },
+    "Enter it by hand.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introdúcelo a mano."
+          }
+        }
+      }
+    },
+    "Evening. A good time for something dressier.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atardecer. Buen momento para algo más elegante."
+          }
+        }
+      }
+    },
+    "Expand Chart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliar gráfico"
+          }
+        }
+      }
+    },
+    "Explore with a sample watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora con un reloj de ejemplo."
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar"
+          }
+        }
+      }
+    },
+    "Export Encrypted Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar copia cifrada…"
+          }
+        }
+      }
+    },
+    "Field Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloj de campo"
+          }
+        }
+      }
+    },
+    "Fill from a Document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellenar desde un documento"
+          }
+        }
+      }
+    },
+    "Filled from “%@”. Review before saving.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellenado desde «%@». Revísalo antes de guardar."
+          }
+        }
+      }
+    },
+    "Golden hour calls for a watch with a bit of shine.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La hora dorada pide un reloj con algo de brillo."
+          }
+        }
+      }
+    },
+    "Good morning. Which watch sets the tone today?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buenos días. ¿Qué reloj marca el tono hoy?"
+          }
+        }
+      }
+    },
+    "Hidden": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculto"
+          }
+        }
+      }
+    },
+    "Hide Values": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar valores"
+          }
+        }
+      }
+    },
+    "Hide values": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar valores"
+          }
+        }
+      }
+    },
+    "Import a CSV or a backup.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa un CSV o una copia."
+          }
+        }
+      }
+    },
+    "It's not too late to choose a watch for today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún estás a tiempo de elegir reloj para hoy."
+          }
+        }
+      }
+    },
+    "Last worn %lld days ago.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último uso hace %lld días."
+          }
+        }
+      }
+    },
+    "Late already. Did you wear one today?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya es tarde. ¿Has llevado alguno hoy?"
+          }
+        }
+      }
+    },
+    "Latest Rate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última marcha"
+          }
+        }
+      }
+    },
+    "Made %@. It holds %@ Restoring only adds watches that aren't already in your collection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creada el %@. Contiene %@ Al restaurar solo se añaden los relojes que aún no están en tu colección."
+          }
+        }
+      }
+    },
+    "Move the pointer along the chart to read each value.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve el puntero por el gráfico para leer cada valor."
+          }
+        }
+      }
+    },
+    "Never worn yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún sin usar."
+          }
+        }
+      }
+    },
+    "No readable text was found in that file.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró texto legible en ese archivo."
+          }
+        }
+      }
+    },
+    "No watches yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay relojes"
+          }
+        }
+      }
+    },
+    "Nothing on the wrist yet today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía nada en la muñeca hoy."
+          }
+        }
+      }
+    },
+    "Nothing to Pick": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que elegir"
+          }
+        }
+      }
+    },
+    "Open Bezel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Bezel"
+          }
+        }
+      }
+    },
+    "Passphrase": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraseña"
+          }
+        }
+      }
+    },
+    "Pick between two and five watches from the menu above.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige de dos a cinco relojes en el menú de arriba."
+          }
+        }
+      }
+    },
+    "Protect Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proteger copia"
+          }
+        }
+      }
+    },
+    "Protected Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia protegida"
+          }
+        }
+      }
+    },
+    "Quiet night. Rest your watches, or log today's.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noche tranquila. Deja descansar los relojes o registra el de hoy."
+          }
+        }
+      }
+    },
+    "Rate history": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de marcha"
+          }
+        }
+      }
+    },
+    "Read an Invoice…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer una factura…"
+          }
+        }
+      }
+    },
+    "Reads a PDF, photo or text file with Apple Intelligence, entirely on this Mac, and fills the form. Check every field before saving.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee un PDF, foto o archivo de texto con Apple Intelligence, íntegramente en este Mac, y rellena el formulario. Revisa cada campo antes de guardar."
+          }
+        }
+      }
+    },
+    "Reduce animations and haptics": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir animaciones y hápticos"
+          }
+        }
+      }
+    },
+    "Repeat passphrase": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repite la contraseña"
+          }
+        }
+      }
+    },
+    "Restore Missing Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar relojes que faltan"
+          }
+        }
+      }
+    },
+    "Restored %lld watches.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han restaurado %lld relojes."
+          }
+        }
+      }
+    },
+    "Sample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejemplo"
+          }
+        }
+      }
+    },
+    "Saved “%@”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado «%@»."
+          }
+        }
+      }
+    },
+    "Show Bezel in the menu bar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Bezel en la barra de menús"
+          }
+        }
+      }
+    },
+    "Show watches in Spotlight": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar relojes en Spotlight"
+          }
+        }
+      }
+    },
+    "Surprise Me": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorpréndeme"
+          }
+        }
+      }
+    },
+    "Surprise Me and Compare Watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorpréndeme y comparar relojes"
+          }
+        }
+      }
+    },
+    "Surprise Me…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorpréndeme…"
+          }
+        }
+      }
+    },
+    "The day isn't over. Log a watch for tonight.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El día no ha terminado. Registra un reloj para esta noche."
+          }
+        }
+      }
+    },
+    "The on-device model is still downloading. Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo del dispositivo aún se está descargando. Inténtalo más tarde."
+          }
+        }
+      }
+    },
+    "The on-device model isn't available right now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo del dispositivo no está disponible ahora mismo."
+          }
+        }
+      }
+    },
+    "The passphrase couldn't be processed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo procesar la contraseña."
+          }
+        }
+      }
+    },
+    "The passphrase is wrong, or the file is damaged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La contraseña es incorrecta o el archivo está dañado."
+          }
+        }
+      }
+    },
+    "This Mac doesn't support Apple Intelligence.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac no es compatible con Apple Intelligence."
+          }
+        }
+      }
+    },
+    "This backup is encrypted. Open it from Settings ▸ Data & Backup ▸ Check or Restore a Backup.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia está cifrada. Ábrela desde Ajustes ▸ Datos y copia ▸ Comprobar o restaurar una copia."
+          }
+        }
+      }
+    },
+    "This backup isn't encrypted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia no está cifrada."
+          }
+        }
+      }
+    },
+    "Today on your wrist: %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy en tu muñeca: %@."
+          }
+        }
+      }
+    },
+    "Tools": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramientas"
+          }
+        }
+      }
+    },
+    "Try a Sample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba un ejemplo"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in System Settings to use this.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Apple Intelligence en Ajustes del Sistema para usar esto."
+          }
+        }
+      }
+    },
+    "Unlock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear"
+          }
+        }
+      }
+    },
+    "Unlock Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear copia"
+          }
+        }
+      }
+    },
+    "Up to five watches. Values are in each watch's own currency.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta cinco relojes. Los valores están en la moneda de cada reloj."
+          }
+        }
+      }
+    },
+    "Use a passphrase of at least 8 characters.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa una contraseña de al menos 8 caracteres."
+          }
+        }
+      }
+    },
+    "Value history": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de valor"
+          }
+        }
+      }
+    },
+    "Verified: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificada: %@"
+          }
+        }
+      }
+    },
+    "Wearing today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy en la muñeca"
+          }
+        }
+      }
+    },
+    "Winding down. Time to put the day on record.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de jornada. Es hora de dejar constancia del día."
+          }
+        }
+      }
+    },
+    "Written on this Mac from the figures shown here. It can make mistakes; it isn't financial advice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redactado en este Mac a partir de las cifras mostradas. Puede equivocarse y no es asesoramiento financiero."
+          }
+        }
+      }
+    },
+    "Your Collection Starts Here": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección empieza aquí"
+          }
+        }
+      }
+    },
+    "Your collection is waiting for the afternoon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu colección espera a la tarde."
+          }
+        }
+      }
+    },
+    "Summary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Write Summary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redactar resumen"
+          }
+        }
+      }
+    },
+    "Rewrite": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reescribir"
+          }
+        }
+      }
+    },
+    "Wear It Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llevarlo hoy"
+          }
+        }
+      }
+    },
+    "Logged": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrado"
+          }
+        }
+      }
+    },
+    "Backup Verified": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia verificada"
+          }
+        }
+      }
+    },
+    "Couldn't Open Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir la copia"
+          }
+        }
+      }
+    },
+    "Estimated value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor estimado"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -34,7 +34,7 @@ struct WatchDetailsTab: View {
                     (loc("Purchase Location"), watch.purchaseRecord?.purchaseLocation),
                     ("Condition at Purchase", watch.purchaseRecord.map { $0.conditionAtPurchase.title }),
                     ("Condition", watch.condition.title),
-                ])
+                ], sensitiveLabels: [loc("Purchase Price")])
 
                 DetailSection(title: loc("Set"), rows: [
                     (loc("Box"), watch.boxStatus.title),

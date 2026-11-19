@@ -186,6 +186,7 @@ struct TimingSyncSheet: View {
 
     private func capture() {
         step = .captured(Date.now) // Capture at the instant either input fires.
+        Haptics.tap()
     }
 
     private func offsetDescription(_ offset: Double) -> String {
@@ -202,6 +203,7 @@ struct TimingSyncSheet: View {
                 position: isFirstMeasurement ? .unknown : position, wearState: wearState, notes: note, in: context
             )
             step = .saved(rate: session.calculatedRateSecondsPerDay, confidence: session.confidenceLevel)
+            Haptics.generic()
         } catch {
             errorMessage = error.localizedDescription
         }

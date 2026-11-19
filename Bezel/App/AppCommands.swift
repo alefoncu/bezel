@@ -22,6 +22,13 @@ struct AppCommands: Commands {
 
         // View
         CommandGroup(after: .toolbar) {
+            // A plain button that reads the setting when pressed. Binding an @AppStorage value inside
+            // Commands makes SwiftUI rebuild the menu endlessly.
+            Button("Hide or Show Values", systemImage: "eye.slash") {
+                let defaults = UserDefaults.standard
+                defaults.set(!defaults.bool(forKey: SettingsKey.hideValues), forKey: SettingsKey.hideValues)
+            }
+            .keyboardShortcut("h", modifiers: [.command, .shift])
             Button("Quick Actions…", systemImage: "command") { router?.isQuickActionsPresented = true }
                 .keyboardShortcut("k")
                 .disabled(router == nil)
@@ -53,6 +60,9 @@ struct AppCommands: Commands {
             ActionButton(.addReminder, router: router)
             Divider()
             ActionButton(.archiveWatch, router: router)
+            Divider()
+            ActionButton(.surpriseMe, router: router)
+            ActionButton(.compareWatches, router: router)
         }
 
         CommandMenu("Timing") {

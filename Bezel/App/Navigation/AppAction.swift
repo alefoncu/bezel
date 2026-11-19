@@ -7,6 +7,7 @@ enum AppAction: String, CaseIterable, Identifiable {
     case addServiceRecord, addReminder, importDocument
     case exportCollection
     case showGalleryView, showListView
+    case surpriseMe, compareWatches
 
     var id: String { rawValue }
 
@@ -28,6 +29,8 @@ enum AppAction: String, CaseIterable, Identifiable {
         case .exportCollection: loc("Export Collection…")
         case .showGalleryView: loc("Gallery View")
         case .showListView: loc("List View")
+        case .surpriseMe: loc("Surprise Me…")
+        case .compareWatches: loc("Compare Watches…")
         }
     }
 
@@ -49,6 +52,8 @@ enum AppAction: String, CaseIterable, Identifiable {
         case .exportCollection: "square.and.arrow.up"
         case .showGalleryView: "square.grid.2x2"
         case .showListView: "list.bullet"
+        case .surpriseMe: "dice"
+        case .compareWatches: "rectangle.split.3x1"
         }
     }
 
