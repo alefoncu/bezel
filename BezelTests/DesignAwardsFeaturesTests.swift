@@ -32,6 +32,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func greetingNamesTheWatchOnTheWristAndIsStablePerDay() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let watch = try makeWatch(context, "Submariner")
         let before = DailyGreeting.message(for: [watch], now: date(15, hour: 9), calendar: calendar)
@@ -56,6 +57,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func surprisePickerSkipsWornExcludedAndNonOwnedWatches() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let worn = try makeWatch(context, "Worn")
         let free = try makeWatch(context, "Free")
@@ -76,6 +78,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func surprisePickerFavoursTheLongestUnworn() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let recent = try makeWatch(context, "Recent")
         let neglected = try makeWatch(context, "Neglected")
@@ -123,6 +126,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func verifierReadsBackWhatTheBackupHolds() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let watch = try makeWatch(context, "Submariner", value: 12_000, price: 9_000)
         try WearService.wear(watch, on: date(15), in: context, now: date(15), calendar: calendar)
@@ -195,6 +199,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func widgetSnapshotNeverCarriesValuesWhenHidden() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let watch = try makeWatch(context, "Submariner", value: 12_000, price: 9_000)
         try WearService.wear(watch, on: date(15), in: context, now: date(15), calendar: calendar)
@@ -210,6 +215,7 @@ struct DesignAwardsFeaturesTests {
 
     @Test func spotlightItemsCarryNoPrices() throws {
         let container = try PersistenceController.makeInMemoryContainer()
+        defer { withExtendedLifetime(container) {} }
         let context = container.mainContext
         let watch = try makeWatch(context, "Submariner", value: 12_345, price: 9_876)
         watch.reference = "126610LV"
