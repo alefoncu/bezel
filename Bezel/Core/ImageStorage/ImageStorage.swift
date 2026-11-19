@@ -30,10 +30,14 @@ final class FileImageStorage: ImageStorage, @unchecked Sendable {
 
     let directory: URL
     private let cache = NSCache<NSString, CGImage>()
+    /// Sizes cached per file, so `delete` can evict them.
+    private let cachedSizes = NSCache<NSString, NSMutableSet>()
 
     init(directory: URL) {
         self.directory = directory
         cache.countLimit = 200
+        // Bound by decoded bytes, not just count: 600 px thumbnails are ~1.4 MB each.
+        cache.totalCostLimit = 96 * 1024 * 1024
     }
 
     static var defaultDirectory: URL {
@@ -68,7 +72,11 @@ final class FileImageStorage: ImageStorage, @unchecked Sendable {
 
     func delete(fileName: String) {
         try? FileManager.default.removeItem(at: fileURL(for: fileName))
-        // Cached thumbnails for this file are keyed by name and size; they expire with the cache.
+        let name = fileName as NSString
+        if let sizes = cachedSizes.object(forKey: name) {
+            for size in sizes { cache.removeObject(forKey: "\(fileName)#\(size)" as NSString) }
+            cachedSizes.removeObject(forKey: name)
+        }
     }
 
     func thumbnail(fileName: String, maxPixelSize: Int) -> CGImage? {
@@ -77,7 +85,11 @@ final class FileImageStorage: ImageStorage, @unchecked Sendable {
         guard let source = CGImageSourceCreateWithURL(fileURL(for: fileName) as CFURL, nil),
               let image = Self.downsample(source, maxPixelSize: maxPixelSize)
         else { return nil }
-        cache.setObject(image, forKey: key)
+        cache.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
+        let name = fileName as NSString
+        let sizes = cachedSizes.object(forKey: name) ?? NSMutableSet()
+        sizes.add(maxPixelSize)
+        cachedSizes.setObject(sizes, forKey: name)
         return image
     }
 

@@ -9,6 +9,10 @@ struct WatchWearSection: View {
     @State private var showingLog = false
     @State private var logToDelete: WearLog?
     @State private var errorMessage: String?
+    @State private var revision = 0
+    @State private var overviewMemo = Memo<OverviewKey, WearOverview>()
+
+    private struct OverviewKey: Equatable { var revision: Int; var count: Int; var day: Date }
 
     private var recentLogs: [WearLog] {
         Array(watch.allWearLogs.sorted { $0.date > $1.date }.prefix(8))
@@ -16,7 +20,9 @@ struct WatchWearSection: View {
 
     var body: some View {
         let frequency = WearStatistics.recentFrequency(watch, window: 90)
-        let overview = WearStatistics.overview(for: allWatches, period: .thisYear)
+        // The ranking walks every watch's wear history, so it is reused until the data is saved again.
+        let overviewKey = OverviewKey(revision: revision, count: allWatches.count, day: Calendar.current.startOfDay(for: .now))
+        let overview = overviewMemo.get(overviewKey) { WearStatistics.overview(for: allWatches, period: .thisYear) }
         let share = overview.summaries.first { $0.id == watch.id }?.share
 
         VStack(alignment: .leading, spacing: Spacing.m) {
@@ -53,6 +59,7 @@ struct WatchWearSection: View {
                 }
             }
         }
+        .tracksSavedData($revision)
         .sheet(isPresented: $showingLog) { WearLogSheet(watch: watch) }
         .confirmationDialog("Remove this wear day?", isPresented: Binding(get: { logToDelete != nil }, set: { if !$0 { logToDelete = nil } }), titleVisibility: .visible) {
             Button("Remove", role: .destructive) { removeLog() }

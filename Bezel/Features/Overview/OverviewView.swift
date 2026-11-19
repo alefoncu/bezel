@@ -11,6 +11,13 @@ struct OverviewView: View {
     @AppStorage(SettingsKey.overviewRange) private var range: HistoryRange = .oneYear
     @AppStorage(SettingsKey.hideValues) private var hideValues = false
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 44
+    @State private var revision = 0
+    @State private var summaryMemo = Memo<DataKey, PortfolioSummary>()
+    @State private var attentionMemo = Memo<DataKey, [AttentionItem]>()
+    @State private var historyMemo = Memo<DataKey, (items: [WatchValuation], excluded: Int)>()
+
+    /// Identifies the data the aggregates were computed from.
+    private struct DataKey: Equatable { var revision: Int; var count: Int; var currency: String; var day: Date }
 
     private var owned: [Watch] { watches.filter { $0.ownershipStatus == .owned } }
 
@@ -18,9 +25,11 @@ struct OverviewView: View {
         if owned.isEmpty {
             NoWatchesView(router: router)
         } else {
-            let summary = PortfolioCalculator.summary(for: watches, currency: currency)
-            let attention = AttentionService.items(for: watches)
-            let history = PortfolioHistory.snapshots(from: watches, currency: currency)
+            let key = DataKey(revision: revision, count: watches.count, currency: currency,
+                              day: Calendar.current.startOfDay(for: .now))
+            let summary = summaryMemo.get(key) { PortfolioCalculator.summary(for: watches, currency: currency) }
+            let attention = attentionMemo.get(key) { AttentionService.items(for: watches) }
+            let history = historyMemo.get(key) { PortfolioHistory.snapshots(from: watches, currency: currency) }
             let series = PortfolioHistory.series(history.items, range: range)
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xxl) {
@@ -41,6 +50,7 @@ struct OverviewView: View {
                 }
                 .padding(Spacing.xl)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .tracksSavedData($revision)
                 .background(alignment: .top) {
                     DialBackdrop(fileName: (owned.first(where: { WearService.isWorn($0) }) ?? owned.first)?.primaryImageFileName)
                         .frame(height: 340)

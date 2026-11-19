@@ -143,7 +143,7 @@ struct FuzzTests {
     }
 
     /// Everything that must be true of the data no matter what the user did.
-    private func invariants(_ r: Runner) throws -> [String] {
+    private func invariants(_ r: Runner, deep: Bool = true) throws -> [String] {
         var problems: [String] = []
         let watches = r.watches()
         let calendar = Calendar.current
@@ -185,6 +185,10 @@ struct FuzzTests {
         if try ctx.fetch(FetchDescriptor<WearLog>()).contains(where: { $0.watch == nil }) { problems.append("orphan WearLog") }
         if try ctx.fetch(FetchDescriptor<DreamWatchMetadata>()).contains(where: { $0.watch == nil }) { problems.append("orphan DreamWatchMetadata") }
 
+        // The derived views and the backup round trip walk the whole collection, so they run periodically
+        // (see `randomOperationSequences…`) rather than after every single operation.
+        guard deep else { return problems }
+
         // Derived views of the data must agree with it and never trap.
         let summary = PortfolioCalculator.summary(for: watches, currency: "EUR")
         if summary.watchCount != watches.filter({ $0.ownershipStatus == .owned }).count { problems.append("portfolio count mismatch") }
@@ -217,7 +221,7 @@ struct FuzzTests {
                 Issue.record("seed \(seed) step \(i) threw \(error). Trail: \(runner.trail.suffix(8))")
                 return
             }
-            let problems = try invariants(runner)
+            let problems = try invariants(runner, deep: i % 10 == 9 || i == steps - 1)
             if !problems.isEmpty {
                 Issue.record("seed \(seed) broke an invariant at step \(i): \(problems). Last operations: \(runner.trail.suffix(6))")
                 return

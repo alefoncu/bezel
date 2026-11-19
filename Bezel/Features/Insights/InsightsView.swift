@@ -10,14 +10,24 @@ struct InsightsView: View {
     @AppStorage(SettingsKey.preferredCurrency) private var currency = CurrencyPreference.defaultCode
     @AppStorage(SettingsKey.insightsPeriod) private var period: InsightsPeriod = .thisYear
 
+    @State private var revision = 0
+    @State private var insightsMemo = Memo<DataKey, CollectionInsights>()
+    @State private var wearMemo = Memo<WearKey, WearOverview>()
+
+    private struct DataKey: Equatable { var revision: Int; var count: Int; var currency: String }
+    private struct WearKey: Equatable { var data: DataKey; var period: InsightsPeriod; var day: Date }
+
     private var owned: [Watch] { watches.filter { $0.ownershipStatus == .owned } }
 
     var body: some View {
         if owned.isEmpty {
             NoWatchesView(router: router)
         } else {
-            let insights = CollectionInsightsCalculator.compute(for: watches, currency: currency)
-            let wear = WearStatistics.overview(for: watches, period: period)
+            let key = DataKey(revision: revision, count: watches.count, currency: currency)
+            let insights = insightsMemo.get(key) { CollectionInsightsCalculator.compute(for: watches, currency: currency) }
+            let wear = wearMemo.get(WearKey(data: key, period: period, day: Calendar.current.startOfDay(for: .now))) {
+                WearStatistics.overview(for: watches, period: period)
+            }
             let money = MoneyFormatter(currencyCode: currency)
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xxl) {
@@ -30,6 +40,7 @@ struct InsightsView: View {
                 }
                 .padding(Spacing.xl)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .tracksSavedData($revision)
             }
         }
     }

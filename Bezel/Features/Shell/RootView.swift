@@ -7,9 +7,6 @@ struct RootView: View {
     @State private var router: AppRouter
     @Environment(\.modelContext) private var modelContext
     @Environment(\.services) private var services
-    @Query private var allWatches: [Watch]
-    @AppStorage(SettingsKey.spotlightEnabled) private var spotlightEnabled = true
-    @AppStorage(SettingsKey.hideValues) private var hideValues = false
 
     init() {
         let stored = UserDefaults.standard.string(forKey: SettingsKey.startupSection)
@@ -43,11 +40,10 @@ struct RootView: View {
             router.services = services
         }
         .task { await ReminderService.syncAll(in: modelContext, scheduler: services.notifications) }
-        .task(id: spotlightSignature) { if !AppRuntime.isRunningTests { await SpotlightIndexer.reindex(allWatches) } }
-        .task(id: widgetSignature) { if !AppRuntime.isRunningTests { WidgetSnapshotWriter.update(allWatches) } }
+        .background(IndexingCoordinator())
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             guard let id = SpotlightIndexer.watchID(from: activity),
-                  let watch = allWatches.first(where: { $0.id == id }) else { return }
+                  let watch = try? modelContext.fetch(FetchDescriptor<Watch>(predicate: #Predicate { $0.id == id })).first else { return }
             router.reveal(watch)
         }
         .sheet(item: $router.activeSheet) { sheet in
@@ -93,7 +89,21 @@ struct RootView: View {
     }
 }
 
-private extension RootView {
+/// Keeps Spotlight and the widgets in sync with the collection. It lives in its own view so its
+/// change signatures (which walk every watch) are recomputed only when the data changes, not each
+/// time the main window re-renders (for example on every keystroke in the search field).
+private struct IndexingCoordinator: View {
+    @Query private var allWatches: [Watch]
+    @AppStorage(SettingsKey.spotlightEnabled) private var spotlightEnabled = true
+    @AppStorage(SettingsKey.hideValues) private var hideValues = false
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .task(id: spotlightSignature) { if !AppRuntime.isRunningTests { await SpotlightIndexer.reindex(allWatches) } }
+            .task(id: widgetSignature) { if !AppRuntime.isRunningTests { WidgetSnapshotWriter.update(allWatches) } }
+    }
+
     /// Changes whenever something the widgets show may have changed.
     var widgetSignature: Int {
         var hasher = Hasher()
@@ -113,7 +123,9 @@ private extension RootView {
         for watch in allWatches { hasher.combine(watch.id); hasher.combine(watch.displayName); hasher.combine(watch.reference); hasher.combine(watch.ownershipStatus) }
         return hasher.finalize()
     }
+}
 
+private extension RootView {
     var deletionTitle: String {
         router.pendingDeletion.count == 1 ? loc("Delete this watch?") : "Delete \(router.pendingDeletion.count) watches?"
     }
