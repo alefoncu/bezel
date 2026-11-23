@@ -7,9 +7,8 @@ struct AppServices: Sendable {
     var notifications: any NotificationScheduling
     var documents: any DocumentStorage
 
-    /// V1: manual valuations only.
     static let live = AppServices(
-        marketData: ManualMarketDataProvider(),
+        marketData: AppRuntime.isRunningTests ? ManualMarketDataProvider() : DialsMarketDataProvider(),
         imageStorage: FileImageStorage(directory: FileImageStorage.defaultDirectory),
         notifications: UserNotificationScheduler(),
         documents: FileDocumentStorage(directory: FileDocumentStorage.defaultDirectory)
@@ -51,6 +50,7 @@ enum SettingsKey {
     static let reduceAnimations = "settings.reduceAnimations"
     static let hideValues = "settings.hideValues"
     static let spotlightEnabled = "settings.spotlightEnabled"
+    static let automaticMarketRefresh = "settings.automaticMarketRefresh"
     static let showMenuBarItem = "settings.showMenuBarItem"
 }
 

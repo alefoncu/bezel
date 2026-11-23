@@ -8,7 +8,7 @@ struct WatchCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 520)
+            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 520, identity: watch.marketIdentity)
                 .aspectRatio(1, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 10))
 

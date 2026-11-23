@@ -29,7 +29,7 @@ enum WatchCondition: String, Codable, CaseIterable, Sendable, TitledEnum {
 }
 
 enum PriceSource: String, Codable, CaseIterable, Sendable, TitledEnum {
-    case purchase, manual, mock, provider
+    case purchase, manual, mock, provider, listingMarket
 }
 
 enum DocumentType: String, Codable, CaseIterable, Sendable, TitledEnum {

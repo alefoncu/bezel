@@ -5,9 +5,12 @@ import SwiftUI
 struct WatchValueTab: View {
     let watch: Watch
     @Environment(\.modelContext) private var context
+    @Environment(\.services) private var services
     @AppStorage(SettingsKey.watchValueRange) private var range: HistoryRange = .all
     @State private var showAllHistory = false
     @State private var isRecording = false
+    @State private var isRefreshing = false
+    @State private var refreshMessage: String?
     @State private var pointToDelete: PricePoint?
     @State private var errorMessage: String?
 
@@ -16,7 +19,7 @@ struct WatchValueTab: View {
     }
 
     private var latestEstimate: PricePoint? {
-        history.first { $0.source != .purchase }
+        MarketValueService.currentEstimate(of: watch)
     }
 
     var body: some View {
@@ -43,7 +46,7 @@ struct WatchValueTab: View {
                 (loc("Change Since Added"), watch.dreamChangeSinceAdded.map { change in
                     "\(MoneyFormatter(currencyCode: currency).signedString(from: change))" + (watch.dreamChangeFraction.map { " (\(PercentageFormatter.signedString(fromFraction: $0)))" } ?? "")
                 }),
-            ], footnote: loc("Market values are estimates you record, not prices anyone has offered."))
+            ], footnote: marketFootnote)
 
             historySection
         }
@@ -64,7 +67,7 @@ struct WatchValueTab: View {
                 ("As of", latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
                 (loc("Source"), latestEstimate.map(PriceSourceLabel.text(for:))),
                 (loc("Gain/Loss"), gainText),
-            ], footnote: loc("Market values are estimates, not transaction prices."))
+            ], footnote: marketFootnote)
 
             DetailSection(title: loc("Insurance Value"), rows: [
                 (loc("Insurance Value"), watch.insuranceValue.map { money($0, watch.valuationCurrency) }),
@@ -93,8 +96,13 @@ struct WatchValueTab: View {
                 Text("Estimated Value").font(.headline).accessibilityAddTraits(.isHeader)
                 Spacer()
                 RangePicker(range: $range)
+                if !watch.reference.trimmed.isEmpty, services.marketData.id == "dials" {
+                    Button("Refresh Market Price", systemImage: "arrow.clockwise") { Task { await refreshMarket() } }
+                        .disabled(isRefreshing)
+                }
                 Button("Record Valuation…", systemImage: "plus") { isRecording = true }
             }
+            if let refreshMessage { Text(refreshMessage).font(.callout).foregroundStyle(.secondary) }
             ValueChart(
                 points: visible,
                 currencyCode: watch.valuationCurrency,
@@ -107,6 +115,28 @@ struct WatchValueTab: View {
                     .font(.callout)
                     .foregroundStyle(.orange)
             }
+        }
+    }
+
+    private var marketFootnote: String {
+        if latestEstimate?.source == .listingMarket {
+            return loc("Dials reports the median of current asking prices. The date shows when Bezel checked.")
+        }
+        return loc("Market values are estimates, not transaction prices.")
+    }
+
+    private func refreshMarket() async {
+        guard !isRefreshing else { return }
+        isRefreshing = true
+        refreshMessage = nil
+        defer { isRefreshing = false }
+        do {
+            let result = try await MarketValueService.refresh(watch, using: services.marketData, in: context)
+            refreshMessage = result == nil
+                ? loc("Dials has no asking price for this reference and currency.")
+                : loc("Market price checked.")
+        } catch {
+            refreshMessage = loc("Couldn't reach market data. The last value is still available.")
         }
     }
 

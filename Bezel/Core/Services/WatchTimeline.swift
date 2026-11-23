@@ -132,6 +132,7 @@ enum PriceSourceLabel {
                 ? loc("Entered manually (estimate)")
                 : "Manual: \(point.sourceDescription) (estimate)"
         case .mock: loc("Sample data (not a real value)")
+        case .listingMarket: loc("Dials · Median asking price")
         case .provider: point.sourceDescription.isEmpty ? loc("Market data (estimate)") : "\(point.sourceDescription) (estimate)"
         }
     }

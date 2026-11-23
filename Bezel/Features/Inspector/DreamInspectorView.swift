@@ -10,7 +10,7 @@ struct DreamInspectorView: View {
     var body: some View {
         Form {
             Section {
-                WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 640)
+                WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 640, identity: watch.marketIdentity)
                     .frame(maxWidth: .infinity).frame(height: 140)
                     .clipShape(.rect(cornerRadius: 8))
                     .listRowInsets(EdgeInsets())

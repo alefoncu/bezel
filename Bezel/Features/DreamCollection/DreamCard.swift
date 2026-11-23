@@ -9,7 +9,7 @@ struct DreamCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 560)
+            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 560, identity: watch.marketIdentity)
                 .aspectRatio(4 / 3, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 10))
                 .overlay(alignment: .topLeading) { priorityBadge }

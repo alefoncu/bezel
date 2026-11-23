@@ -42,7 +42,7 @@ struct SurpriseWatchSheet: View {
 
     private func card(for watch: Watch) -> some View {
         VStack(spacing: Spacing.m) {
-            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 700)
+            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 700, identity: watch.marketIdentity)
                 .aspectRatio(1, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 16))
             VStack(spacing: 2) {

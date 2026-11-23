@@ -109,6 +109,10 @@ extension Watch {
         reference.isEmpty ? displayName : "\(displayName) — \(reference)"
     }
 
+    var marketIdentity: WatchIdentity {
+        WatchIdentity(brand: brand, model: model, reference: reference, dial: dialDescription)
+    }
+
     var allPricePoints: [PricePoint] { pricePoints ?? [] }
     var allTimingSessions: [TimingSession] { timingSessions ?? [] }
     var allTimingMeasurements: [TimingMeasurement] { timingMeasurements ?? [] }

@@ -41,6 +41,7 @@ struct RootView: View {
         }
         .task { await ReminderService.syncAll(in: modelContext, scheduler: services.notifications) }
         .background(IndexingCoordinator())
+        .background(MarketRefreshCoordinator())
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             guard let id = SpotlightIndexer.watchID(from: activity),
                   let watch = try? modelContext.fetch(FetchDescriptor<Watch>(predicate: #Predicate { $0.id == id })).first else { return }
@@ -122,6 +123,42 @@ private struct IndexingCoordinator: View {
         hasher.combine(spotlightEnabled)
         for watch in allWatches { hasher.combine(watch.id); hasher.combine(watch.displayName); hasher.combine(watch.reference); hasher.combine(watch.ownershipStatus) }
         return hasher.finalize()
+    }
+}
+
+/// Polls tracked watches on launch, when their references change, and while Bezel is open.
+private struct MarketRefreshCoordinator: View {
+    @Query private var watches: [Watch]
+    @Environment(\.modelContext) private var context
+    @Environment(\.services) private var services
+    @AppStorage(SettingsKey.automaticMarketRefresh) private var enabled = true
+
+    private struct Target: Hashable {
+        let id: UUID
+        let identity: WatchIdentity
+        let currency: String
+    }
+
+    private var targets: [Target] {
+        watches.filter { ($0.ownershipStatus == .owned || $0.ownershipStatus == .dream) && !$0.reference.trimmed.isEmpty }
+            .map { Target(id: $0.id, identity: $0.marketIdentity, currency: $0.valuationCurrency) }
+    }
+
+    var body: some View {
+        let targets = self.targets
+        Color.clear.frame(width: 0, height: 0)
+            .task(id: enabled ? Set(targets) : []) {
+                guard enabled, !targets.isEmpty, !AppRuntime.isRunningTests else { return }
+                while !Task.isCancelled {
+                    let byID = Dictionary(watches.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+                    for target in targets {
+                        guard !Task.isCancelled else { return }
+                        guard let watch = byID[target.id], !watch.isDeleted, watch.marketIdentity == target.identity else { continue }
+                        _ = try? await MarketValueService.refresh(watch, using: services.marketData, in: context)
+                    }
+                    do { try await Task.sleep(for: .seconds(15 * 60)) } catch { return }
+                }
+            }
     }
 }
 

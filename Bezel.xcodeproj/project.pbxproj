@@ -32,6 +32,7 @@
 		275344CA89FFC1736E0DF7DA /* FuzzTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD296112EC5D313A91A5479F /* FuzzTests.swift */; };
 		2782F78E436195814E92A313 /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E65309CD41B393930479D62 /* MenuBarContent.swift */; };
 		27D220ED9A20B2E9A28576F1 /* DocumentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D590EB12F16BD62ECC4579 /* DocumentService.swift */; };
+		27E9FF584EA5F028B2F4FB10 /* DialsMarketDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF8EF18F0289347F607E600 /* DialsMarketDataProvider.swift */; };
 		29E259129C13A3F805B052D5 /* ValueHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A9475DB19E77B785D20027 /* ValueHistory.swift */; };
 		2B3FFAA2FA6059DEB6EC7175 /* NativeTouchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB29C5F1140D1D64939D5CC /* NativeTouchBar.swift */; };
 		2C4915E6EBF020F611177C76 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F216BA2D44EA9155498B70DE /* WidgetSnapshot.swift */; };
@@ -237,6 +238,7 @@
 		2C0B4BD3AAAAC37BD278DAC0 /* RecordValuationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordValuationSheet.swift; sourceTree = "<group>"; };
 		2C7DAC7799D563B21EA3B727 /* ValueChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueChart.swift; sourceTree = "<group>"; };
 		2D5DBD6225701BC5E8FE0D3F /* WatchHealthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHealthTests.swift; sourceTree = "<group>"; };
+		2DF8EF18F0289347F607E600 /* DialsMarketDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialsMarketDataProvider.swift; sourceTree = "<group>"; };
 		2E37AF419CEC019A6C0B54FB /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		2EB614660642BFA332FABAAD /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		2EBD82CCB61EBD130BD59A36 /* HealthBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthBadge.swift; sourceTree = "<group>"; };
@@ -935,6 +937,7 @@
 		F8FAFFBB2037EB72309F9BA4 /* MarketData */ = {
 			isa = PBXGroup;
 			children = (
+				2DF8EF18F0289347F607E600 /* DialsMarketDataProvider.swift */,
 				6FE6CF93BCB2F10E3FAD28A7 /* ManualMarketDataProvider.swift */,
 				8987CC9222473EBAF076DD22 /* MarketDataProvider.swift */,
 				3D6B19C6E9BD54AFF62967E2 /* MockMarketDataProvider.swift */,
@@ -1147,6 +1150,7 @@
 				A07FC55471B83E96EEB671B8 /* CompareWatchesSheet.swift in Sources */,
 				F85810ED7681A478944E677B /* CurrencyPreference.swift in Sources */,
 				037C68E014571DF81C5A5688 /* Delight.swift in Sources */,
+				27E9FF584EA5F028B2F4FB10 /* DialsMarketDataProvider.swift in Sources */,
 				1A84923CB379B0528CECE0C6 /* DocumentBrowser.swift in Sources */,
 				0A0CD32EB7D9AB3F45CB4AAC /* DocumentEditSheet.swift in Sources */,
 				F07490ECDE159AC4C3FAA8D1 /* DocumentImportSheet.swift in Sources */,

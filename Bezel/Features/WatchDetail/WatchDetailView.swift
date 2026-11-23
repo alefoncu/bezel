@@ -132,7 +132,7 @@ struct WatchDetailView: View {
     private var header: some View {
         HStack(alignment: .top, spacing: Spacing.xl) {
             VStack(spacing: Spacing.s) {
-                WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 720)
+                WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 720, identity: watch.marketIdentity, showsCatalogCredit: true)
                     .frame(width: 200, height: 200)
                     .clipShape(.rect(cornerRadius: 12))
                     .photoImport(for: watch, isImporting: $isChoosingPhoto, makeFirstPrimary: true)

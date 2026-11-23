@@ -30,9 +30,8 @@ enum QuoteOutcome: Equatable {
 ///
 /// Policy (never overwrite silently):
 /// - Every valuation is appended as a `PricePoint`; history is never rewritten.
-/// - `Watch.currentEstimatedValue` is a cache of the *current estimate*: the latest **manual**
-///   estimate if the user has entered any, otherwise the latest automatic one. An automatic
-///   quote therefore never replaces a value the user entered; it is kept in history only.
+/// - Manual estimates and medians from current listings are eligible for the displayed value.
+///   Keep other automatic quotes as history when either of those estimates is available.
 /// - The purchase price is a fact, not an estimate, and is never the current estimated value.
 @MainActor
 enum MarketValueService {
@@ -85,6 +84,12 @@ enum MarketValueService {
         // A provider is outside our control: reject nonsense instead of storing it in the user's history.
         guard quote.value > 0 else { throw ValuationError.invalidValue }
         guard quote.date <= now.addingTimeInterval(86_400) else { throw ValuationError.futureDate }
+        if quote.source == .listingMarket,
+           let last = watch.allPricePoints.filter({ $0.source == .listingMarket && $0.currency == quote.currency })
+            .max(by: { $0.date < $1.date }),
+           last.date >= quote.date || (last.value == quote.value && Calendar.current.isDate(last.date, inSameDayAs: quote.date)) {
+            return .duplicate
+        }
         let duplicate = watch.allPricePoints.contains {
             $0.source == quote.source && $0.date == quote.date && $0.value == quote.value && $0.currency == quote.currency
         }
@@ -97,13 +102,12 @@ enum MarketValueService {
         context.insert(point)
         point.watch = watch
 
-        let hasManual = watch.allPricePoints.contains { $0.isManual && $0.source != .purchase && $0.currency == watch.valuationCurrency }
         recomputeCurrentValue(for: watch)
         watch.touch(now: now)
         try context.save()
 
         if quote.currency != watch.valuationCurrency { return .currencyMismatch }
-        return hasManual ? .keptManualValue : .updated
+        return currentEstimate(of: watch)?.id == point.id ? .updated : .keptManualValue
     }
 
     /// Asks a provider for the watch's current value. Only providers that report themselves live
@@ -113,8 +117,12 @@ enum MarketValueService {
         using provider: any MarketDataProvider,
         in context: ModelContext
     ) async throws -> QuoteOutcome? {
-        let identity = WatchIdentity(brand: watch.brand, model: watch.model, reference: watch.reference)
-        guard let quote = try await provider.currentValue(for: identity) else { return nil }
+        let identity = watch.marketIdentity
+        let currency = watch.valuationCurrency
+        guard let quote = try await provider.currentValue(for: identity, currency: currency) else { return nil }
+        try Task.checkCancellation()
+        guard !watch.isDeleted, watch.modelContext != nil, watch.marketIdentity == identity,
+              watch.valuationCurrency == currency else { return nil }
         return try apply(quote, to: watch, in: context)
     }
 
@@ -122,10 +130,14 @@ enum MarketValueService {
 
     /// Re-derives the cached current value from history using the policy above.
     static func recomputeCurrentValue(for watch: Watch) {
+        watch.currentEstimatedValue = currentEstimate(of: watch)?.value
+    }
+
+    static func currentEstimate(of watch: Watch) -> PricePoint? {
         let estimates = watch.allPricePoints.filter { $0.source != .purchase && $0.currency == watch.valuationCurrency }
-        let manual = estimates.filter(\.isManual)
-        let pool = manual.isEmpty ? estimates : manual
-        watch.currentEstimatedValue = pool.max { ($0.date, $0.createdAt) < ($1.date, $1.createdAt) }?.value
+        let eligible = estimates.filter { $0.isManual || $0.source == .listingMarket }
+        let pool = eligible.isEmpty ? estimates : eligible
+        return pool.max { ($0.date, $0.createdAt) < ($1.date, $1.createdAt) }
     }
 
     /// The most recent estimate of any kind (what "last updated" refers to).

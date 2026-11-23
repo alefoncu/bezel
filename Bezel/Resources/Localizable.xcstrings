@@ -1,6 +1,106 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Catalog photo · Dials": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto de catálogo · Dials"
+          }
+        }
+      }
+    },
+    "Dials · Median asking price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dials · Mediana de precios anunciados"
+          }
+        }
+      }
+    },
+    "Refresh Market Price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar precio de mercado"
+          }
+        }
+      }
+    },
+    "Dials reports the median of current asking prices. The date shows when Bezel checked.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dials muestra la mediana de los precios anunciados. La fecha indica cuándo se consultó."
+          }
+        }
+      }
+    },
+    "Dials has no asking price for this reference and currency.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dials no tiene precios anunciados para esta referencia y moneda."
+          }
+        }
+      }
+    },
+    "Market price checked.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio de mercado consultado."
+          }
+        }
+      }
+    },
+    "Couldn't reach market data. The last value is still available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido consultar los precios. El último valor sigue disponible."
+          }
+        }
+      }
+    },
+    "Refresh market prices automatically": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar automáticamente los precios de mercado"
+          }
+        }
+      }
+    },
+    "Bezel checks Dials when the collection opens and every 15 minutes while the app is open. Prices are medians of current listings, where available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezel consulta Dials al abrir la colección y cada 15 minutos mientras la app está abierta. Si hay anuncios, muestra la mediana de sus precios."
+          }
+        }
+      }
+    },
+    "Purchase prices, serial numbers and documents are stored on this Mac. Bezel looks up public reference numbers and currency codes on Dials for catalog photos and asking prices.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los precios de compra, números de serie y documentos se guardan en este Mac. Bezel consulta referencias públicas y códigos de moneda en Dials para obtener fotos de catálogo y precios anunciados."
+          }
+        }
+      }
+    },
     "%@  %@": {
       "localizations": {
         "es": {

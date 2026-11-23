@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 /// What a provider needs to know to value a watch. Deliberately excludes serial numbers,
 /// prices paid and anything else private to the collector.
@@ -6,6 +7,12 @@ struct WatchIdentity: Sendable, Hashable {
     var brand: String
     var model: String
     var reference: String
+    var dial: String? = nil
+}
+
+struct CatalogPhoto: Sendable {
+    let image: CGImage
+    let source: URL
 }
 
 /// An *estimate* of market value, never a transaction price.
@@ -38,6 +45,16 @@ protocol MarketDataProvider: Sendable {
 
     func searchWatch(matching query: String) async throws -> [WatchIdentity]
     func currentValue(for watch: WatchIdentity) async throws -> MarketQuote?
+    func currentValue(for watch: WatchIdentity, currency: String) async throws -> MarketQuote?
+    func catalogPhoto(for watch: WatchIdentity, maxPixelSize: Int) async throws -> CatalogPhoto?
     func priceHistory(for watch: WatchIdentity, since: Date) async throws -> [MarketQuote]
     func marketMetadata(for watch: WatchIdentity) async throws -> MarketMetadata?
+}
+
+extension MarketDataProvider {
+    func currentValue(for watch: WatchIdentity, currency: String) async throws -> MarketQuote? {
+        try await currentValue(for: watch)
+    }
+
+    func catalogPhoto(for watch: WatchIdentity, maxPixelSize: Int) async throws -> CatalogPhoto? { nil }
 }

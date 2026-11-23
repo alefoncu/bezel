@@ -204,12 +204,14 @@ private struct DataBackupSettingsView: View {
 
 private struct MarketDataSettingsView: View {
     @Environment(\.services) private var services
+    @AppStorage(SettingsKey.automaticMarketRefresh) private var automaticRefresh = true
 
     var body: some View {
         Form {
             Section {
                 LabeledContent("Provider", value: services.marketData.displayName)
-                Text("No market-data service is connected. Estimated values are entered by you, and every change is kept in the watch's valuation history. Nothing is looked up online.")
+                Toggle("Refresh market prices automatically", isOn: $automaticRefresh)
+                Text("Bezel checks Dials when the collection opens and every 15 minutes while the app is open. Prices are medians of current listings, where available.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -230,7 +232,7 @@ private struct PrivacySettingsView: View {
                 Text("Blurs prices and estimated values across the app, handy for screen sharing (also View ▸ Hide Values, ⇧⌘H). Spotlight shows only brand, model and reference, never prices.")
             }
             Section {
-                Text("Your collection, purchase prices, serial numbers and documents are stored only on this Mac. Nothing is sent to any server, and cloud sync and market-data services are not enabled.")
+                Text("Purchase prices, serial numbers and documents are stored on this Mac. Bezel looks up public reference numbers and currency codes on Dials for catalog photos and asking prices.")
                     .foregroundStyle(.secondary)
             }
         }

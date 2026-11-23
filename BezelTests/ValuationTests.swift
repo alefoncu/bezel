@@ -69,6 +69,41 @@ struct ValuationTests {
         #expect(watch.allPricePoints.count == 3)
     }
 
+    @Test func listingMedianUpdatesTheCurrentValueAndPreservesTheManualEstimate() throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        let context = container.mainContext
+        let watch = try makeWatch(context)
+        try MarketValueService.recordManual(value: 10_500, date: day(-2), for: watch, in: context, now: now)
+
+        let first = quote(11_000, daysAgo: 1, source: .listingMarket)
+        #expect(try MarketValueService.apply(first, to: watch, in: context, now: now) == .updated)
+        var repeatQuote = first
+        repeatQuote.date.addTimeInterval(60)
+        #expect(try MarketValueService.apply(repeatQuote, to: watch, in: context, now: now) == .duplicate)
+
+        let changed = quote(11_200, daysAgo: 0, source: .listingMarket)
+        #expect(try MarketValueService.apply(changed, to: watch, in: context, now: now) == .updated)
+        #expect(watch.currentEstimatedValue == 11_200)
+        #expect(watch.allPricePoints.contains { $0.isManual && $0.value == 10_500 })
+    }
+
+    @Test func catalogMatchingUsesTheDialToDisambiguateReferenceVariants() {
+        let brand = DialsMarketDataProvider.Model.Group(name: "Rolex", slug: "rolex")
+        let series = DialsMarketDataProvider.Model.Group(name: "Daytona", slug: "daytona")
+        let models = [
+            DialsMarketDataProvider.Model(name: "Daytona / White / Oyster", referenceNumber: "126500LN-0001",
+                                         slug: "white", thumbnailUrl: nil, brand: brand, series: series),
+            DialsMarketDataProvider.Model(name: "Daytona / Black / Oyster", referenceNumber: "126500LN-0002",
+                                         slug: "black", thumbnailUrl: nil, brand: brand, series: series),
+        ]
+        var identity = WatchIdentity(brand: "Rolex", model: "Daytona", reference: "126500ln", dial: "Negro")
+        #expect(DialsMarketDataProvider.exactModel(for: identity, in: models)?.slug == "black")
+        identity.dial = nil
+        #expect(DialsMarketDataProvider.exactModel(for: identity, in: models) == nil)
+        identity.brand = "Other"
+        #expect(DialsMarketDataProvider.exactModel(for: identity, in: models) == nil)
+    }
+
     @Test func foreignCurrencyQuoteIsHistoryOnly() throws {
         let container = try PersistenceController.makeInMemoryContainer()
         let context = container.mainContext

@@ -77,7 +77,7 @@ struct CompareWatchesSheet: View {
                 Color.clear.frame(width: 120, height: 1)
                 ForEach(chosen, id: \.id) { watch in
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 360)
+                        WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 360, identity: watch.marketIdentity)
                             .frame(width: 140, height: 140)
                             .clipShape(.rect(cornerRadius: 12))
                         Text(watch.brand.uppercased()).font(.caption.weight(.medium)).foregroundStyle(.secondary)
