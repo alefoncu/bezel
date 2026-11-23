@@ -68,7 +68,11 @@ actor DialsMarketDataProvider: MarketDataProvider {
 
     func searchWatch(matching query: String) async throws -> [WatchIdentity] {
         let page: Page = try await request("models", ["q": query, "pageSize": "30"])
-        return page.data.map { WatchIdentity(brand: $0.brand.name, model: $0.name, reference: $0.referenceNumber) }
+        return page.data.map { model in
+            let identity = WatchIdentity(brand: model.brand.name, model: model.name, reference: model.referenceNumber)
+            matches[identity] = CachedModel(model: model, expires: .now.addingTimeInterval(86_400))
+            return identity
+        }
     }
 
     func currentValue(for watch: WatchIdentity) async throws -> MarketQuote? {
@@ -149,7 +153,7 @@ actor DialsMarketDataProvider: MarketDataProvider {
     }
 
     private func lookup(_ watch: WatchIdentity) async throws -> Model? {
-        let file = cacheFile(key: [watch.brand, watch.reference, watch.dial ?? ""].joined(separator: "|"), extension: "json")
+        let file = cacheFile(key: [watch.brand, watch.reference, watch.model, watch.dial ?? ""].joined(separator: "|"), extension: "json")
         if let data = try? Data(contentsOf: file), let model = try? JSONDecoder().decode(Model.self, from: data) {
             return model
         }
@@ -165,6 +169,8 @@ actor DialsMarketDataProvider: MarketDataProvider {
         let models = models.filter { brandKey($0.brand.name) == brandKey(watch.brand) }
         let exact = models.filter { normalized($0.referenceNumber) == reference }
         if exact.count == 1 { return exact.first }
+        let named = exact.filter { normalized($0.name) == normalized(watch.model) }
+        if named.count == 1 { return named.first }
 
         let variants = exact.isEmpty ? models.filter {
             normalized(String($0.referenceNumber.split(separator: "-").dropLast().joined(separator: "-"))) == reference

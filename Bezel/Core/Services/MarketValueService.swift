@@ -30,7 +30,7 @@ enum QuoteOutcome: Equatable {
 ///
 /// Policy (never overwrite silently):
 /// - Every valuation is appended as a `PricePoint`; history is never rewritten.
-/// - Manual estimates and medians from current listings are eligible for the displayed value.
+/// - Manual, archived Chrono24, and current listing estimates are eligible for the displayed value.
 ///   Keep other automatic quotes as history when either of those estimates is available.
 /// - The purchase price is a fact, not an estimate, and is never the current estimated value.
 @MainActor
@@ -84,8 +84,8 @@ enum MarketValueService {
         // A provider is outside our control: reject nonsense instead of storing it in the user's history.
         guard quote.value > 0 else { throw ValuationError.invalidValue }
         guard quote.date <= now.addingTimeInterval(86_400) else { throw ValuationError.futureDate }
-        if quote.source == .listingMarket,
-           let last = watch.allPricePoints.filter({ $0.source == .listingMarket && $0.currency == quote.currency })
+        if quote.source == .listingMarket || quote.source == .chrono24,
+           let last = watch.allPricePoints.filter({ $0.source == quote.source && $0.currency == quote.currency })
             .max(by: { $0.date < $1.date }),
            last.date >= quote.date || (last.value == quote.value && Calendar.current.isDate(last.date, inSameDayAs: quote.date)) {
             return .duplicate
@@ -135,7 +135,7 @@ enum MarketValueService {
 
     static func currentEstimate(of watch: Watch) -> PricePoint? {
         let estimates = watch.allPricePoints.filter { $0.source != .purchase && $0.currency == watch.valuationCurrency }
-        let eligible = estimates.filter { $0.isManual || $0.source == .listingMarket }
+        let eligible = estimates.filter { $0.isManual || $0.source == .listingMarket || $0.source == .chrono24 }
         let pool = eligible.isEmpty ? estimates : eligible
         return pool.max { ($0.date, $0.createdAt) < ($1.date, $1.createdAt) }
     }

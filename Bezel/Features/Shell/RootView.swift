@@ -47,6 +47,9 @@ struct RootView: View {
                   let watch = try? modelContext.fetch(FetchDescriptor<Watch>(predicate: #Predicate { $0.id == id })).first else { return }
             router.reveal(watch)
         }
+        .sheet(isPresented: $router.isImportingChrono24) {
+            Chrono24ImportView { router.reveal($0) }
+        }
         .sheet(item: $router.activeSheet) { sheet in
             switch sheet {
             case .addWatch: AddWatchSheet()

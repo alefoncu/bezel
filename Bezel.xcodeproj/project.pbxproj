@@ -45,6 +45,7 @@
 		3AD3E2931AA26785D88F7B91 /* WatchTimingSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B579277DE9D24801E6929A9 /* WatchTimingSummary.swift */; };
 		3AF14904C0FB90A45EBE9B60 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F216BA2D44EA9155498B70DE /* WidgetSnapshot.swift */; };
 		3BD06BE3783042768A3DDB0E /* CSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6ED0F74E085ECF1BCF4399 /* CSV.swift */; };
+		3DE4BABCE48CACB33EF98C5A /* Chrono24Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78782B72B6B31901357463E4 /* Chrono24Archive.swift */; };
 		3E21BDE773482EA8E52055E0 /* PortfolioHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4C5A15A9DE6E9518F30CDA /* PortfolioHistory.swift */; };
 		40D9356B98A6FF294AA5BD81 /* ChartAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EE49B43B4AEFD897E30076 /* ChartAccessibility.swift */; };
 		410CD1BD9407D74640489E37 /* WatchTimingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44EB9FBA53291C13B52FBD68 /* WatchTimingTab.swift */; };
@@ -73,6 +74,7 @@
 		5A95CABA2D80D840FD12A327 /* DreamWatchEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7658A9B33EEAF8703A78631F /* DreamWatchEditor.swift */; };
 		5AF83E8C035AC7AEF5889632 /* Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB59804E1058DC6698082A /* Watch.swift */; };
 		5E948876D9A31830FFA794E9 /* NotificationScheduling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69137F520DB4FB51086E0804 /* NotificationScheduling.swift */; };
+		5FCCFE994D6019BA29CEE68B /* CatalogWatchPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2085A94F1B1D890BAEB166A /* CatalogWatchPicker.swift */; };
 		60483FA0A0DABDA2EB916980 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3215B229D409967BE69ADE /* Enums.swift */; };
 		62241D8BC9D44A181A58290E /* ImportRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DA5BCB41C7918F331EA3B8 /* ImportRestoreTests.swift */; };
 		6301B6E0B2AD00A1AE7C5FCD /* CollectionLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF1F1BFCB71F827BB299A6B /* CollectionLogicTests.swift */; };
@@ -98,6 +100,7 @@
 		84343248B9410394DBAE36E0 /* String+Titling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF9DCC12C4D0B73703C7C54 /* String+Titling.swift */; };
 		84C2BB19A00BA156476D2A47 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8EACE4A56A2F133E11568E /* Formatters.swift */; };
 		850E007ADCF02C268615AF7D /* DreamWatchMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6633D19049FE9773563E0764 /* DreamWatchMetadata.swift */; };
+		856A80B2B8363CAB3E6BB99D /* Chrono24ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E246E7700AACBEE02538C6BD /* Chrono24ImportView.swift */; };
 		85C8DB2650A995FF4D997576 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0E5BD7DF9110655C0D5E18 /* InsightsView.swift */; };
 		87997E7DBA76F14E4616E81E /* ValuationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE33806AC239CE5C11545BB /* ValuationTests.swift */; };
 		895DE047FCDD82071DD0F1E7 /* TimingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DFE315EA91424646BADB10D /* TimingSession.swift */; };
@@ -294,6 +297,7 @@
 		7658A9B33EEAF8703A78631F /* DreamWatchEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamWatchEditor.swift; sourceTree = "<group>"; };
 		7692A21716AC25C21178F7E6 /* EdgeCases_LifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeCases_LifecycleTests.swift; sourceTree = "<group>"; };
 		7751A2F4A6B04B9C1B5D73AE /* EdgeCases_DataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeCases_DataTests.swift; sourceTree = "<group>"; };
+		78782B72B6B31901357463E4 /* Chrono24Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chrono24Archive.swift; sourceTree = "<group>"; };
 		79AE837F50C07B8942F8B0DC /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		7E8EACE4A56A2F133E11568E /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		8159A51EBEF3B5A089864D69 /* GlobalSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSearch.swift; sourceTree = "<group>"; };
@@ -326,6 +330,7 @@
 		9DFE315EA91424646BADB10D /* TimingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingSession.swift; sourceTree = "<group>"; };
 		A06B60D9E866EF91DAB3718E /* MaintenanceOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaintenanceOverview.swift; sourceTree = "<group>"; };
 		A1EE49B43B4AEFD897E30076 /* ChartAccessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartAccessibility.swift; sourceTree = "<group>"; };
+		A2085A94F1B1D890BAEB166A /* CatalogWatchPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogWatchPicker.swift; sourceTree = "<group>"; };
 		A42132DAAD8C6F904BE473F1 /* TimingMeasurement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingMeasurement.swift; sourceTree = "<group>"; };
 		A5DEF50455BB01E83B2C7286 /* WearInsightsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearInsightsTests.swift; sourceTree = "<group>"; };
 		A679038823B1003FB50B1A3C /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
@@ -369,6 +374,7 @@
 		DBC67D8DE0161CED0876D318 /* WearLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogSheet.swift; sourceTree = "<group>"; };
 		DC88809B45D1C5FA2034E4CE /* WearTodayMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearTodayMenu.swift; sourceTree = "<group>"; };
 		DD0E5BD7DF9110655C0D5E18 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		E246E7700AACBEE02538C6BD /* Chrono24ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chrono24ImportView.swift; sourceTree = "<group>"; };
 		E26E1ACCBC70C6AE4199FFD2 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
 		E3DFC4786F083EA9A855F1C5 /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
 		E58C6F3365E0CB26061BDFA6 /* DreamCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamCard.swift; sourceTree = "<group>"; };
@@ -607,6 +613,7 @@
 		517E4E671DFAE9764C521F2C /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				A2085A94F1B1D890BAEB166A /* CatalogWatchPicker.swift */,
 				449C136EFC1A66851DFFC166 /* ClockIllustration.swift */,
 				4FB86A2F038FBBA5EFFA5A60 /* DocumentThumbnail.swift */,
 				2EBD82CCB61EBD130BD59A36 /* HealthBadge.swift */,
@@ -894,6 +901,7 @@
 		E3949A87B6F7075C10923079 /* WatchForm */ = {
 			isa = PBXGroup;
 			children = (
+				E246E7700AACBEE02538C6BD /* Chrono24ImportView.swift */,
 				26F64B8E8C4FC120CB0B41CB /* WatchFormView.swift */,
 			);
 			path = WatchForm;
@@ -937,6 +945,7 @@
 		F8FAFFBB2037EB72309F9BA4 /* MarketData */ = {
 			isa = PBXGroup;
 			children = (
+				78782B72B6B31901357463E4 /* Chrono24Archive.swift */,
 				2DF8EF18F0289347F607E600 /* DialsMarketDataProvider.swift */,
 				6FE6CF93BCB2F10E3FAD28A7 /* ManualMarketDataProvider.swift */,
 				8987CC9222473EBAF076DD22 /* MarketDataProvider.swift */,
@@ -1139,7 +1148,10 @@
 				B240F498A115EDA41B9CA33D /* BezelIntents.swift in Sources */,
 				3BD06BE3783042768A3DDB0E /* CSV.swift in Sources */,
 				B437EC8A6A693F8A2425100B /* CSVImporter.swift in Sources */,
+				5FCCFE994D6019BA29CEE68B /* CatalogWatchPicker.swift in Sources */,
 				40D9356B98A6FF294AA5BD81 /* ChartAccessibility.swift in Sources */,
+				3DE4BABCE48CACB33EF98C5A /* Chrono24Archive.swift in Sources */,
+				856A80B2B8363CAB3E6BB99D /* Chrono24ImportView.swift in Sources */,
 				A5E653F001B5C5661B8652B0 /* ClockIllustration.swift in Sources */,
 				D7998B8CEF343592F2C6F017 /* CollectionBackup.swift in Sources */,
 				8961A2BE95E036478577E644 /* CollectionInsights.swift in Sources */,

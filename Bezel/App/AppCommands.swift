@@ -17,6 +17,8 @@ struct AppCommands: Commands {
         CommandGroup(after: .newItem) {
             Divider()
             ActionButton(.importDocument, router: router, shortcut: KeyboardShortcut("i", modifiers: [.command, .shift]))
+            Button("Import from Chrono24…", systemImage: "square.and.arrow.down") { router?.isImportingChrono24 = true }
+                .disabled(router == nil)
             ActionButton(.exportCollection, router: router)
         }
 

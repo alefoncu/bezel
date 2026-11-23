@@ -71,6 +71,7 @@ final class AppRouter {
     var selectedDocumentIDs: Set<UUID> = []
     /// Set by the Import Document action; the Documents screen presents the file picker.
     var isImportingDocuments = false
+    var isImportingChrono24 = false
     var isQuickActionsPresented = false
     /// Set by Export Collection; the Reports screen presents the save panel.
     var isExportingBackup = false

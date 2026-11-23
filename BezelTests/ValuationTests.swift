@@ -104,6 +104,55 @@ struct ValuationTests {
         #expect(DialsMarketDataProvider.exactModel(for: identity, in: models) == nil)
     }
 
+    @Test func chrono24DetailArchiveReadsTheOriginalPhotoAndEuroValue() throws {
+        let image = Data([0xff, 0xd8, 0xff])
+        let src = "https://cdn2.chrono24.com/images/watchcollection/example-Square500.jpg"
+        let html = """
+        <a href="/user/watch-collection/followed-watches.htm" class="wt-itemdetail-backtooverview-btn">Volver</a>
+        <h1 class="wt-itemdetail-title h3 m-b-0">Example Model &amp; Co</h1>
+        <p>Número de referencia</p><strong>AB.123</strong>
+        <p class="h3 m-y-0">12&nbsp;345&nbsp;€ <button aria-label="Valor estimado" class="wt-itemdetail-showinfo-btn">i</button></p>
+        <img alt="Image 1" class="loaded" src="\(src)">
+        """
+        let data = try PropertyListSerialization.data(fromPropertyList: [
+            "WebMainResource": [
+                "WebResourceURL": "https://www.chrono24.es/user/watch-collection/view-item.htm?itemId=1",
+                "WebResourceData": Data(html.utf8),
+            ],
+            "WebSubresources": [
+                ["WebResourceURL": src, "WebResourceMIMEType": "image/jpeg", "WebResourceData": image],
+            ],
+        ], format: .binary, options: 0)
+
+        let archive = try Chrono24Archive.parse(data, date: Date(timeIntervalSince1970: 1_700_000_000))
+        #expect(archive.suggestedBrand == "Example")
+        #expect(archive.suggestedModel == "Model & Co")
+        #expect(archive.reference == "AB.123")
+        #expect(archive.isFollowed)
+        #expect(archive.amount == 12_345)
+        #expect(archive.currency == "EUR")
+        #expect(archive.image == image)
+    }
+
+    @Test func importingTheSameChrono24ReferencePreservesTheWatchAndItsHistory() throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        let context = container.mainContext
+        let storage = FileImageStorage(directory: .temporaryDirectory)
+        let archive = Chrono24Archive(title: "Example Example Watch", reference: "AB.123", isFollowed: true,
+                                     amount: 12_345, currency: "EUR", image: nil, date: .now)
+        let first = try archive.importWatch(brand: "Example", model: "Example Watch", reference: "AB.123",
+                                            context: context, storage: storage)
+        first.notes = "Personal note"
+        try context.save()
+        let second = try archive.importWatch(brand: "Example", model: "Alternate listing name", reference: "ab123",
+                                             context: context, storage: storage)
+        #expect(first.id == second.id)
+        #expect(second.notes == "Personal note")
+        #expect(second.ownershipStatus == .dream)
+        #expect(second.allPricePoints.count == 1)
+        #expect(second.currentEstimatedValue == 12_345)
+    }
+
     @Test func foreignCurrencyQuoteIsHistoryOnly() throws {
         let container = try PersistenceController.makeInMemoryContainer()
         let context = container.mainContext

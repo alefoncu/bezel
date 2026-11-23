@@ -1,6 +1,196 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Find in Watch Catalog…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en el catálogo…"
+          }
+        }
+      }
+    },
+    "Find in Watch Catalog": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en el catálogo"
+          }
+        }
+      }
+    },
+    "Reference or model": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referencia o modelo"
+          }
+        }
+      }
+    },
+    "Bezel gets the catalog photo and current asking prices from Dials when available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezel obtiene de Dials la foto de catálogo y los precios anunciados cuando están disponibles."
+          }
+        }
+      }
+    },
+    "No catalog results. Try the reference number.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay resultados en el catálogo. Prueba con la referencia."
+          }
+        }
+      }
+    },
+    "The watch catalog is unavailable. Try again in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El catálogo no está disponible. Vuelve a intentarlo en un momento."
+          }
+        }
+      }
+    },
+    "Alerts are checked when you save a manual valuation. Bezel updates the displayed asking price when market data is available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los avisos se comprueban al guardar una valoración manual. Bezel actualiza el precio anunciado cuando hay datos de mercado."
+          }
+        }
+      }
+    },
+    "Choose a Safari web archive from Chrono24.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un archivo web de Chrono24 guardado en Safari."
+          }
+        }
+      }
+    },
+    "Save the individual watch page from Chrono24, then choose that web archive.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda la ficha individual del reloj en Chrono24 y elige ese archivo web."
+          }
+        }
+      }
+    },
+    "More than one watch matches this brand and reference.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay más de un reloj con esa marca y referencia."
+          }
+        }
+      }
+    },
+    "In Safari, open the individual watch in Watch Collection. Choose File → Save As, select Web Archive, then choose that file here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Safari, abre la ficha del reloj en Watch Collection. Elige Archivo → Guardar como, selecciona Archivo web y abre aquí ese archivo."
+          }
+        }
+      }
+    },
+    "Choose Safari Web Archive…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir archivo web de Safari…"
+          }
+        }
+      }
+    },
+    "Import to": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar a"
+          }
+        }
+      }
+    },
+    "This archive has no supported market price. Save the page with prices in euros.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no contiene una valoración compatible. Guarda la ficha con los precios en euros."
+          }
+        }
+      }
+    },
+    "The archive does not include the watch photo.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no incluye la foto del reloj."
+          }
+        }
+      }
+    },
+    "Import from Chrono24": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar desde Chrono24"
+          }
+        }
+      }
+    },
+    "Import from Chrono24…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar desde Chrono24…"
+          }
+        }
+      }
+    },
+    "Couldn't Import Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo importar el reloj"
+          }
+        }
+      }
+    },
+    "Chrono24 · Market estimate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chrono24 · Valoración de mercado"
+          }
+        }
+      }
+    },
     "Catalog photo · Dials": {
       "localizations": {
         "es": {

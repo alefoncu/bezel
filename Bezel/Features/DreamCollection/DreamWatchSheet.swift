@@ -21,6 +21,13 @@ struct DreamWatchSheet: View {
         NavigationStack {
             Form {
                 Section("Watch") {
+                    if watch == nil {
+                        CatalogWatchPicker(reference: draft.reference) { selected in
+                            draft.brand = selected.brand
+                            draft.model = selected.model
+                            draft.reference = selected.reference
+                        }
+                    }
                     TextField("Brand", text: $draft.brand, prompt: Text("Required"))
                     TextField("Model", text: $draft.model, prompt: Text("Required"))
                     TextField("Reference", text: $draft.reference)
@@ -52,7 +59,7 @@ struct DreamWatchSheet: View {
                 } header: {
                     Text("Alerts")
                 } footer: {
-                    Text("Alerts are checked each time you record a new value for this watch. This app doesn't watch the market by itself: no market-data service is connected.")
+                    Text("Alerts are checked when you save a manual valuation. Bezel updates the displayed asking price when market data is available.")
                 }
 
                 Section("Notes") {

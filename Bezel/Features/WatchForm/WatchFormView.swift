@@ -32,6 +32,13 @@ struct WatchFormView: View {
         NavigationStack {
             Form {
                 Section("Basic") {
+                    if mode == .add {
+                        CatalogWatchPicker(reference: draft.reference) { selected in
+                            draft.brand = selected.brand
+                            draft.model = selected.model
+                            draft.reference = selected.reference
+                        }
+                    }
                     TextField("Brand", text: $draft.brand, prompt: Text("Required"))
                     TextField("Model", text: $draft.model, prompt: Text("Required"))
                     TextField("Reference", text: $draft.reference)
