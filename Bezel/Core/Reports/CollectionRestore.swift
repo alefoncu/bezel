@@ -96,6 +96,7 @@ enum CollectionRestore {
             point.id = p.id; point.createdAt = p.createdAt ?? p.date
             point.watch = w
         }
+        var sessions: [TimingSession] = []
         for s in b.timingSessions {
             let session = TimingSession(startDate: s.startDate, status: s.status)
             context.insert(session)
@@ -108,7 +109,10 @@ enum CollectionRestore {
                 measurement.id = m.id; measurement.notes = m.notes
                 measurement.watch = w; measurement.session = session
             }
+            sessions.append(session)
         }
+        // Rate, spread and trend are a cache the backup doesn't carry. Oldest first: a trend reads earlier rates.
+        for session in sessions.sorted(by: { $0.startDate < $1.startDate }) { TimingService.recalculate(session) }
         var recordsByID: [UUID: ServiceRecord] = [:]
         for r in b.serviceRecords {
             let record = ServiceRecord(date: r.date, serviceType: r.serviceType, serviceProvider: r.serviceProvider)

@@ -48,9 +48,9 @@ extension DreamTargetStatus {
         case .noTarget: return loc("No target set")
         case .noValue: return loc("No estimated value yet")
         case .reached(let margin):
-            return margin > 0 ? "Target reached: \(money.string(from: margin)) below it" : loc("Target reached")
+            return margin > 0 ? locf("Target reached: %@ below it", money.string(from: margin)) : loc("Target reached")
         case .above(let amount, let fraction):
-            return "\(money.string(from: amount)) above target (\(fraction.formatted(.percent.precision(.fractionLength(1)))))"
+            return locf("%@ above target (%@)", money.string(from: amount), fraction.formatted(.percent.precision(.fractionLength(1))))
         }
     }
 

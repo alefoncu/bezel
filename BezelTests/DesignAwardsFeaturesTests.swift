@@ -20,30 +20,6 @@ struct DesignAwardsFeaturesTests {
         return try WatchEditor.create(from: draft, in: context, now: date(1))
     }
 
-    // MARK: Day phase and greeting
-
-    @Test func dayPhaseFollowsTheHour() {
-        #expect(DayPhase(date: date(15, hour: 7), calendar: calendar) == .dawn)
-        #expect(DayPhase(date: date(15, hour: 13), calendar: calendar) == .day)
-        #expect(DayPhase(date: date(15, hour: 19), calendar: calendar) == .dusk)
-        #expect(DayPhase(date: date(15, hour: 23), calendar: calendar) == .night)
-        #expect(DayPhase(date: date(15, hour: 3), calendar: calendar) == .night)
-    }
-
-    @Test func greetingNamesTheWatchOnTheWristAndIsStablePerDay() throws {
-        let container = try PersistenceController.makeInMemoryContainer()
-        defer { withExtendedLifetime(container) {} }
-        let context = container.mainContext
-        let watch = try makeWatch(context, "Submariner")
-        let before = DailyGreeting.message(for: [watch], now: date(15, hour: 9), calendar: calendar)
-        #expect(!before.contains("Rolex Submariner"))
-        #expect(before == DailyGreeting.message(for: [watch], now: date(15, hour: 9), calendar: calendar))
-        #expect(before != DailyGreeting.message(for: [watch], now: date(15, hour: 23), calendar: calendar))
-
-        try WearService.wear(watch, on: date(15), in: context, now: date(15), calendar: calendar)
-        #expect(DailyGreeting.message(for: [watch], now: date(15), calendar: calendar).contains("Rolex Submariner"))
-    }
-
     // MARK: Surprise Me
 
     @Test func surpriseWeightGrowsWithTimeUnworn() {
@@ -185,18 +161,6 @@ struct DesignAwardsFeaturesTests {
 
     // MARK: Privacy
 
-    @Test func narratorFactsLeaveOutMoneyWhileValuesAreHidden() {
-        let summary = PortfolioSummary(currency: "EUR", watchCount: 3, investedCapital: 9_000, currentValue: 12_345, gainLoss: 3_345,
-                                       gainFraction: 0.37, unvaluedCount: 1, otherCurrencyCount: 0)
-        let shown = CollectionNarrator.facts(summary: summary, attention: [], performance: (500, 0.04, "1 year"), hideValues: false)
-        #expect(shown.contains("12") && shown.contains("Watches owned: 3"))
-
-        let hidden = CollectionNarrator.facts(summary: summary, attention: [], performance: (500, 0.04, "1 year"), hideValues: true)
-        #expect(!hidden.contains("12,345") && !hidden.contains("12.345") && !hidden.contains("9,000") && !hidden.contains("9.000"))
-        #expect(!hidden.contains("Estimated value") && !hidden.contains("Invested"))
-        #expect(hidden.contains("Watches owned: 3"))
-    }
-
     @Test func widgetSnapshotNeverCarriesValuesWhenHidden() throws {
         let container = try PersistenceController.makeInMemoryContainer()
         defer { withExtendedLifetime(container) {} }
@@ -232,11 +196,9 @@ struct DesignAwardsFeaturesTests {
 
     @Test func newActionsOpenTheirSheets() {
         let router = AppRouter()
-        #expect(router.canPerform(.surpriseMe) && router.canPerform(.compareWatches))
-        router.perform(.surpriseMe)
-        #expect(router.activeSheet == .surprise)
+        #expect(router.canPerform(.compareWatches))
         router.perform(.compareWatches)
         #expect(router.activeSheet == .compare)
-        #expect(AppAction.surpriseMe.title == "Surprise Me…" && AppAction.compareWatches.title == "Compare Watches…")
+        #expect(AppAction.compareWatches.title == "Compare Watches…")
     }
 }

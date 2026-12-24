@@ -9,10 +9,10 @@ enum DocumentStorageError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unsupportedType(let name): "“\(name)” isn't a PDF or an image. Only PDFs and common image formats can be stored."
-        case .unreadable(let name): "“\(name)” couldn't be read. It may have been moved, or the app may no longer have permission to open it."
-        case .copyFailed(let name): "“\(name)” couldn't be copied into your documents. Check that your disk has free space."
-        case .missing(let name): "The stored file for “\(name)” is missing. Use Replace File to attach it again."
+        case .unsupportedType(let name): locf("“%@” isn't a PDF or an image. Only PDFs and common image formats can be stored.", name)
+        case .unreadable(let name): locf("“%@” couldn't be read. It may have been moved, or the app may no longer have permission to open it.", name)
+        case .copyFailed(let name): locf("“%@” couldn't be copied into your documents. Check that your disk has free space.", name)
+        case .missing(let name): locf("The stored file for “%@” is missing. Use Replace File to attach it again.", name)
         }
     }
 }

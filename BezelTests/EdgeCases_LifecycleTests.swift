@@ -287,9 +287,6 @@ struct EdgeCasesLifecycleTests {
         let watch = try owned(context)
         let queries = [".*", "[", "(", "\\", "%", "\0", String(repeating: "a", count: 5_000), "🧨", "   ", "\n", "' OR 1=1 --", "<script>"]
         for q in queries { _ = GlobalSearch.results(in: [watch], query: q) }
-        let router = AppRouter(section: .overview)
-        let all = QuickActionCatalog.actions(router: router, watches: [watch]) {}
-        for q in queries { _ = QuickActionCatalog.filter(all, query: q) }
         #expect(GlobalSearch.results(in: [watch], query: "rolex").watches.count == 1)
         #expect(AppSection(rawValue: "bogus") == nil && CollectionViewMode(rawValue: "x") == nil && AppearancePreference(rawValue: "x") == nil)
     }

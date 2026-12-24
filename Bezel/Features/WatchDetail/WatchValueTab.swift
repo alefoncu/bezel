@@ -8,6 +8,7 @@ struct WatchValueTab: View {
     @Environment(\.services) private var services
     @AppStorage(SettingsKey.watchValueRange) private var range: HistoryRange = .all
     @State private var showAllHistory = false
+    @State private var showsHistory = false
     @State private var isRecording = false
     @State private var isRefreshing = false
     @State private var refreshMessage: String?
@@ -35,12 +36,11 @@ struct WatchValueTab: View {
             DetailSection(title: loc("Target"), rows: [
                 (loc("Target Price"), watch.dreamTarget.map { money($0, currency) }),
                 (loc("Distance to Target"), status.summary(currencyCode: currency)),
-                (loc("Priority"), watch.dreamMetadata?.priority.title),
             ], footnote: loc("The price you'd be glad to see this watch reach."))
 
             DetailSection(title: loc("Market Value"), rows: [
                 (loc("Estimated Market Value"), watch.currentEstimatedValue.map { money($0, currency) }),
-                ("As of", latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
+                (loc("As of"), latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
                 (loc("Source"), latestEstimate.map(PriceSourceLabel.text(for:))),
                 (loc("Value When Added"), watch.dreamMetadata?.valueWhenAdded.map { money($0, currency) }),
                 (loc("Change Since Added"), watch.dreamChangeSinceAdded.map { change in
@@ -59,12 +59,12 @@ struct WatchValueTab: View {
 
             DetailSection(title: loc("Purchase Value"), rows: [
                 (loc("Purchase Price"), watch.purchasePrice.map { money($0, watch.purchaseCurrency) }),
-                ("Purchase Date", watch.purchaseDate?.formatted(date: .abbreviated, time: .omitted)),
+                (loc("Purchase Date"), watch.purchaseDate?.formatted(date: .abbreviated, time: .omitted)),
             ], footnote: loc("What you paid. This is a fact you recorded, not an estimate."))
 
             DetailSection(title: loc("Market Value"), rows: [
                 (loc("Estimated Market Value"), watch.currentEstimatedValue.map { money($0, watch.valuationCurrency) }),
-                ("As of", latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
+                (loc("As of"), latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
                 (loc("Source"), latestEstimate.map(PriceSourceLabel.text(for:))),
                 (loc("Gain/Loss"), gainText),
             ], footnote: marketFootnote)
@@ -130,8 +130,10 @@ struct WatchValueTab: View {
         isRefreshing = true
         refreshMessage = nil
         defer { isRefreshing = false }
+        let previous = watch.currentEstimatedValue
         do {
             let result = try await MarketValueService.refresh(watch, using: services.marketData, in: context)
+            await PriceAlertService.evaluate(watch, previous: previous, scheduler: services.notifications)
             refreshMessage = result == nil
                 ? loc("Dials has no asking price for this reference and currency.")
                 : loc("Market price checked.")
@@ -157,9 +159,15 @@ struct WatchValueTab: View {
     }
 
     private var historySection: some View {
+        DisclosureGroup("Valuation History", isExpanded: $showsHistory) {
+            historyRows.font(.body).padding(.top, Spacing.s)
+        }
+        .font(.headline)
+    }
+
+    private var historyRows: some View {
         let visible = showAllHistory ? history : Array(history.prefix(12))
         return VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Valuation History").font(.headline).accessibilityAddTraits(.isHeader)
             if history.isEmpty {
                 Text("No valuations recorded. Edit the watch to add an estimated market value.")
                     .foregroundStyle(.secondary)

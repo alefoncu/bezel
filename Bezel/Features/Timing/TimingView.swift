@@ -20,18 +20,17 @@ struct TimingView: View {
         if let watch = selected {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.l) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(watch.brand.uppercased()).font(.callout.weight(.medium)).foregroundStyle(.secondary)
-                        Text(watch.model).font(.title.weight(.semibold))
-                        if !watch.reference.isEmpty {
-                            Text(watch.reference).font(.callout.monospaced()).foregroundStyle(.secondary)
-                        }
+                    HStack(spacing: Spacing.l) {
+                        WatchThumbnail(watch: watch, size: 72)
+                        ScreenHeader(title: watch.model, eyebrow: watch.brand)
                     }
                     WatchTimingPanel(watch: watch)
                 }
                 .padding(Spacing.xl)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: 1000, alignment: .leading)
+                .frame(maxWidth: .infinity)
             }
+            .cabinetBackground()
             .id(watch.id)
             .onAppear { router.timingWatchID = watch.id }
             .onChange(of: watch.id) { _, new in router.timingWatchID = new }

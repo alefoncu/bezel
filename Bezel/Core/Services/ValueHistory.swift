@@ -4,6 +4,8 @@ enum HistoryRange: String, CaseIterable, Identifiable, Sendable {
     case oneMonth = "1M", sixMonths = "6M", oneYear = "1Y", fiveYears = "5Y", all = "ALL"
 
     var id: String { rawValue }
+    /// Short label for the range picker.
+    var label: String { loc(rawValue) }
 
     /// `nil` means "from the beginning".
     func startDate(now: Date, calendar: Calendar = .current) -> Date? {

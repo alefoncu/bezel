@@ -110,11 +110,11 @@ struct WatchServiceTab: View {
     private func reminderDetail(_ task: ServiceTask, overdue: Bool) -> String {
         var parts: [String] = []
         if let due = task.dueDate {
-            parts.append((overdue ? "Overdue since " : "Due ") + due.formatted(date: .abbreviated, time: .omitted))
+            parts.append(locf(overdue ? "Overdue since %@" : "Due %@", due.formatted(date: .abbreviated, time: .omitted)))
         } else {
             parts.append(loc("No due date"))
         }
-        if let months = task.repeatIntervalMonths { parts.append("repeats every \(months) \(months == 1 ? "month" : "months")") }
+        if let months = task.repeatIntervalMonths { parts.append(plural(months, "repeats every %lld month", "repeats every %lld months")) }
         return parts.joined(separator: " · ")
     }
 
@@ -168,7 +168,7 @@ struct WatchServiceTab: View {
                 Text("Parts: " + record.partsReplaced.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
             }
             if let count = record.documents?.count, count > 0 {
-                Label("\(count) \(count == 1 ? "document" : "documents") attached", systemImage: "paperclip")
+                Label(plural(count, "%lld document attached", "%lld documents attached"), systemImage: "paperclip")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if let warranty = record.warrantyExpiration {

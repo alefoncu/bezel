@@ -31,7 +31,7 @@ private struct GeneralSettingsView: View {
                 ForEach(CurrencyPreference.allCodes, id: \.self) { Text("\($0) — \(CurrencyPreference.name(for: $0))").tag($0) }
             }
             Picker("Open at launch", selection: $startupSection) {
-                ForEach(AppSection.allCases) { Text($0.title).tag($0) }
+                ForEach(AppSection.primary) { Text($0.title).tag($0) }
             }
             Toggle("Show Bezel in the menu bar", isOn: $showMenuBarItem)
         }
@@ -52,7 +52,7 @@ private struct AppearanceSettingsView: View {
             Section {
                 Toggle("Reduce animations and haptics", isOn: $reduceAnimations)
             } footer: {
-                Text("Bezel already follows the system Reduce Motion setting. This switch also turns off the drifting backdrop and trackpad haptics.")
+                Text("Bezel already follows the system Reduce Motion setting. This switch also turns off the app's animations and trackpad haptics.")
             }
         }
         .formStyle(.grouped)
@@ -90,18 +90,18 @@ private struct NotificationsSettingsView: View {
                 Toggle("Service reminders", isOn: $enabled)
                 Picker("Notify me", selection: $leadDays) {
                     ForEach(ReminderPreferences.leadDayChoices, id: \.self) { days in
-                        Text(days == 0 ? "On the due date" : "\(days) \(days == 1 ? "day" : "days") before").tag(days)
+                        Text(days == 0 ? loc("On the due date") : plural(days, "%lld day before", "%lld days before")).tag(days)
                     }
                 }
                 .disabled(!enabled)
             } footer: {
-                Text("Reminders are local to this Mac. Nothing is sent to any server.")
+                Text("Reminders are local to this Mac.")
             }
 
             Section {
                 Toggle("Dream watch price alerts", isOn: $priceAlerts)
             } footer: {
-                Text("Alerts are checked each time you record a new value for a dream watch. This app doesn't watch the market by itself: no market-data service is connected.")
+                Text("Alerts are checked when a dream watch gets a new value, typed by you or fetched from Dials while the app is open.")
             }
 
             Section("Permission") {
@@ -146,10 +146,9 @@ private struct NotificationsSettingsView: View {
 
 private struct DataBackupSettingsView: View {
     @Query private var watches: [Watch]
-    @State private var file: ExportFile?
-    @State private var isExporting = false
-    @State private var message: String?
-    @State private var errorMessage: String?
+    @State private var status: String?
+    @State private var isSaving = false
+    @State private var isRestoring = false
 
     private var dataFolder: URL {
         URL.applicationSupportDirectory.appending(path: "Chronocomparador", directoryHint: .isDirectory)
@@ -158,23 +157,17 @@ private struct DataBackupSettingsView: View {
     var body: some View {
         Form {
             Section {
-                Button("Export Full Backup…") {
-                    do {
-                        file = try BackupExport.file(for: watches)
-                        isExporting = true
-                    } catch {
-                        errorMessage = error.localizedDescription
-                    }
-                }
-                .disabled(watches.isEmpty)
-                if let message { Label(message, systemImage: "checkmark.circle").foregroundStyle(.secondary) }
+                Button("Save Backup…") { isSaving = true }
+                    .disabled(watches.isEmpty)
+                    .modifier(SaveBackupFlow(watches: watches, isAsking: $isSaving, status: $status))
+                Button("Restore Backup…") { isRestoring = true }
+                    .modifier(RestoreBackupFlow(isPickingFile: $isRestoring, status: $status))
+                if let status { Label(status, systemImage: "checkmark.circle").foregroundStyle(.secondary) }
             } header: {
                 Text("Backup")
             } footer: {
-                Text("A readable JSON copy of everything. Spreadsheet exports are in Reports.")
+                Text("One file with everything, photos and documents included. Spreadsheet and PDF exports are in the File menu.")
             }
-
-            EncryptedBackupSection(watches: watches)
 
             Section {
                 Button("Show Data Folder in Finder") {
@@ -184,21 +177,10 @@ private struct DataBackupSettingsView: View {
             } header: {
                 Text("Where your data lives")
             } footer: {
-                Text("Your collection, photos and documents are stored only on this Mac. Nothing is sent to any server, and cloud sync isn't enabled.")
+                Text("Your collection, photos and documents are stored only on this Mac, without cloud sync. For prices and catalog photos, see Privacy.")
             }
         }
         .formStyle(.grouped)
-        .fileExporter(isPresented: $isExporting, document: file, contentType: .json, defaultFilename: BackupExport.defaultName()) { result in
-            switch result {
-            case .success(let url): message = "Saved “\(url.lastPathComponent)”."
-            case .failure(let error): errorMessage = error.localizedDescription
-            }
-        }
-        .alert("Couldn't Export", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(errorMessage ?? "")
-        }
     }
 }
 
@@ -232,7 +214,7 @@ private struct PrivacySettingsView: View {
                 Text("Blurs prices and estimated values across the app, handy for screen sharing (also View ▸ Hide Values, ⇧⌘H). Spotlight shows only brand, model and reference, never prices.")
             }
             Section {
-                Text("Purchase prices, serial numbers and documents are stored on this Mac. Bezel looks up public reference numbers and currency codes on Dials for catalog photos and asking prices.")
+                Text("For catalog photos and asking prices, Bezel sends Dials the reference number or your catalog search. Serial numbers, what you paid and your documents never leave this Mac.")
                     .foregroundStyle(.secondary)
             }
         }

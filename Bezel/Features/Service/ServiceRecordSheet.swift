@@ -11,6 +11,7 @@ struct ServiceRecordSheet: View {
     @Environment(\.services) private var services
 
     @State private var draft: ServiceRecordDraft
+    @State private var showsDetails: Bool
     @State private var skippedReminderIDs: Set<UUID> = []
     @State private var remindBeforeWarranty = true
     @State private var pendingFiles: [URL] = []
@@ -23,7 +24,9 @@ struct ServiceRecordSheet: View {
     init(watch: Watch, record: ServiceRecord? = nil) {
         self.watch = watch
         self.record = record
-        _draft = State(initialValue: record.map(ServiceRecordDraft.init(record:)) ?? ServiceRecordDraft(currency: watch.valuationCurrency))
+        _draft = State(initialValue: record.map(ServiceRecordDraft.init(record:)) ?? ServiceRecordDraft(for: watch))
+        // Editing shows everything that was recorded; a new record starts with the four essentials.
+        _showsDetails = State(initialValue: record != nil)
     }
 
     private var matchingReminders: [ServiceTask] {
@@ -36,6 +39,8 @@ struct ServiceRecordSheet: View {
                 InvoiceReaderSection { extracted, url in
                     ServiceInvoiceExtractor.apply(extracted, to: &draft)
                     if !pendingFiles.contains(url) { pendingFiles.append(url) }
+                    // What the reader filled in has to be checked, so show it.
+                    showsDetails = true
                 }
 
                 Section("Service") {
@@ -44,74 +49,25 @@ struct ServiceRecordSheet: View {
                     }
                     DatePicker("Date", selection: $draft.date, in: ...Date.now, displayedComponents: .date)
                     TextField("Service Provider", text: $draft.serviceProvider)
-                    TextField("Cost", value: $draft.cost, format: .number)
-                    Picker("Currency", selection: $draft.currency) {
-                        ForEach(currencyCodes, id: \.self) { Text($0).tag($0) }
-                    }
-                }
-
-                Section("Work Performed") {
-                    Toggle("Movement serviced", isOn: $draft.movementServiced)
-                    Toggle("Timing adjusted", isOn: $draft.timingAdjusted)
-                    Toggle("Water resistance tested", isOn: $draft.waterResistanceTested)
-                    Toggle("Case polished", isOn: $draft.casePolished)
-                    Toggle("Bracelet polished", isOn: $draft.braceletPolished)
-                }
-
-                Section("Details") {
-                    TextField("Description", text: $draft.descriptionText, axis: .vertical).lineLimit(1...4)
-                    TextField("Parts Replaced", text: $draft.partsText, prompt: Text("One per line"), axis: .vertical).lineLimit(1...5)
-                    TextField("Notes", text: $draft.notes, axis: .vertical).lineLimit(1...5)
-                }
-
-                Section("Warranty") {
-                    Toggle("Warranty on this work", isOn: $draft.hasWarranty)
-                    if draft.hasWarranty {
-                        DatePicker("Expires", selection: $draft.warrantyExpiration, displayedComponents: .date)
-                        if record == nil {
-                            Toggle("Remind me before it expires", isOn: $remindBeforeWarranty)
+                    LabeledContent("Cost") {
+                        TextField("Cost", value: $draft.cost, format: .number).labelsHidden()
+                        Picker("Currency", selection: $draft.currency) {
+                            ForEach(currencyCodes, id: \.self) { Text($0).tag($0) }
                         }
+                        .labelsHidden()
+                        .fixedSize()
                     }
                 }
+
+                if !matchingReminders.isEmpty { remindersSection }
 
                 Section {
-                    ForEach(record?.documents ?? [], id: \.id) { document in
-                        Label(document.name, systemImage: document.type.systemImage).lineLimit(1)
-                    }
-                    ForEach(pendingFiles, id: \.self) { url in
-                        HStack {
-                            Label(url.lastPathComponent, systemImage: "paperclip").lineLimit(1)
-                            Spacer()
-                            Button("Remove", systemImage: "minus.circle") { pendingFiles.removeAll { $0 == url } }
-                                .labelStyle(.iconOnly).buttonStyle(.borderless)
-                        }
-                    }
-                    if !pendingFiles.isEmpty {
-                        Picker("Attach as", selection: $attachmentType) {
-                            ForEach(DocumentType.allCases, id: \.self) { Text($0.title).tag($0) }
-                        }
-                    }
-                    Button("Attach Files…", systemImage: "paperclip") { isAttaching = true }
-                } header: {
-                    Text("Documents")
-                } footer: {
-                    Text("Invoices or reports for this work. Files are copied into this app.")
+                    Button(showsDetails ? loc("Fewer Details") : loc("More Details"),
+                           systemImage: showsDetails ? "chevron.up" : "chevron.down") { showsDetails.toggle() }
+                        .buttonStyle(.borderless)
                 }
 
-                if !matchingReminders.isEmpty {
-                    Section {
-                        ForEach(matchingReminders, id: \.id) { task in
-                            Toggle("Mark “\(task.title)” as done", isOn: Binding(
-                                get: { !skippedReminderIDs.contains(task.id) },
-                                set: { if $0 { skippedReminderIDs.remove(task.id) } else { skippedReminderIDs.insert(task.id) } }
-                            ))
-                        }
-                    } header: {
-                        Text("Reminders")
-                    } footer: {
-                        Text("A repeating reminder is rescheduled from this service date.")
-                    }
-                }
+                if showsDetails { detailSections }
             }
             .formStyle(.grouped)
             .navigationTitle(record == nil ? loc("New Service Record") : loc("Edit Service Record"))
@@ -139,10 +95,73 @@ struct ServiceRecordSheet: View {
                 Text("The service record was saved.\n\n\(attachFailure ?? "")")
             }
         }
-        .frame(minWidth: 500, idealWidth: 540, minHeight: 380, idealHeight: 660)
-        .nativeDialogTouchBar("serviceRecord", confirmTitle: record == nil ? loc("Add") : loc("Save"),
-                              canConfirm: !isSaving && !isAttaching && attachFailure == nil && errorMessage == nil,
-                              cancel: { dismiss() }, confirm: { Task { await save() } })
+        .frame(minWidth: 500, idealWidth: 540, minHeight: 380, idealHeight: showsDetails ? 660 : 480)
+    }
+
+    private var remindersSection: some View {
+        Section {
+            ForEach(matchingReminders, id: \.id) { task in
+                Toggle("Mark “\(task.title)” as done", isOn: Binding(
+                    get: { !skippedReminderIDs.contains(task.id) },
+                    set: { if $0 { skippedReminderIDs.remove(task.id) } else { skippedReminderIDs.insert(task.id) } }
+                ))
+            }
+        } header: {
+            Text("Reminders")
+        } footer: {
+            Text("A repeating reminder is rescheduled from this service date.")
+        }
+    }
+
+    @ViewBuilder
+    private var detailSections: some View {
+        Section("Work Performed") {
+            Toggle("Movement serviced", isOn: $draft.movementServiced)
+            Toggle("Timing adjusted", isOn: $draft.timingAdjusted)
+            Toggle("Water resistance tested", isOn: $draft.waterResistanceTested)
+            Toggle("Case polished", isOn: $draft.casePolished)
+            Toggle("Bracelet polished", isOn: $draft.braceletPolished)
+        }
+
+        Section("Details") {
+            TextField("Description", text: $draft.descriptionText, axis: .vertical).lineLimit(1...4)
+            TextField("Parts Replaced", text: $draft.partsText, prompt: Text("One per line"), axis: .vertical).lineLimit(1...5)
+            TextField("Notes", text: $draft.notes, axis: .vertical).lineLimit(1...5)
+        }
+
+        Section("Warranty") {
+            Toggle("Warranty on this work", isOn: $draft.hasWarranty)
+            if draft.hasWarranty {
+                DatePicker("Expires", selection: $draft.warrantyExpiration, displayedComponents: .date)
+                if record == nil {
+                    Toggle("Remind me before it expires", isOn: $remindBeforeWarranty)
+                }
+            }
+        }
+
+        Section {
+            ForEach(record?.documents ?? [], id: \.id) { document in
+                Label(document.name, systemImage: document.type.systemImage).lineLimit(1)
+            }
+            ForEach(pendingFiles, id: \.self) { url in
+                HStack {
+                    Label(url.lastPathComponent, systemImage: "paperclip").lineLimit(1)
+                    Spacer()
+                    Button("Remove", systemImage: "minus.circle") { pendingFiles.removeAll { $0 == url } }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless)
+                }
+            }
+            if !pendingFiles.isEmpty {
+                Picker("Attach as", selection: $attachmentType) {
+                    ForEach(DocumentType.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+            }
+            Button("Attach Files…", systemImage: "paperclip") { isAttaching = true }
+        } header: {
+            Text("Documents")
+        } footer: {
+            Text("Invoices or reports for this work. Files are copied into this app.")
+        }
     }
 
     private var currencyCodes: [String] {

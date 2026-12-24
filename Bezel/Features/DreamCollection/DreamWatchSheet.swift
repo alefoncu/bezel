@@ -22,7 +22,7 @@ struct DreamWatchSheet: View {
             Form {
                 Section("Watch") {
                     if watch == nil {
-                        CatalogWatchPicker(reference: draft.reference) { selected in
+                        CatalogWatchPicker { selected in
                             draft.brand = selected.brand
                             draft.model = selected.model
                             draft.reference = selected.reference
@@ -40,9 +40,6 @@ struct DreamWatchSheet: View {
                     }
                     TextField("Estimated Market Value", value: $draft.estimatedValue, format: .number)
                     TextField("Target Price", value: $draft.targetPrice, format: .number)
-                    Picker("Priority", selection: $draft.priority) {
-                        ForEach(DreamPriority.allCases, id: \.self) { Text($0.title).tag($0) }
-                    }
                 } header: {
                     Text("Value and Target")
                 } footer: {
@@ -51,7 +48,10 @@ struct DreamWatchSheet: View {
 
                 Section {
                     Toggle("Alert when the value reaches my target", isOn: $draft.alertWhenBelowTarget)
-                    Toggle("Alert on a material change", isOn: $draft.alertOnMaterialChange)
+                    // No longer offered; shown only where it's already on, so it can be turned off.
+                    if watch?.dreamMetadata?.alertOnMaterialChange == true {
+                        Toggle("Alert on a material change", isOn: $draft.alertOnMaterialChange)
+                    }
                     if draft.alertOnMaterialChange {
                         Stepper("Change of \(draft.materialChangePercent.formatted(.number.precision(.fractionLength(0...1))))% or more",
                                 value: $draft.materialChangePercent, in: 1...50, step: 1)
@@ -83,9 +83,6 @@ struct DreamWatchSheet: View {
             }
         }
         .frame(minWidth: 500, idealWidth: 540, minHeight: 400, idealHeight: 640)
-        .nativeDialogTouchBar("dreamWatch", confirmTitle: watch == nil ? loc("Add") : loc("Save"),
-                              canConfirm: draft.isValid && !isSaving && errorMessage == nil,
-                              cancel: { dismiss() }, confirm: { Task { await save() } })
     }
 
     private var currencyCodes: [String] {

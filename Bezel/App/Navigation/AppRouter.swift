@@ -15,7 +15,6 @@ enum AppSheet: Identifiable, Hashable {
     case reminder(UUID)
     case addDream
     case wearLog(UUID)
-    case surprise
     case compare
 
     var id: String {
@@ -28,7 +27,6 @@ enum AppSheet: Identifiable, Hashable {
         case .reminder(let id): "reminder-\(id)"
         case .addDream: "add-dream"
         case .wearLog(let id): "wear-\(id)"
-        case .surprise: "surprise"
         case .compare: "compare"
         }
     }
@@ -52,10 +50,26 @@ enum CollectionFilter: String, CaseIterable, Identifiable {
 
 /// Per-window navigation state and the actions that change data from menus and context menus.
 /// Each main window owns its own router, exposed to commands through a focused scene value.
+/// The data actions of the File menu.
+enum DataRequest: Equatable {
+    case exportSummary, exportInsurance, exportPDF, importCSV, saveBackup, restoreBackup
+
+    var needsWatches: Bool {
+        switch self {
+        case .exportSummary, .exportInsurance, .exportPDF, .saveBackup: true
+        case .importCSV, .restoreBackup: false
+        }
+    }
+}
+
 @MainActor
 @Observable
 final class AppRouter {
-    var section: AppSection
+    var section: AppSection {
+        didSet { if section != oldValue { openWatchID = nil } }
+    }
+    /// The watch whose page is showing in the content area, over the current section.
+    var openWatchID: UUID?
     var selectedWatchIDs: Set<UUID> = []
     var isInspectorPresented = false
     var columnVisibility: NavigationSplitViewVisibility = .automatic
@@ -72,9 +86,10 @@ final class AppRouter {
     /// Set by the Import Document action; the Documents screen presents the file picker.
     var isImportingDocuments = false
     var isImportingChrono24 = false
-    var isQuickActionsPresented = false
-    /// Set by Export Collection; the Reports screen presents the save panel.
-    var isExportingBackup = false
+    /// Bumped to move the cursor to the search field.
+    var searchFocusRequest = 0
+    /// What the File menu asked for; `DataFlows` presents it.
+    var dataRequest: DataRequest?
 
     /// Remembered across launches.
     var viewMode: CollectionViewMode {
@@ -99,6 +114,12 @@ final class AppRouter {
     }
 
     func toggleInspector() { isInspectorPresented.toggle() }
+
+    /// Shows a watch's page without leaving the current section, so Back returns where you were.
+    func open(_ id: UUID) {
+        selectedWatchIDs = [id]
+        openWatchID = id
+    }
 
     // MARK: - Actions
 
@@ -127,12 +148,12 @@ final class AppRouter {
         case .importDocument, .addDreamWatch, .exportCollection: true
         case .logWear, .logWearOnDate: watchExists(timingTargetWatchID) && section != .dreamCollection
         case .startTimingSession: watchExists(timingTargetWatchID)
-        case .addServiceRecord, .addReminder: watchExists(selectedWatchID) && [.myWatches, .overview, .maintenance].contains(section)
+        case .addServiceRecord, .addReminder: watchExists(selectedWatchID) && (openWatchID != nil || [.myWatches, .overview, .maintenance].contains(section))
         case .addMeasurement, .endTimingSession: activeSession(for: timingTargetWatchID) != nil
         case .addWatch: true
-        case .editWatch, .archiveWatch, .recordValuation: watchExists(selectedWatchID) && (section == .myWatches || section == .overview)
+        case .editWatch, .archiveWatch, .recordValuation: watchExists(selectedWatchID) && (openWatchID != nil || section == .myWatches || section == .overview)
         case .showGalleryView, .showListView: section == .myWatches
-        case .surpriseMe, .compareWatches: true
+        case .compareWatches: true
         }
     }
 
@@ -150,8 +171,7 @@ final class AppRouter {
         case .logWear: if let id = timingTargetWatchID { wearToday([id]) }
         case .logWearOnDate: if let id = timingTargetWatchID { activeSheet = .wearLog(id) }
         case .exportCollection:
-            section = .reports
-            isExportingBackup = true
+            dataRequest = .saveBackup
         case .importDocument:
             section = .documents
             isImportingDocuments = true
@@ -161,7 +181,6 @@ final class AppRouter {
         case .archiveWatch: setArchived(true, ids: selectedWatchIDs)
         case .showGalleryView: viewMode = .gallery
         case .showListView: viewMode = .list
-        case .surpriseMe: activeSheet = .surprise
         case .compareWatches: activeSheet = .compare
         }
     }
@@ -184,8 +203,25 @@ final class AppRouter {
         resyncReminders()
     }
 
+    func markSold(_ ids: Set<UUID>) {
+        guard let modelContext else { return }
+        run { try WatchEditor.markSold(self.watches(with: ids), in: modelContext) }
+        selectedWatchIDs.subtract(ids)
+        resyncReminders()
+    }
+
     func requestDelete(_ ids: Set<UUID>) {
         pendingDeletion = ids
+    }
+
+    /// Whether the menu bar can delete what is selected: only where that selection is on screen.
+    var canDeleteSelection: Bool {
+        !selectedWatchIDs.isEmpty && (openWatchID != nil || [.myWatches, .overview].contains(section))
+    }
+
+    func requestDeleteSelection() {
+        guard canDeleteSelection else { return }
+        requestDelete(selectedWatchIDs)
     }
 
     func confirmDeletion() {
@@ -199,6 +235,7 @@ final class AppRouter {
                                    imageStorage: self.services?.imageStorage, documentStorage: self.services?.documents)
         }
         selectedWatchIDs.subtract(ids)
+        if let openWatchID, ids.contains(openWatchID) { self.openWatchID = nil }
         // A deleted watch must not leave reminders behind that would still fire.
         if let scheduler = services?.notifications, !identifiers.isEmpty {
             pendingCleanup = Task { await scheduler.cancel(identifiers: identifiers) }
@@ -213,7 +250,7 @@ final class AppRouter {
             try DreamWatchEditor.markAsAcquired(watch, in: modelContext)
             self.collectionFilter = .owned
             self.section = .myWatches
-            self.selectedWatchIDs = [id]
+            self.open(id)
             self.activeSheet = .editWatch(id)          // add the purchase details
         }
     }
@@ -223,8 +260,7 @@ final class AppRouter {
         searchText = ""
         collectionFilter = watch.ownershipStatus == .owned ? .owned : .archived
         section = watch.ownershipStatus == .dream ? .dreamCollection : .myWatches
-        selectedWatchIDs = [watch.id]
-        isInspectorPresented = true
+        open(watch.id)
     }
 
     /// Brings pending reminder notifications in line after a change of ownership status.

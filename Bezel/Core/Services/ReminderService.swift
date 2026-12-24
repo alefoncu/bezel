@@ -163,6 +163,23 @@ enum ReminderService {
         return next
     }
 
+    /// Takes back `complete`: reopens the reminder and removes the successor it created.
+    static func reopen(
+        _ task: ServiceTask,
+        removing next: ServiceTask?,
+        in context: ModelContext,
+        scheduler: any NotificationScheduling,
+        preferences: ReminderPreferences = .current,
+        now: Date = .now
+    ) async throws {
+        if let next { try await delete(next, in: context, scheduler: scheduler) }
+        task.isCompleted = false
+        task.completedAt = nil
+        try context.save()
+        _ = await schedule(task, scheduler: scheduler, preferences: preferences, mayPrompt: false, now: now)
+        try context.save()
+    }
+
     static func delete(_ task: ServiceTask, in context: ModelContext, scheduler: any NotificationScheduling) async throws {
         await cancelNotification(of: task, scheduler: scheduler)
         context.delete(task)
@@ -192,11 +209,11 @@ enum ReminderService {
         }
         guard state == .authorized else { return .notAuthorized }
 
-        let watchName = task.watch?.displayName ?? "your watch"
+        let watchName = task.watch?.displayName ?? loc("your watch")
         let notification = ReminderNotification(
             id: identifier(for: task),
             title: loc("Service reminder"),
-            body: "\(task.title) for \(watchName) is due on \(due.formatted(date: .long, time: .omitted)).",
+            body: locf("%@ for %@ is due on %@.", task.title, watchName, due.formatted(date: .long, time: .omitted)),
             fireDate: fire
         )
         do {

@@ -4,17 +4,16 @@ import SwiftUI
 /// First-run and empty-collection screen: three clear ways in, each with an icon, so it reads at a glance.
 struct NoWatchesView: View {
     let router: AppRouter
-    /// Reports already has its own import buttons, so it hides this step.
-    var showsImport = true
     @Environment(\.modelContext) private var context
     @State private var errorMessage: String?
+    @State private var choosesImport = false
 
     var body: some View {
         VStack(spacing: Spacing.xl) {
-            ClockIllustration(size: 96)
+            ClockIllustration(size: 120)
             VStack(spacing: Spacing.xs) {
                 Text("Your Collection Starts Here")
-                    .font(.title2.weight(.semibold))
+                    .font(.display(28))
                     .accessibilityAddTraits(.isHeader)
                 Text("Add your first watch to track its value, accuracy and history.")
                     .foregroundStyle(.secondary)
@@ -24,10 +23,12 @@ struct NoWatchesView: View {
                 step(symbol: "plus.circle.fill", title: loc("Add a Watch"), detail: loc("Enter it by hand."), prominent: true) {
                     router.perform(.addWatch)
                 }
-                if showsImport {
-                    step(symbol: "square.and.arrow.down.fill", title: loc("Bring Your Data"), detail: loc("Import a CSV or a backup.")) {
-                        router.section = .reports
-                    }
+                step(symbol: "square.and.arrow.down.fill", title: loc("Bring Your Data"), detail: loc("Import a CSV or a backup.")) {
+                    choosesImport = true
+                }
+                .confirmationDialog("Bring Your Data", isPresented: $choosesImport) {
+                    Button("Import CSV…") { router.dataRequest = .importCSV }
+                    Button("Restore Backup…") { router.dataRequest = .restoreBackup }
                 }
                 step(symbol: "sparkles", title: loc("Try a Sample"), detail: loc("Explore with a sample watch.")) {
                     addSample()
@@ -37,6 +38,7 @@ struct NoWatchesView: View {
         }
         .padding(Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.canvas)
     }
 
     private func step(symbol: String, title: String, detail: String, prominent: Bool = false, action: @escaping () -> Void) -> some View {

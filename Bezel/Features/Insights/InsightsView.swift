@@ -30,7 +30,8 @@ struct InsightsView: View {
             }
             let money = MoneyFormatter(currencyCode: currency)
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.xxl) {
+                VStack(alignment: .leading, spacing: Spacing.l) {
+                    ScreenHeader(title: loc("Insights"))
                     collectionSection(insights, money)
                     performanceSection(insights, money)
                     usageSection(wear)
@@ -39,9 +40,11 @@ struct InsightsView: View {
                     caveats(insights)
                 }
                 .padding(Spacing.xl)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: 900, alignment: .leading)
+                .frame(maxWidth: .infinity)
                 .tracksSavedData($revision)
             }
+            .cabinetBackground()
         }
     }
 
@@ -50,11 +53,13 @@ struct InsightsView: View {
     private func section<Content: View>(_ title: String, question: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Text(title).font(.display(20)).accessibilityAddTraits(.isHeader)
                 Text(question).font(.callout).foregroundStyle(.secondary)
             }
             content()
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cabinetCard()
     }
 
     private let tiles = [GridItem(.adaptive(minimum: 190), alignment: .topLeading)]
@@ -103,6 +108,7 @@ struct InsightsView: View {
                 wearTile(loc("Most Worn"), wear.mostWorn)
                 wearTile(loc("Least Worn"), wear.leastWorn)
             }
+            WearCalendar(days: WearCalendar.days(for: owned))
             if wear.totalDays == 0 {
                 Text("No wear logged in this period. Use Wear Today in the toolbar to start.")
                     .foregroundStyle(.secondary)
@@ -110,7 +116,7 @@ struct InsightsView: View {
                 HorizontalBarChart(
                     items: wear.summaries.map {
                         BarItem(label: $0.name, value: Double($0.days),
-                                valueText: "\($0.days) \($0.days == 1 ? "day" : "days") · \($0.share.formatted(.percent.precision(.fractionLength(0))))")
+                                valueText: "\(plural($0.days, "%lld day", "%lld days")) · \($0.share.formatted(.percent.precision(.fractionLength(0))))")
                     },
                     accessibilityTitle: "Wear distribution, \(wear.period.title)"
                 )
@@ -173,7 +179,7 @@ struct InsightsView: View {
                     HorizontalBarChart(
                         items: insights.acquisitions.map {
                             BarItem(label: String($0.year), value: Double($0.count),
-                                    valueText: "\($0.count) \($0.count == 1 ? "watch" : "watches")" + ($0.spend > 0 ? " · \(money.string(from: $0.spend))" : ""))
+                                    valueText: plural($0.count, "%lld watch", "%lld watches") + ($0.spend > 0 ? " · \(money.string(from: $0.spend))" : ""))
                         },
                         accessibilityTitle: loc("Acquisitions by year")
                     )
@@ -186,8 +192,8 @@ struct InsightsView: View {
     @ViewBuilder
     private func caveats(_ insights: CollectionInsights) -> some View {
         let notes = [
-            insights.summary.unvaluedCount > 0 ? "\(insights.summary.unvaluedCount) \(insights.summary.unvaluedCount == 1 ? "watch has" : "watches have") no estimated value and \(insights.summary.unvaluedCount == 1 ? "is" : "are") left out of value figures." : nil,
-            insights.summary.otherCurrencyCount > 0 ? "\(insights.summary.otherCurrencyCount) \(insights.summary.otherCurrencyCount == 1 ? "watch uses" : "watches use") another currency and \(insights.summary.otherCurrencyCount == 1 ? "is" : "are") left out. Currency conversion isn't available yet." : nil,
+            insights.summary.unvaluedCount > 0 ? plural(insights.summary.unvaluedCount, "%lld watch has no estimated value and is left out of value figures.", "%lld watches have no estimated value and are left out of value figures.") : nil,
+            insights.summary.otherCurrencyCount > 0 ? plural(insights.summary.otherCurrencyCount, "%lld watch uses another currency and is left out. Currency conversion isn't available yet.", "%lld watches use another currency and are left out. Currency conversion isn't available yet.") : nil,
         ].compactMap { $0 }
         ForEach(notes, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
     }
@@ -224,7 +230,7 @@ struct InsightsView: View {
 
     private func wearTile(_ title: String, _ summary: WearSummary?) -> some View {
         if let summary {
-            tile(title, title: summary.name, detail: "\(summary.days) \(summary.days == 1 ? "day" : "days")") {
+            tile(title, title: summary.name, detail: plural(summary.days, "%lld day", "%lld days")) {
                 openWindow(id: WindowID.watchDetail, value: summary.id)
             }
         } else {
@@ -236,7 +242,7 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(caption).font(.caption).foregroundStyle(.secondary)
             if let action {
-                Button(title, action: action).buttonStyle(.link).font(.title3).lineLimit(2).multilineTextAlignment(.leading)
+                Button(title, action: action).buttonStyle(.plain).foregroundStyle(Theme.accent).font(.display(17)).lineLimit(2).multilineTextAlignment(.leading)
             } else {
                 Text(title).font(.title3).foregroundStyle(.secondary)
             }

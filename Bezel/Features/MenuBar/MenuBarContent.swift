@@ -22,7 +22,6 @@ struct MenuBarContent: View {
                 ))
             }
             Divider()
-            Button("Surprise Me", systemImage: "dice") { surprise() }
         }
         if let errorMessage { Text(errorMessage) }
         Divider()
@@ -34,17 +33,6 @@ struct MenuBarContent: View {
     private func toggle(_ watch: Watch) {
         do {
             try WearService.toggleToday(watch, in: context)
-            Haptics.tap()
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-
-    private func surprise() {
-        var generator = SystemRandomNumberGenerator()
-        guard let pick = SurprisePicker.pick(from: watches, using: &generator) else { return }
-        do {
-            try WearService.wear(pick, in: context)
             Haptics.tap()
         } catch {
             errorMessage = error.localizedDescription

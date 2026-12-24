@@ -5,7 +5,6 @@ import SwiftUI
 struct WatchTableView: View {
     let watches: [Watch]
     @Bindable var router: AppRouter
-    @Environment(\.openWindow) private var openWindow
     @State private var sortOrder = [KeyPathComparator(\CollectionRow.name)]
     @SceneStorage("collection.tableColumns") private var columns: TableColumnCustomization<CollectionRow>
 
@@ -17,12 +16,15 @@ struct WatchTableView: View {
         Table(rows, selection: $router.selectedWatchIDs, sortOrder: $sortOrder, columnCustomization: $columns) {
             Group {
                 TableColumn("Watch", value: \CollectionRow.name) { row in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(row.watch.model).lineLimit(1)
-                        Text(row.watch.brand).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    HStack(spacing: Spacing.s + 2) {
+                        WatchThumbnail(watch: row.watch, size: 34)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(row.watch.model).lineLimit(1)
+                            Text(row.watch.brand).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
                     }
                 }
-                .width(min: 160, ideal: 220)
+                .width(min: 190, ideal: 250)
                 .customizationID("watch")
 
                 TableColumn("Brand", value: \CollectionRow.brand)
@@ -49,12 +51,14 @@ struct WatchTableView: View {
                 }
                 .width(min: 50, ideal: 60)
                 .customizationID("year")
+                .defaultVisibility(.hidden)
 
                 TableColumn("Purchase Price", value: \CollectionRow.purchaseSort) { row in
                     Text(money(row.watch.purchasePrice, row.watch.purchaseCurrency)).monospacedDigit().sensitive()
                 }
                 .width(min: 90, ideal: 110)
                 .customizationID("purchasePrice")
+                .defaultVisibility(.hidden)
 
                 TableColumn("Current Value", value: \CollectionRow.valueSort) { row in
                     Text(money(row.watch.currentEstimatedValue, row.watch.valuationCurrency)).monospacedDigit().sensitive()
@@ -91,6 +95,7 @@ struct WatchTableView: View {
                 }
                 .width(min: 90, ideal: 120)
                 .customizationID("lastService")
+                .defaultVisibility(.hidden)
 
                 TableColumn("Last Worn", value: \CollectionRow.wornSort) { row in
                     Text(row.watch.lastWornDate.map { RelativeDateFormatter.string(from: $0) } ?? "—")
@@ -103,8 +108,9 @@ struct WatchTableView: View {
         .contextMenu(forSelectionType: UUID.self) { ids in
             WatchContextMenu(ids: ids, router: router)
         } primaryAction: { ids in
-            for id in ids { openWindow(id: WindowID.watchDetail, value: id) }
+            if let id = ids.first { router.open(id) }
         }
+        .onDeleteCommand(perform: router.selectedWatchIDs.isEmpty ? nil : { router.requestDeleteSelection() })
     }
 
     private func money(_ value: Decimal?, _ currency: String) -> String {

@@ -13,9 +13,8 @@ struct PriceAlert: Equatable {
 
 /// Decides when a new valuation deserves a notification, and sends it.
 ///
-/// Honesty note: alerts are checked **when a new value is recorded**, whether typed in or (in future)
-/// fetched from a market-data provider. With manual values nothing monitors the market by itself; the
-/// UI says so. No provider is connected today, so there is no live monitoring to promise.
+/// Alerts are checked **when a new value is recorded**, typed in or fetched from the market-data
+/// provider while the app is open.
 @MainActor
 enum PriceAlertService {
     static let identifierPrefix = "price-alert-"
@@ -37,7 +36,7 @@ enum PriceAlertService {
         if meta.alertWhenBelowTarget, let target = meta.targetPrice, previous > target, current <= target {
             result.append(PriceAlert(
                 kind: .reachedTarget, watchID: watch.id,
-                message: "\(watch.displayName) is now estimated at \(money.string(from: current)), at or below your target of \(money.string(from: target))."
+                message: locf("%@ is now estimated at %@, at or below your target of %@.", watch.displayName, money.string(from: current), money.string(from: target))
             ))
         }
 
@@ -45,7 +44,7 @@ enum PriceAlertService {
         if meta.alertOnMaterialChange, abs(fraction) >= meta.materialChangeThreshold {
             result.append(PriceAlert(
                 kind: .materialChange, watchID: watch.id,
-                message: "The estimated value of \(watch.displayName) changed by \(PercentageFormatter.signedString(fromFraction: fraction)) to \(money.string(from: current))."
+                message: locf("The estimated value of %@ changed by %@ to %@.", watch.displayName, PercentageFormatter.signedString(fromFraction: fraction), money.string(from: current))
             ))
         }
         return result

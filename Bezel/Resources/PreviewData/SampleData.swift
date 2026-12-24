@@ -122,11 +122,11 @@ enum SampleData {
 
         if let datejust = watches.first(where: { $0.reference == "126334" }) {
             addService(.fullService, to: datejust, monthsAgo: 18, provider: "Sample Service Centre", cost: 850, context: context, monthsAgoFn: monthsAgo)
-            addTask(.waterResistanceTest, "Water resistance test", due: monthsAgo(-2), to: datejust, context: context)
+            addTask(.waterResistanceTest, loc("Water resistance test"), due: monthsAgo(-2), to: datejust, context: context)
         }
         if let speedmaster = watches.first(where: { $0.reference.hasPrefix("310.30") }) {
             addService(.inspection, to: speedmaster, monthsAgo: 14, provider: "Sample Watchmaker", cost: 120, context: context, monthsAgoFn: monthsAgo)
-            addTask(.fullService, "Full service", due: monthsAgo(-1), to: speedmaster, context: context)
+            addTask(.fullService, loc("Full service"), due: monthsAgo(-1), to: speedmaster, context: context)
         }
         if let hublot = watches.first(where: { $0.brand == "Hublot" }) {
             addService(.regulation, to: hublot, monthsAgo: 26, provider: "Sample Watchmaker", cost: 180, context: context, monthsAgoFn: monthsAgo)

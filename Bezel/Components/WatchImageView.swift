@@ -1,13 +1,16 @@
 import SwiftUI
 
-/// Shows a watch's stored photograph, or the neutral placeholder when it has none or the file
-/// is missing. Fills whatever size it is given and clips to it.
+/// A watch on its lit stage: the owner's photograph when there is one, otherwise the catalogue photo,
+/// otherwise a drawn dial in the watch's own colours. Fills whatever size it is given.
 struct WatchImageView: View {
     let fileName: String?
     /// Longest side, in pixels, to decode. Keep close to the on-screen size ×2.
     var maxPixelSize = 600
     var identity: WatchIdentity? = nil
     var showsCatalogCredit = false
+    /// Recorded dial and case, used to draw the watch when there is no photo.
+    var dialDescription: String? = nil
+    var caseMaterial: String? = nil
 
     @Environment(\.services) private var services
     @State private var image: CGImage?
@@ -20,28 +23,42 @@ struct WatchImageView: View {
     }
 
     var body: some View {
-        Rectangle()
-            .fill(.quaternary)
+        Color.clear
             .overlay {
-                if let image {
-                    Image(decorative: image, scale: 1)
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    Image(systemName: "watch.analog")
-                        .font(.system(size: 28, weight: .light))
-                        .foregroundStyle(.secondary)
+                GeometryReader { proxy in
+                    let inset = min(proxy.size.width, proxy.size.height) * 0.06
+                    Group {
+                        if let image {
+                            if catalogSource != nil {
+                                // Catalogue shots are cut out: show the whole watch, floating.
+                                Image(decorative: image, scale: 1)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .shadow(color: .black.opacity(0.28), radius: inset * 0.9, y: inset * 0.6)
+                                    .padding(inset)
+                            } else {
+                                Image(decorative: image, scale: 1)
+                                    .resizable()
+                                    .scaledToFill()
+                            }
+                        } else {
+                            WatchDial(dialDescription: dialDescription ?? identity?.dial, caseMaterial: caseMaterial)
+                                .shadow(color: .black.opacity(0.28), radius: inset * 0.9, y: inset * 0.6)
+                                .padding(inset * 1.6)
+                        }
+                    }
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
                 }
             }
-            .clipped()
+            .watchStage(radius: 0)
             .accessibilityHidden(true)
             .overlay(alignment: .bottomTrailing) {
                 if showsCatalogCredit, let catalogSource {
                     Link("Catalog photo · Dials", destination: catalogSource)
                         .font(.caption2)
-                        .padding(5)
-                        .background(.regularMaterial, in: .rect(cornerRadius: 5))
-                        .padding(5)
+                        .foregroundStyle(.secondary)
+                        .padding(8)
                 }
             }
             .task(id: ImageRequest(fileName: fileName, identity: identity, maxPixelSize: maxPixelSize)) {

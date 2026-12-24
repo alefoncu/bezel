@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// Adaptive grid of watch cards with click-to-select, double-click-to-open and keyboard movement.
+/// Adaptive grid of watch cards with click-to-open and keyboard movement.
 struct WatchGalleryView: View {
     let watches: [Watch]
     @Bindable var router: AppRouter
-    @Environment(\.openWindow) private var openWindow
 
-    private let columns = [GridItem(.adaptive(minimum: 170, maximum: 240), spacing: Spacing.l, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: 210, maximum: 300), spacing: Spacing.l, alignment: .top)]
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
@@ -19,17 +18,9 @@ struct WatchGalleryView: View {
                                 .scaleEffect(allowed && !phase.isIdentity ? 0.96 : 1)
                         }
                 }
-                    .onTapGesture(count: 2) {
-                        openWindow(id: WindowID.watchDetail, value: watch.id)
-                    }
-                    .onTapGesture {
-                        router.selectedWatchIDs = [watch.id]
-                    }
+                    .onTapGesture { router.open(watch.id) }
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityAction { router.selectedWatchIDs = [watch.id] }
-                    .accessibilityAction(named: loc("Open in New Window")) {
-                        openWindow(id: WindowID.watchDetail, value: watch.id)
-                    }
+                    .accessibilityAction { router.open(watch.id) }
                     .contextMenu {
                         WatchContextMenu(ids: contextIDs(for: watch), router: router)
                     }
@@ -38,9 +29,10 @@ struct WatchGalleryView: View {
         .focusable()
         .focusEffectDisabled()
         .onMoveCommand(perform: move)
+        .onDeleteCommand(perform: router.selectedWatchIDs.isEmpty ? nil : { router.requestDeleteSelection() })
         .onKeyPress(.return) {
             guard let id = router.selectedWatchID else { return .ignored }
-            openWindow(id: WindowID.watchDetail, value: id)
+            router.open(id)
             return .handled
         }
     }

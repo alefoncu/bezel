@@ -13,18 +13,19 @@ struct DocumentImportSheet: View {
     @Query(sort: [SortDescriptor(\Watch.brand), SortDescriptor(\Watch.model)]) private var watches: [Watch]
 
     @State private var watchID: UUID?
-    @State private var type: DocumentType
+    /// `nil` guesses each file's type from its name (several files only).
+    @State private var type: DocumentType?
     @State private var date = Date.now
     @State private var name: String
     @State private var notes = ""
     @State private var errorMessage: String?
     @State private var dismissAfterAlert = false
 
-    init(urls: [URL], fixedWatch: Watch?) {
+    init(urls: [URL], fixedWatch: Watch?, initialType: DocumentType? = nil) {
         self.urls = urls
         self.fixedWatch = fixedWatch
         let first = urls.first?.lastPathComponent ?? ""
-        _type = State(initialValue: DocumentService.guessType(fileName: first))
+        _type = State(initialValue: urls.count > 1 ? nil : initialType ?? DocumentService.guessType(fileName: first))
         _name = State(initialValue: DocumentService.baseName(of: first))
         _watchID = State(initialValue: fixedWatch?.id)
     }
@@ -47,7 +48,8 @@ struct DocumentImportSheet: View {
                         }
                     }
                     Picker("Type", selection: $type) {
-                        ForEach(DocumentType.allCases, id: \.self) { Label($0.title, systemImage: $0.systemImage).tag($0) }
+                        if urls.count > 1 { Text("Automatic (by file name)").tag(DocumentType?.none) }
+                        ForEach(DocumentType.allCases, id: \.self) { Label($0.title, systemImage: $0.systemImage).tag(Optional($0)) }
                     }
                     DatePicker("Date", selection: $date, displayedComponents: .date)
                     TextField("Notes", text: $notes, axis: .vertical).lineLimit(1...4)

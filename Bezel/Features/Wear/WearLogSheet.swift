@@ -48,8 +48,6 @@ struct WearLogSheet: View {
             }
         }
         .frame(minWidth: 420, idealWidth: 460, minHeight: 300)
-        .nativeDialogTouchBar("wearLog", confirmTitle: loc("Save"), canConfirm: errorMessage == nil,
-                              cancel: { dismiss() }, confirm: save)
     }
 
     private func save() {

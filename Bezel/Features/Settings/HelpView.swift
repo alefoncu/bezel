@@ -3,15 +3,15 @@ import SwiftUI
 /// In-app help: how things work, the keyboard shortcuts, and what happens to your data.
 struct HelpView: View {
     private let shortcuts: [(keys: String, action: String)] = [
-        ("⌘K", loc("Quick Actions: run a command or jump to a watch")),
         ("⌘N", loc("Add a watch")),
-        ("⌘F", loc("Search the collection")),
-        ("⌥⌘I", loc("Show or hide the inspector")),
-        ("⌘1 / ⌘2", loc("Gallery view / list view in My Watches")),
+        ("⌘F / ⌘K", loc("Search the collection")),
+        ("⌥⌘I", loc("Show or hide document details")),
+        ("⌘1 / ⌘2", loc("Gallery view / list view in Watches")),
+        ("⌘[", loc("Back")),
         ("⇧⌘O", loc("Open the selected watch in its own window")),
         ("⇧⌘I", loc("Import a document")),
-        ("Return", loc("Open the selected watch")),
-        ("Space", loc("Quick Look the selected document")),
+        (loc("Return"), loc("Open the selected watch")),
+        (loc("Space"), loc("Quick Look the selected document")),
         ("⌘,", loc("Settings")),
     ]
 
@@ -20,21 +20,11 @@ struct HelpView: View {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 Text("Bezel Help").font(.largeTitle.weight(.semibold)).accessibilityAddTraits(.isHeader)
 
-                block(loc("Your collection, in one place"), """
-                    Every watch has three sides: its value (what you paid and what it's worth), its health (accuracy and service) and its history (valuations, timing, service, documents and wear). Open a watch in its own window for the full picture, or select it to see the essentials in the inspector.
-                    """)
-                block(loc("Values are estimates"), """
-                    Market values are figures you record yourself. They are estimates, never transaction prices, and every change is kept in the watch's valuation history. The app doesn't look prices up online. This app is for managing your collection: it has no marketplace, listings or purchase links.
-                    """)
-                block(loc("How timing works"), """
-                    Press SYNC when the watch's second hand reaches 12. The app compares your press with the true time, and repeated measurements, hours or days apart, give a rate in seconds per day. Human timing is accurate to about a quarter of a second, so short sessions have wide uncertainty and are marked low confidence. It is an estimate of how your watch runs, not a substitute for a watchmaker's equipment, and it never diagnoses a fault.
-                    """)
-                block(loc("Wear"), """
-                    Use Wear Today in the toolbar to mark the watch you're wearing. Whole days are enough; start and end times are optional. Insights shows how much you wear each watch and what each wear has cost.
-                    """)
-                block(loc("Your data and privacy"), """
-                    Everything is stored on this Mac. Nothing is sent to any server: not serial numbers, prices, documents or photos. Use Reports to export spreadsheets, or Full Backup for a complete JSON copy. Settings > Data & Backup shows where the files live.
-                    """)
+                block(loc("Your collection, in one place"), loc("Each watch shows its value, its health and its history. Open it to see everything."))
+                block(loc("Values are estimates"), loc("Yours, or the median asking price on Dials. They are not sale prices."))
+                block(loc("How timing works"), loc("Press SYNC when the second hand reaches 12. Measure again hours or days later to get seconds per day. It is an estimate, not a watchmaker's equipment."))
+                block(loc("Wear"), loc("Use Wear Today to mark the watch you're wearing. Whole days are enough."))
+                block(loc("Your data and privacy"), loc("Your data stays on this Mac. For prices and photos, only the reference or your catalog search is sent to Dials."))
 
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Keyboard Shortcuts").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)

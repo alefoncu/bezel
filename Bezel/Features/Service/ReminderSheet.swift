@@ -45,7 +45,7 @@ struct ReminderSheet: View {
                     if kind != .warrantyExpiration {
                         Toggle("Repeat", isOn: $repeats)
                         if repeats {
-                            Stepper("Every \(repeatMonths) \(repeatMonths == 1 ? "month" : "months")", value: $repeatMonths, in: 1...240)
+                            Stepper(plural(repeatMonths, "Every %lld month", "Every %lld months"), value: $repeatMonths, in: 1...240)
                         }
                     }
                 } footer: {
@@ -90,10 +90,6 @@ struct ReminderSheet: View {
             }
         }
         .frame(minWidth: 460, idealWidth: 500, minHeight: 360)
-        .nativeDialogTouchBar("reminder", confirmTitle: task == nil ? loc("Add") : loc("Save"),
-                              canConfirm: !isSaving && !(kind == .custom && title.trimmed.isEmpty) &&
-                                  message == nil && errorMessage == nil,
-                              cancel: { dismiss() }, confirm: { Task { await save() } })
     }
 
     private func save() async {

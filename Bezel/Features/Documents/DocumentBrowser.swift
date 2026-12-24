@@ -57,7 +57,7 @@ struct DocumentBrowser: View {
         .sheet(item: $batch) { DocumentImportSheet(urls: $0.urls, fixedWatch: watch) }
         .sheet(item: $editing) { DocumentEditSheet(document: $0) }
         .confirmationDialog(
-            pendingDeletion.count == 1 ? loc("Delete this document?") : "Delete \(pendingDeletion.count) documents?",
+            pendingDeletion.count == 1 ? loc("Delete this document?") : plural(pendingDeletion.count, "Delete %lld document?", "Delete %lld documents?"),
             isPresented: Binding(get: { !pendingDeletion.isEmpty }, set: { if !$0 { pendingDeletion = [] } }),
             titleVisibility: .visible
         ) {

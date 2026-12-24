@@ -107,11 +107,6 @@ struct PerformanceTests {
             let results = GlobalSearch.results(in: watches, query: "Provider 3")
             #expect(!results.services.isEmpty)
         }
-        _ = measure("quick action catalog + filter", limit: .seconds(2)) {
-            let router = AppRouter(section: .overview)
-            let all = QuickActionCatalog.actions(router: router, watches: watches) {}
-            #expect(!QuickActionCatalog.filter(all, query: "model 29").isEmpty)
-        }
         _ = measure("all CSV reports", limit: .seconds(6)) {
             for kind in ReportKind.allCases { _ = ReportBuilder.csv(kind, watches: watches) }
         }

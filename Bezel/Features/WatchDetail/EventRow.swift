@@ -9,9 +9,10 @@ struct EventRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 1) {
-                Text(event.title).lineLimit(2)
+                Text(event.title).lineLimit(2).modifier(ConditionalSensitive(isOn: event.isSensitive))
                 if !event.detail.isEmpty {
                     Text(event.detail).font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                        .modifier(ConditionalSensitive(isOn: event.isSensitive))
                 }
             }
             Spacer(minLength: Spacing.m)

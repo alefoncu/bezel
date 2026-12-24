@@ -29,14 +29,12 @@ struct WatchWearSection: View {
             HStack {
                 Text("Wear").font(.headline).accessibilityAddTraits(.isHeader)
                 Spacer()
-                WearTodayButton(watch: watch)
+                if watch.ownershipStatus != .owned { WearTodayButton(watch: watch) }
                 Button("Log Another Day…", systemImage: "calendar.badge.plus") { showingLog = true }
             }
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
-                MetricView(title: "Days Worn This Year", value: "\(WearStatistics.daysWornThisYear(watch))")
-                MetricView(title: loc("Last Worn"), value: watch.lastWornDate.map { RelativeDateFormatter.string(from: $0) } ?? loc("Never logged"))
-                MetricView(title: loc("Last 90 Days"), value: frequency.of > 0 ? "\(frequency.worn) of \(frequency.of) days" : "—")
+                MetricView(title: loc("Last 90 Days"), value: frequency.of > 0 ? locf("%lld of %lld days", frequency.worn, frequency.of) : "—")
                 MetricView(title: loc("Share of Wear This Year"),
                            value: overview.totalDays > 0 ? (share ?? 0).formatted(.percent.precision(.fractionLength(0))) : "—")
             }

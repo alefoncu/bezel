@@ -35,10 +35,79 @@ struct MaintenanceSummary: Equatable {
     var reasons: [String]
 }
 
+/// One thing to take care of on one watch.
+struct CareItem: Identifiable {
+    enum Kind { case measurement, timing, task(ServiceTask) }
+
+    let watch: Watch
+    let kind: Kind
+    let reason: String
+    var dueDate: Date?
+    var isOverdue = false
+
+    var id: String {
+        switch kind {
+        case .measurement: "measurement-\(watch.id)"
+        case .timing: "timing-\(watch.id)"
+        case .task(let task): "task-\(task.id)"
+        }
+    }
+}
+
+/// What the Maintenance screen lists, most urgent first.
+struct CareAgenda {
+    var now: [CareItem] = []
+    var upcoming: [CareItem] = []
+    /// Nothing recorded at all, so nothing can be said about them.
+    var withoutHistory: [Watch] = []
+    var upToDate: [Watch] = []
+}
+
 /// Maintenance state of a watch, from the service records, reminders and timing the user has recorded.
 /// "Unknown" means nothing has been recorded, which is different from "good".
 enum MaintenanceOverview {
     static let upcomingHorizonDays = 90
+
+    @MainActor
+    static func agenda(for watches: [Watch], now: Date = .now, calendar: Calendar = .current) -> CareAgenda {
+        var agenda = CareAgenda()
+        var measuring: [CareItem] = [], overdue: [CareItem] = [], timing: [CareItem] = []
+        let horizon = calendar.date(byAdding: .day, value: upcomingHorizonDays, to: now) ?? now
+
+        for watch in watches where watch.ownershipStatus == .owned {
+            var needsSomething = false
+            if watch.allTimingSessions.contains(where: { $0.status == .active }) {
+                measuring.append(CareItem(watch: watch, kind: .measurement, reason: loc("Measurement in progress: take another reading")))
+                needsSomething = true
+            } else if let concern = WatchHealthService.assess(watch, now: now).concerns.first(where: { $0.area == .timing }) {
+                timing.append(CareItem(watch: watch, kind: .timing, reason: concern.text))
+                needsSomething = true
+            }
+
+            for task in watch.allServiceTasks where !task.isCompleted {
+                guard let due = task.dueDate, due <= horizon else { continue }
+                let relative = RelativeDateFormatter.string(from: due, relativeTo: now)
+                if due < now {
+                    overdue.append(CareItem(watch: watch, kind: .task(task), reason: locf("%@ · was due %@", task.title, relative), dueDate: due, isOverdue: true))
+                } else {
+                    agenda.upcoming.append(CareItem(watch: watch, kind: .task(task), reason: locf("%@ · due %@", task.title, relative), dueDate: due))
+                }
+                needsSomething = true
+            }
+
+            guard !needsSomething else { continue }
+            if watch.allServiceRecords.isEmpty && watch.allServiceTasks.isEmpty {
+                agenda.withoutHistory.append(watch)
+            } else {
+                agenda.upToDate.append(watch)
+            }
+        }
+
+        let byDate: (CareItem, CareItem) -> Bool = { ($0.dueDate ?? .distantFuture) < ($1.dueDate ?? .distantFuture) }
+        agenda.now = measuring + overdue.sorted(by: byDate) + timing
+        agenda.upcoming.sort(by: byDate)
+        return agenda
+    }
 
     @MainActor
     static func summary(for watch: Watch, now: Date = .now, calendar: Calendar = .current) -> MaintenanceSummary {
@@ -52,8 +121,8 @@ enum MaintenanceOverview {
         var reasons: [String] = []
         let overdue = openTasks.filter { ($0.dueDate ?? .distantFuture) < now }
         let upcoming = openTasks.filter { guard let due = $0.dueDate else { return false }; return due >= now && due <= horizon }
-        for task in overdue { reasons.append("\(task.title) is overdue.") }
-        for task in upcoming { reasons.append("\(task.title) is due \(RelativeDateFormatter.string(from: task.dueDate ?? now, relativeTo: now)).") }
+        for task in overdue { reasons.append(locf("%@ is overdue.", task.title)) }
+        for task in upcoming { reasons.append(locf("%@ is due %@.", task.title, RelativeDateFormatter.string(from: task.dueDate ?? now, relativeTo: now))) }
         let timingConcerns = health.concerns.filter { $0.area == .timing }
         reasons += timingConcerns.map(\.text)
 

@@ -5,6 +5,7 @@ import SwiftUI
 struct RecordValuationSheet: View {
     let watch: Watch
     @Environment(\.modelContext) private var context
+    @Environment(\.services) private var services
     @Environment(\.dismiss) private var dismiss
     @State private var value: Decimal?
     @State private var date = Date.now
@@ -42,15 +43,15 @@ struct RecordValuationSheet: View {
             }
         }
         .frame(minWidth: 440, idealWidth: 460, minHeight: 280)
-        .nativeDialogTouchBar("valuation", confirmTitle: loc("Save"),
-                              canConfirm: isValid && errorMessage == nil,
-                              cancel: { dismiss() }, confirm: save)
     }
 
     private func save() {
         guard let value else { return }
+        let previous = watch.currentEstimatedValue
         do {
             try MarketValueService.recordManual(value: value, date: date, note: note, for: watch, in: context)
+            let scheduler = services.notifications
+            Task { await PriceAlertService.evaluate(watch, previous: previous, scheduler: scheduler) }
             dismiss()
         } catch {
             errorMessage = error.localizedDescription

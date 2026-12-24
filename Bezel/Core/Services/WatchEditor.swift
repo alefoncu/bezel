@@ -28,6 +28,16 @@ enum WatchEditor {
 
     /// Archives or restores owned watches. Dream watches are never touched (a wish isn't archived, and
     /// "restoring" one would wrongly turn it into an owned watch); repeating the same action changes nothing.
+    /// Sold watches leave the collection but keep their history. Restoring from Sold brings one back.
+    static func markSold(_ watches: [Watch], in context: ModelContext, now: Date = .now) throws {
+        for watch in watches where watch.ownershipStatus == .owned || watch.ownershipStatus == .archived {
+            watch.ownershipStatus = .sold
+            watch.archivedAt = watch.archivedAt ?? now
+            watch.touch(now: now)
+        }
+        try context.save()
+    }
+
     static func setArchived(_ archived: Bool, for watches: [Watch], in context: ModelContext, now: Date = .now) throws {
         for watch in watches where watch.ownershipStatus != .dream {
             if archived {

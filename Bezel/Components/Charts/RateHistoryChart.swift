@@ -63,15 +63,15 @@ struct RateHistoryChart: View {
                 RuleMark(x: .value("Date", point.date),
                          yStart: .value("Low", point.rate - point.uncertainty),
                          yEnd: .value("High", point.rate + point.uncertainty))
-                    .foregroundStyle(Color.accentColor.opacity(0.35))
+                    .foregroundStyle(Theme.accent.opacity(0.35))
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
             }
             ForEach(Array(points.enumerated()), id: \.offset) { _, point in
                 LineMark(x: .value("Date", point.date), y: .value("Rate", point.rate))
-                    .foregroundStyle(Color.accentColor.opacity(0.6))
+                    .foregroundStyle(Theme.accent.opacity(0.6))
                     .interpolationMethod(.linear)
                 PointMark(x: .value("Date", point.date), y: .value("Rate", point.rate))
-                    .foregroundStyle(Color.accentColor.opacity(point.confidence == .low ? 0.4 : 1))
+                    .foregroundStyle(Theme.accent.opacity(point.confidence == .low ? 0.4 : 1))
                     .symbolSize(point.isActive ? 90 : 60)
             }
 
@@ -118,7 +118,7 @@ struct TimingRangePicker: View {
 
     var body: some View {
         Picker("Range", selection: $range) {
-            ForEach(TimingRange.allCases) { Text($0.rawValue).tag($0) }
+            ForEach(TimingRange.allCases) { Text(loc($0.rawValue)).tag($0) }
         }
         .pickerStyle(.segmented)
         .labelsHidden()

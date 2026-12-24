@@ -2,8 +2,9 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-/// A printable summary of the owned collection: one row per watch with its photo, purchase price and
-/// estimated value. Totals are kept per currency and never converted, because converting would invent numbers.
+/// The insurance report: one row per owned watch with its photo, serial number, purchase price, estimated
+/// and insured values. No gains: an insurer needs to know what is covered, not how the investment went.
+/// Totals are kept per currency and never converted, because converting would invent numbers.
 @MainActor
 enum CollectionPDF {
     private static let pageSize = CGSize(width: 595, height: 842)         // A4 in points
@@ -12,12 +13,22 @@ enum CollectionPDF {
     private static let photoSize: CGFloat = 36
 
     static func render(watches: [Watch], imageStorage: (any ImageStorage)? = nil, now: Date = .now) -> Data {
+        // A PDF is always read on white, so every colour has to resolve against the light appearance,
+        // also when the app is in Dark Mode (otherwise the text comes out white on white).
+        var result = Data()
+        NSAppearance(named: .aqua)?.performAsCurrentDrawingAppearance {
+            result = pages(watches: watches, imageStorage: imageStorage, now: now)
+        }
+        return result
+    }
+
+    private static func pages(watches: [Watch], imageStorage: (any ImageStorage)?, now: Date) -> Data {
         let owned = watches.filter { $0.ownershipStatus == .owned }
             .sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
         let data = NSMutableData()
         var box = CGRect(origin: .zero, size: pageSize)
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
-              let context = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextTitle as String: "Collection Report"] as CFDictionary)
+              let context = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextTitle as String: loc("Insurance Report")] as CFDictionary)
         else { return Data() }
 
         var pageNumber = 0
@@ -56,13 +67,13 @@ enum CollectionPDF {
 
     private static let columns: [(title: String, x: CGFloat, width: CGFloat, align: NSTextAlignment)] = [
         (loc("Watch"), margin + 48, 200, .left), (loc("Year"), margin + 252, 40, .right),
-        (loc("Purchase"), margin + 296, 70, .right), (loc("Value"), margin + 370, 70, .right), (loc("Gain / Loss"), margin + 444, 67, .right),
+        (loc("Purchase"), margin + 286, 70, .right), (loc("Estimated"), margin + 360, 70, .right), (loc("Insured"), margin + 434, 65, .right),
     ]
 
     private static func header(_ context: CGContext, count: Int, watches: [Watch], now: Date, y: CGFloat) -> CGFloat {
         var y = y
         let width = pageSize.width - 2 * margin
-        draw(loc("Collection Report"), in: CGRect(x: margin, y: y, width: width, height: 30), size: 24, weight: .semibold, context: context)
+        draw(loc("Insurance Report"), in: CGRect(x: margin, y: y, width: width, height: 30), size: 24, weight: .semibold, context: context)
         y += 32
         let subtitle = "\(String(format: loc(count == 1 ? "%lld watch" : "%lld watches"), count)) · \(now.formatted(date: .long, time: .omitted))"
         draw(subtitle, in: CGRect(x: margin, y: y, width: width, height: 16), size: 11, color: .secondaryLabelColor, context: context)
@@ -72,11 +83,12 @@ enum CollectionPDF {
         for currency in Set(watches.map(\.valuationCurrency)).sorted() {
             let group = watches.filter { $0.valuationCurrency == currency }
             let value = group.compactMap(\.currentEstimatedValue).reduce(0, +)
-            let invested = group.filter { $0.purchaseCurrency == currency }.compactMap(\.purchasePrice).reduce(0, +)
             let money = MoneyFormatter(currencyCode: currency)
-            var line = String(format: loc("Estimated value %@"), money.string(from: value))
-            if invested > 0 { line += "  ·  " + String(format: loc("Invested %@"), money.string(from: invested)) }
-            if group.count != watches.count { line += "  ·  \(group.count) watches in \(currency)" }
+            let insured = group.compactMap(\.insuranceValue).reduce(0, +)
+            let uninsured = group.filter { $0.insuranceValue == nil }.count
+            var line = locf("Insured value %@", money.string(from: insured)) + "  ·  " + locf("Estimated value %@", money.string(from: value))
+            if uninsured > 0 { line += "  ·  " + locf("Without insured value: %lld", uninsured) }
+            if group.count != watches.count { line += "  ·  \(currency)" }
             draw(line, in: CGRect(x: margin, y: y, width: width, height: 18), size: 13, weight: .medium, context: context)
             y += 20
         }
@@ -121,12 +133,8 @@ enum CollectionPDF {
         draw(purchase, in: CGRect(x: c[2].x, y: y + 13, width: c[2].width, height: 14), size: 10, align: .right, context: context)
         let value = watch.currentEstimatedValue.map { MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: $0) } ?? "—"
         draw(value, in: CGRect(x: c[3].x, y: y + 13, width: c[3].width, height: 14), size: 10, weight: .medium, align: .right, context: context)
-        if let gain = watch.gainLoss {
-            let text = MoneyFormatter(currencyCode: watch.valuationCurrency).signedString(from: gain)
-            draw(text, in: CGRect(x: c[4].x, y: y + 13, width: c[4].width, height: 14), size: 10, color: gain < 0 ? .systemRed : .systemGreen, align: .right, context: context)
-        } else {
-            draw("—", in: CGRect(x: c[4].x, y: y + 13, width: c[4].width, height: 14), size: 10, color: .secondaryLabelColor, align: .right, context: context)
-        }
+        let insured = watch.insuranceValue.map { MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: $0) } ?? "—"
+        draw(insured, in: CGRect(x: c[4].x, y: y + 13, width: c[4].width, height: 14), size: 10, weight: .medium, align: .right, context: context)
         context.setStrokeColor(NSColor.separatorColor.withAlphaComponent(0.5).cgColor)
         context.setLineWidth(0.25)
         context.move(to: CGPoint(x: margin, y: y + rowHeight - 1)); context.addLine(to: CGPoint(x: pageSize.width - margin, y: y + rowHeight - 1)); context.strokePath()
@@ -149,10 +157,7 @@ enum CollectionPDF {
         ]
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: true)
-        // Dynamic colours resolve against the light appearance: a PDF is always read on white.
-        NSAppearance(named: .aqua)?.performAsCurrentDrawingAppearance {
-            NSAttributedString(string: text, attributes: attributes).draw(with: rect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine])
-        }
+        NSAttributedString(string: text, attributes: attributes).draw(with: rect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine])
         NSGraphicsContext.restoreGraphicsState()
     }
 }

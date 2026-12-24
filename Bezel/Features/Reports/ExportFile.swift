@@ -20,11 +20,6 @@ struct ExportFile: FileDocument {
 }
 
 enum BackupExport {
-    @MainActor
-    static func file(for watches: [Watch], now: Date = .now) throws -> ExportFile {
-        ExportFile(data: try CollectionBackup.make(from: watches, now: now).encoded())
-    }
-
     static func defaultName(now: Date = .now) -> String {
         "Bezel Backup \(CSV.date(now))"
     }

@@ -104,7 +104,7 @@ enum PortfolioHistory {
 
         let added = items.filter { $0.entered > start && $0.entered <= now }.count
         if added > 0 {
-            result.notes.append("Includes \(added) \(added == 1 ? "watch" : "watches") added during this period.")
+            result.notes.append(plural(added, "Includes %lld watch added during this period.", "Includes %lld watches added during this period."))
         }
         if result.isPartial {
             result.notes.append(loc("Some watches have no value data for part of this period, so earlier totals may be understated."))

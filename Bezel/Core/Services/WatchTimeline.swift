@@ -42,6 +42,8 @@ struct WatchEvent: Identifiable, Hashable {
     var title: String
     var detail: String
     var recordID: UUID?
+    /// The text holds a money figure, blurred while Hide Values is on.
+    var isSensitive = false
 
     var id: String { "\(kind.rawValue)-\(recordID?.uuidString ?? date.description)" }
 }
@@ -61,16 +63,16 @@ enum WatchTimeline {
             if let price = watch.purchasePrice {
                 parts.append(MoneyFormatter(currencyCode: watch.purchaseCurrency).string(from: price))
             }
-            if let seller = watch.purchaseRecord?.purchasedFrom, !seller.isEmpty { parts.append("from \(seller)") }
+            if let seller = watch.purchaseRecord?.purchasedFrom, !seller.isEmpty { parts.append(locf("from %@", seller)) }
             events.append(WatchEvent(kind: .purchased, date: purchaseDate, title: loc("Purchased"),
-                                     detail: parts.joined(separator: " "), recordID: watch.purchaseRecord?.id))
+                                     detail: parts.joined(separator: " "), recordID: watch.purchaseRecord?.id, isSensitive: true))
         }
 
         if wants(.valuation) {
             for point in watch.allPricePoints where point.source != .purchase {
                 let value = MoneyFormatter(currencyCode: point.currency).string(from: point.value)
-                events.append(WatchEvent(kind: .valuation, date: point.date, title: "Estimated value \(value)",
-                                         detail: PriceSourceLabel.text(for: point), recordID: point.id))
+                events.append(WatchEvent(kind: .valuation, date: point.date, title: locf("Estimated value %@", value),
+                                         detail: PriceSourceLabel.text(for: point), recordID: point.id, isSensitive: true))
             }
         }
 
@@ -80,7 +82,7 @@ enum WatchTimeline {
                 if let rate = session.calculatedRateSecondsPerDay {
                     parts.append(TimingRateFormatter.string(secondsPerDay: rate))
                 }
-                parts.append("\(session.measurementCount) \(session.measurementCount == 1 ? "measurement" : "measurements")")
+                parts.append(plural(session.measurementCount, "%lld measurement", "%lld measurements"))
                 events.append(WatchEvent(kind: .timing, date: session.startDate,
                                          title: session.status == .active ? loc("Timing session in progress") : loc("Timing session"),
                                          detail: parts.joined(separator: " · "), recordID: session.id))
@@ -130,11 +132,11 @@ enum PriceSourceLabel {
         case .manual:
             point.sourceDescription.isEmpty || point.sourceDescription == "Entered manually" || point.sourceDescription == loc("Entered manually")
                 ? loc("Entered manually (estimate)")
-                : "Manual: \(point.sourceDescription) (estimate)"
+                : locf("Manual: %@ (estimate)", point.sourceDescription)
         case .mock: loc("Sample data (not a real value)")
         case .chrono24: loc("Chrono24 · Market estimate")
         case .listingMarket: loc("Dials · Median asking price")
-        case .provider: point.sourceDescription.isEmpty ? loc("Market data (estimate)") : "\(point.sourceDescription) (estimate)"
+        case .provider: point.sourceDescription.isEmpty ? loc("Market data (estimate)") : locf("%@ (estimate)", point.sourceDescription)
         }
     }
 }

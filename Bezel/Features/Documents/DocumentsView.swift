@@ -17,7 +17,15 @@ struct DocumentsView: View {
             selection: $router.selectedDocumentIDs,
             isImporting: $router.isImportingDocuments
         )
-        .navigationSubtitle("\(documents.count) \(documents.count == 1 ? "document" : "documents")")
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                ScreenHeader(title: loc("Documents"), eyebrow: plural(documents.count, "%lld document", "%lld documents"))
+                MissingPapersStrip()
+            }
+            .padding([.horizontal, .top], Spacing.xl)
+            .padding(.bottom, Spacing.m)
+        }
+        .cabinetBackground()
         .toolbar {
             ToolbarItem {
                 Picker("Type", selection: $typeFilter) {

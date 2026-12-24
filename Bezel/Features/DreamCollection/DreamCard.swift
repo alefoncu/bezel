@@ -9,14 +9,13 @@ struct DreamCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            WatchImageView(fileName: watch.primaryImageFileName, maxPixelSize: 560, identity: watch.marketIdentity)
-                .aspectRatio(4 / 3, contentMode: .fit)
-                .clipShape(.rect(cornerRadius: 10))
-                .overlay(alignment: .topLeading) { priorityBadge }
+            WatchImageView(watch: watch, maxPixelSize: 620)
+                .aspectRatio(1, contentMode: .fit)
+                .clipShape(.rect(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(watch.brand.uppercased()).font(.caption.weight(.medium)).foregroundStyle(.secondary).lineLimit(1)
-                Text(watch.model).font(.headline).lineLimit(2)
+                Eyebrow(watch.brand)
+                Text(watch.model).font(.display(18)).lineLimit(2)
                 if !watch.reference.isEmpty {
                     Text(watch.reference).font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 }
@@ -24,7 +23,7 @@ struct DreamCard: View {
 
             HStack(alignment: .firstTextBaseline) {
                 if let value = watch.currentEstimatedValue {
-                    Text(money.string(from: value)).font(.title3.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7).sensitive()
+                    Text(money.string(from: value)).font(.figure(20)).lineLimit(1).minimumScaleFactor(0.7).sensitive()
                 } else {
                     Text("No estimate").foregroundStyle(.secondary)
                 }
@@ -45,14 +44,11 @@ struct DreamCard: View {
 
             targetRow
         }
-        .padding(Spacing.s)
-        .background {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(isSelected ? Color.accentColor.opacity(0.16) : .clear)
-        }
+        .padding(Spacing.m - 2)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.cardRadius, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 1.5)
+            RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous)
+                .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2 : 1)
         }
         .contentShape(.rect(cornerRadius: 14))
         .accessibilityElement(children: .combine)
@@ -62,26 +58,27 @@ struct DreamCard: View {
     @ViewBuilder
     private var targetRow: some View {
         let status = watch.dreamTargetStatus
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 4) {
             if let target = watch.dreamTarget {
                 Text("Target \(money.string(from: target))").font(.caption).foregroundStyle(.secondary).sensitive()
+                if let value = watch.currentEstimatedValue, value > 0 {
+                    // How close today's estimate is to the price being waited for.
+                    let progress = min(max(NSDecimalNumber(decimal: target / value).doubleValue, 0), 1)
+                    GeometryReader { proxy in
+                        Capsule().fill(Theme.surfaceRaised)
+                            .overlay(alignment: .leading) {
+                                Capsule().fill(status.isReached ? Theme.good : Theme.accent).frame(width: proxy.size.width * progress)
+                            }
+                    }
+                    .frame(height: 5)
+                    .accessibilityHidden(true)
+                }
             }
             Label(status.summary(currencyCode: watch.valuationCurrency),
                   systemImage: status.isReached ? "checkmark.circle.fill" : "scope")
                 .font(.callout)
-                .foregroundStyle(status.isReached ? Color.green : .secondary)
+                .foregroundStyle(status.isReached ? Theme.good : .secondary)
                 .lineLimit(2)
-        }
-    }
-
-    @ViewBuilder
-    private var priorityBadge: some View {
-        if let priority = watch.dreamMetadata?.priority, priority != .medium {
-            Text("\(priority.title) priority")
-                .font(.caption2.weight(.semibold))
-                .padding(.horizontal, 8).padding(.vertical, 3)
-                .background(.regularMaterial, in: .capsule)
-                .padding(Spacing.s)
         }
     }
 }

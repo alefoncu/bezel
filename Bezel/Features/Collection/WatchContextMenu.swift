@@ -11,9 +11,14 @@ struct WatchContextMenu: View {
             Button("Open in New Window", systemImage: "macwindow.badge.plus") {
                 for id in ids { openWindow(id: WindowID.watchDetail, value: id) }
             }
-            Button("Show Inspector", systemImage: "sidebar.trailing") {
+            Button("Open", systemImage: "arrow.forward.circle") {
+                if let id = ids.first { router.open(id) }
+            }
+            .disabled(ids.count != 1)
+
+            Button("Compare…", systemImage: "rectangle.split.3x1") {
                 router.selectedWatchIDs = ids
-                router.isInspectorPresented = true
+                router.activeSheet = .compare
             }
 
             Divider()
@@ -43,6 +48,9 @@ struct WatchContextMenu: View {
                     router.setArchived(false, ids: ids)
                 }
             } else {
+                Button("Mark as Sold", systemImage: "tag") {
+                    router.markSold(ids)
+                }
                 Button("Archive", systemImage: "archivebox") {
                     router.setArchived(true, ids: ids)
                 }

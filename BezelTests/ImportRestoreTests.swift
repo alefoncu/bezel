@@ -39,6 +39,27 @@ struct ImportRestoreTests {
                 == (try CollectionBackup.decode(data)).watches.map(\.id).sorted { $0.uuidString < $1.uuidString })
     }
 
+    @Test func restoreRecalculatesTimingResults() throws {
+        let source = try PersistenceController.makeInMemoryContainer()
+        try SampleData.populate(source.mainContext)
+        let watches = try source.mainContext.fetch(FetchDescriptor<Watch>())
+        let target = try PersistenceController.makeInMemoryContainer()
+        let data = try CollectionBackup.make(from: watches).encoded()
+        try CollectionRestore.restore(try CollectionRestore.load(data), into: target.mainContext)
+        let restored = try target.mainContext.fetch(FetchDescriptor<Watch>())
+        #expect(watches.contains { $0.latestTimingRate != nil })
+        for watch in watches {
+            let copy = try #require(restored.first { $0.id == watch.id })
+            #expect(abs((copy.latestTimingRate ?? 0) - (watch.latestTimingRate ?? 0)) < 0.001)
+            #expect((copy.latestTimingRate == nil) == (watch.latestTimingRate == nil))
+            for session in watch.allTimingSessions {
+                let twin = try #require(copy.allTimingSessions.first { $0.id == session.id })
+                #expect(twin.measurementCount == session.measurementCount)
+                #expect(twin.confidenceLevel == session.confidenceLevel && twin.trend == session.trend)
+            }
+        }
+    }
+
     @Test func restoreKeepsTheServiceDocumentLinkAndDreams() throws {
         let source = try PersistenceController.makeInMemoryContainer()
         let dir = URL.temporaryDirectory.appending(path: "restore-\(UUID().uuidString)", directoryHint: .isDirectory)
@@ -132,6 +153,29 @@ struct ImportRestoreTests {
         #expect(again.readyCount == 0 && again.duplicateCount == 7)
     }
 
+    /// The Collection Summary has no serial column, so re-importing it must not duplicate watches that have one.
+    @Test func reimportingTheSummaryAddsNothing() throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        try SampleData.populate(container.mainContext)
+        let watches = try container.mainContext.fetch(FetchDescriptor<Watch>())
+        #expect(watches.contains { !($0.serialNumber ?? "").isEmpty })
+        let result = try plan(ReportBuilder.csv(.collectionSummary, watches: watches), existing: watches)
+        #expect(result.readyCount == 0 && result.failedCount == 0 && result.duplicateCount > 0)
+    }
+
+    /// The header the Collection Summary export writes when the app runs in Spanish.
+    @Test func importReadsTheSpanishExportHeader() throws {
+        let csv = "Marca,Modelo,Referencia,Año,Estado,Fecha de compra,Precio de compra,Moneda de compra,Valor estimado,Moneda de valoración,Ganancia/Pérdida,Ganancia/Pérdida %,Movimiento,Último uso,Días puesto este año\r\n"
+            + "Seiko,Alpinist,SPB121,2023,En colección,2023-05-02,700,JPY,650,JPY,-50,-7.1,Automático,,0\r\n"
+        let p = try plan(csv)
+        #expect(p.readyCount == 1 && p.failedCount == 0)
+        let container = try PersistenceController.makeInMemoryContainer()
+        try CSVImporter.commit(p, in: container.mainContext)
+        let watch = try #require(try container.mainContext.fetch(FetchDescriptor<Watch>()).first)
+        #expect(watch.purchaseCurrency == "JPY" && watch.movementType == .automatic && watch.ownershipStatus == .owned)
+        #expect(watch.purchasePrice == 700 && watch.currentEstimatedValue == 650)
+    }
+
     @Test func importUnderstandsSpanishSpreadsheets() throws {
         let csv = "Marca;Modelo;Referencia;Año;Precio de compra;Fecha de compra;Valor actual;Estado\r\n"
             + "Rolex;Submariner;126610LV;2021;12.500 €;15/03/2022;14.650,50;Propio\r\n"
@@ -212,6 +256,7 @@ struct ImportRestoreTests {
     }
 }
 
+import AppKit
 import PDFKit
 
 @MainActor
@@ -223,9 +268,24 @@ struct CollectionPDFTests {
         let document = try #require(PDFDocument(data: CollectionPDF.render(watches: watches)))
         #expect(document.pageCount == 1)
         let text = document.string ?? ""
-        #expect(text.contains("Collection Report") && text.contains("Submariner") && text.contains("126610LV"))
+        #expect(text.contains("Insurance Report") && text.contains("Submariner") && text.contains("126610LV"))
         #expect(text.contains("7 watches"))
         #expect(!text.contains("Snowflake"))                  // dream watches are not part of the collection
+        #expect(text.contains("Insured value") && !text.uppercased().contains("GAIN"))
+    }
+
+    @Test func textIsReadableWhenTheAppIsInDarkMode() throws {
+        var data = Data()
+        NSAppearance(named: .darkAqua)?.performAsCurrentDrawingAppearance { data = CollectionPDF.render(watches: []) }
+        let page = try #require(PDFDocument(data: data)?.page(at: 0))
+        let context = try #require(CGContext(data: nil, width: 595, height: 842, bitsPerComponent: 8, bytesPerRow: 595 * 4,
+                                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 595, height: 842))
+        page.draw(with: .mediaBox, to: context)
+        let pixels = try #require(context.data).assumingMemoryBound(to: UInt8.self)
+        let dark = stride(from: 0, to: 595 * 842 * 4, by: 4).filter { pixels[$0] < 128 }.count
+        #expect(dark > 200)          // the title and headings are printed in dark ink
     }
 
     @Test func longCollectionsPaginate() throws {

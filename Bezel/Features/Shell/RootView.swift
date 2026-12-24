@@ -7,10 +7,12 @@ struct RootView: View {
     @State private var router: AppRouter
     @Environment(\.modelContext) private var modelContext
     @Environment(\.services) private var services
+    @FocusState private var isSearching: Bool
 
     init() {
         let stored = UserDefaults.standard.string(forKey: SettingsKey.startupSection)
-        _router = State(initialValue: AppRouter(section: stored.flatMap(AppSection.init(rawValue:)) ?? .overview))
+        let section = stored.flatMap(AppSection.init(rawValue:)) ?? .overview
+        _router = State(initialValue: AppRouter(section: AppSection.primary.contains(section) ? section : .overview))
     }
 
     var body: some View {
@@ -20,26 +22,37 @@ struct RootView: View {
             SectionContentView(router: router)
                 .navigationTitle(router.section.title)
                 .searchable(text: $router.searchText, placement: .toolbar, prompt: loc("Search collection"))
-                .inspector(isPresented: $router.isInspectorPresented) {
-                    Group {
-                        if router.section == .documents {
-                            DocumentInspectorHost(documentID: router.selectedDocumentIDs.count == 1 ? router.selectedDocumentIDs.first : nil)
-                        } else {
-                            WatchInspectorHost(watchID: router.selectedWatchID, router: router, section: router.section)
-                        }
-                    }
+                .searchFocused($isSearching)
+                .onChange(of: router.searchFocusRequest) { isSearching = true }
+                // ⌘K was the old command palette; it now does the same as ⌘F.
+                .background { Button("") { router.searchFocusRequest += 1 }.keyboardShortcut("k").hidden() }
+                // Only documents keep an inspector; a watch has its own page.
+                .inspector(isPresented: Binding(
+                    get: { router.section == .documents && router.isInspectorPresented },
+                    set: { if router.section == .documents { router.isInspectorPresented = $0 } }
+                )) {
+                    DocumentInspectorHost(documentID: router.selectedDocumentIDs.count == 1 ? router.selectedDocumentIDs.first : nil)
                         .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
                 }
                 .toolbar { MainToolbar(router: router) }
+                // Each screen carries its own heading; the window keeps its title for menus and VoiceOver.
+                .toolbar(removing: .title)
         }
         .frame(minWidth: 820, minHeight: 520)
         .focusedSceneValue(\.appRouter, router)
-        .nativeTouchBar(MainTouchBarLayout.make(router: router))
         .onAppear {
             router.modelContext = modelContext
             router.services = services
         }
+        #if DEBUG
+        .task {
+            guard UISnapshot.isActive else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            UISnapshot.apply(to: router, context: modelContext)
+        }
+        #endif
         .task { await ReminderService.syncAll(in: modelContext, scheduler: services.notifications) }
+        .background(DataFlows(router: router))
         .background(IndexingCoordinator())
         .background(MarketRefreshCoordinator())
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
@@ -52,7 +65,7 @@ struct RootView: View {
         }
         .sheet(item: $router.activeSheet) { sheet in
             switch sheet {
-            case .addWatch: AddWatchSheet()
+            case .addWatch: AddWatchSheet { router.reveal($0) }
             case .editWatch(let id): EditWatchSheet(watchID: id)
             case .recordValuation(let id): RecordValuationHost(watchID: id)
             case .timing(let id): TimingSyncHost(watchID: id)
@@ -60,7 +73,6 @@ struct RootView: View {
             case .reminder(let id): ReminderHost(watchID: id)
             case .addDream: DreamWatchSheet()
             case .wearLog(let id): WearLogHost(watchID: id)
-            case .surprise: SurpriseWatchSheet()
             case .compare: CompareWatchesSheet(preselected: router.selectedWatchIDs)
             }
         }
@@ -157,7 +169,10 @@ private struct MarketRefreshCoordinator: View {
                     for target in targets {
                         guard !Task.isCancelled else { return }
                         guard let watch = byID[target.id], !watch.isDeleted, watch.marketIdentity == target.identity else { continue }
+                        let previous = watch.currentEstimatedValue
                         _ = try? await MarketValueService.refresh(watch, using: services.marketData, in: context)
+                        guard !watch.isDeleted else { continue }
+                        await PriceAlertService.evaluate(watch, previous: previous, scheduler: services.notifications)
                     }
                     do { try await Task.sleep(for: .seconds(15 * 60)) } catch { return }
                 }
@@ -167,7 +182,7 @@ private struct MarketRefreshCoordinator: View {
 
 private extension RootView {
     var deletionTitle: String {
-        router.pendingDeletion.count == 1 ? loc("Delete this watch?") : "Delete \(router.pendingDeletion.count) watches?"
+        router.pendingDeletion.count == 1 ? loc("Delete this watch?") : plural(router.pendingDeletion.count, "Delete %lld watch?", "Delete %lld watches?")
     }
 }
 
@@ -179,11 +194,13 @@ struct SectionContentView: View {
         Group {
             if !router.searchText.trimmed.isEmpty {
                 SearchResultsView(router: router)
+            } else if let id = router.openWatchID {
+                OpenWatchView(watchID: id, router: router)
+                    .id(id)
             } else {
                 sectionContent
             }
         }
-        .sheet(isPresented: $router.isQuickActionsPresented) { QuickActionsSheet(router: router) }
     }
 
     @ViewBuilder
@@ -203,40 +220,53 @@ struct SectionContentView: View {
             DreamCollectionView(router: router)
         case .insights:
             InsightsView(router: router)
-        case .reports:
-            ReportsView(router: router)
         }
     }
 }
 
+/// A watch's page inside the main window, with the way back.
+private struct OpenWatchView: View {
+    let router: AppRouter
+    @Query private var matches: [Watch]
+
+    init(watchID: UUID, router: AppRouter) {
+        self.router = router
+        _matches = Query(filter: #Predicate<Watch> { $0.id == watchID })
+    }
+
+    var body: some View {
+        Group {
+            if let watch = matches.first {
+                WatchDetailView(watch: watch, onAcquire: { router.pendingAcquisition = watch.id })
+                    .navigationTitle(watch.windowTitle)
+            } else {
+                ContentUnavailableView("Watch Not Found", systemImage: "clock.badge.questionmark")
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .navigation) {
+                Button("Back", systemImage: "chevron.left") { router.openWatchID = nil }
+                    .keyboardShortcut("[")
+                    .help("Back (⌘[)")
+            }
+        }
+    }
+}
+
+/// Search and one way to add: everything else sits next to what it acts on.
 struct MainToolbar: ToolbarContent {
     let router: AppRouter
 
     var body: some ToolbarContent {
-        let actions = AppAction.addMenuActions(for: router.section)
+        ToolbarSpacer(.flexible)
         ToolbarItem(placement: .primaryAction) {
-            if !actions.isEmpty {
-                Menu("Add", systemImage: "plus") {
-                    ForEach(actions) { ActionButton($0, router: router) }
-                }
-                .help("Add")
+            let action: AppAction = switch router.section {
+            case .dreamCollection: .addDreamWatch
+            case .documents: .importDocument
+            default: .addWatch
             }
-        }
-        if router.section == .overview || router.section == .myWatches {
-            ToolbarItem(placement: .primaryAction) { WearTodayMenu() }
-            ToolbarItem(placement: .primaryAction) {
-                Menu("Tools", systemImage: "wand.and.sparkles") {
-                    ActionButton(.surpriseMe, router: router)
-                    ActionButton(.compareWatches, router: router)
-                }
-                .help("Surprise Me and Compare Watches")
-            }
-        }
-        ToolbarItem(placement: .primaryAction) {
-            Button("Inspector", systemImage: "sidebar.trailing") {
-                router.toggleInspector()
-            }
-            .help("Show or hide the inspector (⌥⌘I)")
+            ActionButton(action, router: router)
+                .help(action.title)
         }
     }
 }

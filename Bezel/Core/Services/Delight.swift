@@ -1,37 +1,5 @@
 import Foundation
 
-/// A short line for the top of Overview: it follows the time of day and what is on the wrist.
-enum DailyGreeting {
-    @MainActor
-    static func message(for watches: [Watch], now: Date = .now, calendar: Calendar = .current) -> String {
-        let owned = watches.filter { $0.ownershipStatus == .owned }
-        if let worn = owned.first(where: { WearService.isWorn($0, on: now, calendar: calendar) }) {
-            return String(format: loc("Today on your wrist: %@."), worn.displayName)
-        }
-        let options: [String]
-        switch DayPhase(date: now, calendar: calendar) {
-        case .dawn:
-            options = [loc("Good morning. Which watch sets the tone today?"),
-                       loc("A new day. The wrist is still free."),
-                       loc("Early start. Pick something worth the sunrise.")]
-        case .day:
-            options = [loc("Nothing on the wrist yet today."),
-                       loc("It's not too late to choose a watch for today."),
-                       loc("Your collection is waiting for the afternoon.")]
-        case .dusk:
-            options = [loc("Evening. A good time for something dressier."),
-                       loc("Golden hour calls for a watch with a bit of shine."),
-                       loc("The day isn't over. Log a watch for tonight.")]
-        case .night:
-            options = [loc("Quiet night. Rest your watches, or log today's."),
-                       loc("Late already. Did you wear one today?"),
-                       loc("Winding down. Time to put the day on record.")]
-        }
-        let day = calendar.ordinality(of: .day, in: .year, for: now) ?? 0
-        return options[day % options.count]
-    }
-}
-
 /// Chooses a watch to wear: the ones left alone longest are the most likely.
 enum SurprisePicker {
     /// Weight grows with days since last worn (never worn counts as a year), plus one so nothing is impossible.

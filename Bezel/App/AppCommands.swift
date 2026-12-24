@@ -17,9 +17,21 @@ struct AppCommands: Commands {
         CommandGroup(after: .newItem) {
             Divider()
             ActionButton(.importDocument, router: router, shortcut: KeyboardShortcut("i", modifiers: [.command, .shift]))
-            Button("Import from Chrono24…", systemImage: "square.and.arrow.down") { router?.isImportingChrono24 = true }
-                .disabled(router == nil)
+            Divider()
+            Menu("Export") {
+                Button("Collection Summary (CSV)…") { router?.dataRequest = .exportSummary }
+                Button("Insurance Inventory (CSV)…") { router?.dataRequest = .exportInsurance }
+                Button("Insurance Report (PDF)…") { router?.dataRequest = .exportPDF }
+            }
+            .disabled(router == nil)
+            Menu("Import") {
+                Button("From a Spreadsheet (CSV)…") { router?.dataRequest = .importCSV }
+                Button("From Chrono24…") { router?.isImportingChrono24 = true }
+            }
+            .disabled(router == nil)
             ActionButton(.exportCollection, router: router)
+            Button("Restore a Backup…", systemImage: "arrow.counterclockwise") { router?.dataRequest = .restoreBackup }
+                .disabled(router == nil)
         }
 
         // View
@@ -31,13 +43,22 @@ struct AppCommands: Commands {
                 defaults.set(!defaults.bool(forKey: SettingsKey.hideValues), forKey: SettingsKey.hideValues)
             }
             .keyboardShortcut("h", modifiers: [.command, .shift])
-            Button("Quick Actions…", systemImage: "command") { router?.isQuickActionsPresented = true }
-                .keyboardShortcut("k")
+            Button("Search Collection", systemImage: "magnifyingglass") { router?.searchFocusRequest += 1 }
+                .keyboardShortcut("f")
                 .disabled(router == nil)
         }
         CommandGroup(before: .sidebar) {
             ActionButton(.showGalleryView, router: router, shortcut: KeyboardShortcut("1"))
             ActionButton(.showListView, router: router, shortcut: KeyboardShortcut("2"))
+            Divider()
+            ForEach(AppSection.secondary) { section in
+                Button(section.title, systemImage: section.systemImage) {
+                    router?.searchText = ""
+                    router?.openWatchID = nil
+                    router?.section = section
+                }
+                .disabled(router == nil)
+            }
             Divider()
         }
 
@@ -62,9 +83,8 @@ struct AppCommands: Commands {
             ActionButton(.addReminder, router: router)
             Divider()
             ActionButton(.archiveWatch, router: router)
-            Divider()
-            ActionButton(.surpriseMe, router: router)
-            ActionButton(.compareWatches, router: router)
+            Button("Delete…", systemImage: "trash") { router?.requestDeleteSelection() }
+                .disabled(router?.canDeleteSelection != true)
         }
 
         CommandMenu("Timing") {

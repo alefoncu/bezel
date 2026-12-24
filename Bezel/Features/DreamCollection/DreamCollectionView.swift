@@ -2,13 +2,12 @@ import SwiftData
 import SwiftUI
 
 enum DreamSort: String, CaseIterable, Identifiable {
-    case priority, distanceToTarget, dateAdded, brand
+    case distanceToTarget, dateAdded, brand
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .priority: loc("Priority")
         case .distanceToTarget: loc("Closest to Target")
         case .dateAdded: loc("Date Added")
         case .brand: loc("Brand")
@@ -20,31 +19,17 @@ enum DreamSort: String, CaseIterable, Identifiable {
 /// there are no listings, dealers or purchase links.
 struct DreamCollectionView: View {
     @Bindable var router: AppRouter
-    @Environment(\.openWindow) private var openWindow
     @Query private var allWatches: [Watch]
-    @AppStorage(SettingsKey.dreamSort) private var sort: DreamSort = .priority
+    @AppStorage(SettingsKey.dreamSort) private var sort: DreamSort = .distanceToTarget
 
     private let columns = [GridItem(.adaptive(minimum: 250, maximum: 340), spacing: Spacing.l, alignment: .top)]
 
     private var dreams: [Watch] {
         let all = allWatches.filter { $0.ownershipStatus == .dream }
         switch sort {
-        case .priority:
-            return all.sorted {
-                let a = rank($0.dreamMetadata?.priority), b = rank($1.dreamMetadata?.priority)
-                return a != b ? a < b : $0.displayName < $1.displayName
-            }
         case .distanceToTarget: return all.sorted { $0.dreamDistanceSort < $1.dreamDistanceSort }
         case .dateAdded: return all.sorted { ($0.dreamMetadata?.dateAdded ?? .distantPast) > ($1.dreamMetadata?.dateAdded ?? .distantPast) }
         case .brand: return all.sorted { $0.displayName < $1.displayName }
-        }
-    }
-
-    private func rank(_ priority: DreamPriority?) -> Int {
-        switch priority {
-        case .high: 0
-        case .medium, nil: 1
-        case .low: 2
         }
     }
 
@@ -61,32 +46,35 @@ struct DreamCollectionView: View {
                 }
             } else {
                 ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.l + 2) {
+                    ScreenHeader(title: loc("Wanted"), eyebrow: plural(dreams.count, "%lld watch", "%lld watches")) {
+                        CollectionScopePicker(router: router).fixedSize()
+                    }
                     LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
                         ForEach(dreams, id: \.id) { watch in
                             DreamCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
-                                .onTapGesture(count: 2) { openWindow(id: WindowID.watchDetail, value: watch.id) }
-                                .onTapGesture { router.selectedWatchIDs = [watch.id] }
+                                .onTapGesture { router.open(watch.id) }
                                 .accessibilityAddTraits(.isButton)
-                                .accessibilityAction { router.selectedWatchIDs = [watch.id] }
-                                .accessibilityAction(named: loc("Open in New Window")) { openWindow(id: WindowID.watchDetail, value: watch.id) }
+                                .accessibilityAction { router.open(watch.id) }
                                 .contextMenu {
                                     DreamContextMenu(ids: router.selectedWatchIDs.contains(watch.id) ? router.selectedWatchIDs : [watch.id], router: router)
                                 }
                         }
                     }
-                    .padding(Spacing.xl - Spacing.s)
                     .focusable()
                     .focusEffectDisabled()
                     .onMoveCommand { move($0, in: dreams) }
                     .onKeyPress(.return) {
                         guard let id = router.selectedWatchID else { return .ignored }
-                        openWindow(id: WindowID.watchDetail, value: id)
+                        router.open(id)
                         return .handled
                     }
+                    }
+                    .padding(Spacing.xl)
                 }
             }
         }
-        .navigationSubtitle(String(format: loc(dreams.count == 1 ? "%lld watch" : "%lld watches"), dreams.count))
+        .cabinetBackground()
         .toolbar {
             ToolbarItem {
                 Picker("Sort", selection: $sort) {
@@ -120,10 +108,10 @@ struct DreamContextMenu: View {
             Button("Open in New Window", systemImage: "macwindow.badge.plus") {
                 for id in ids { openWindow(id: WindowID.watchDetail, value: id) }
             }
-            Button("Show Inspector", systemImage: "sidebar.trailing") {
-                router.selectedWatchIDs = ids
-                router.isInspectorPresented = true
+            Button("Open", systemImage: "arrow.forward.circle") {
+                if let id = ids.first { router.open(id) }
             }
+            .disabled(ids.count != 1)
             Divider()
             Button("Record Valuation…", systemImage: "chart.line.uptrend.xyaxis") {
                 if let id = ids.first { router.activeSheet = .recordValuation(id) }

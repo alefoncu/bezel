@@ -1,15 +1,16 @@
 import Foundation
 
-/// A complete, readable copy of the collection's data as JSON. It keeps every relationship (a record sits
-/// inside its watch), records the format version, and lists photo and document *file names*; the files
-/// themselves stay in the app's folders (the Data & Backup settings can reveal them).
+/// A complete, readable copy of the collection as JSON. It keeps every relationship (a record sits
+/// inside its watch), records the format version, and can carry the photo and document files themselves.
 struct CollectionBackup: Codable {
-    static let currentVersion = 1
+    static let currentVersion = 2
 
     var formatVersion: Int
     var exportedAt: Date
     var app: String
     var watches: [WatchBackup]
+    /// Added in format 2; absent in older files, which restore without photos or documents.
+    var files: BackupFiles? = nil
 
     struct WatchBackup: Codable {
         var id: UUID

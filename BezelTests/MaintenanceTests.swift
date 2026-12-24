@@ -254,6 +254,56 @@ struct MaintenanceTests {
         #expect(ServiceRecordEditor.matchingOpenReminders(for: draft, on: watch).isEmpty)
     }
 
+    // MARK: Care agenda
+
+    @Test func agendaListsOverdueThenUpcomingAndFoldsTheRest() throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        let context = container.mainContext
+        func watch(_ model: String) -> Watch {
+            let watch = Watch(brand: "Brand", model: model)
+            context.insert(watch)
+            return watch
+        }
+        func task(_ title: String, dueInDays days: Int, on watch: Watch) {
+            let task = ServiceTask(kind: .custom, title: title, dueDate: Calendar.current.date(byAdding: .day, value: days, to: .now))
+            context.insert(task)
+            task.watch = watch
+        }
+        let late = watch("Late"), soon = watch("Soon"), far = watch("Far")
+        _ = watch("Blank")
+        task("Battery", dueInDays: -3, on: late)
+        task("Gaskets", dueInDays: 30, on: soon)
+        task("Service", dueInDays: 400, on: far)
+        try context.save()
+
+        let agenda = MaintenanceOverview.agenda(for: try context.fetch(FetchDescriptor<Watch>()))
+        #expect(agenda.now.map(\.watch.model) == ["Late"])
+        #expect(agenda.now.first?.isOverdue == true)
+        #expect(agenda.upcoming.map(\.watch.model) == ["Soon"])
+        #expect(agenda.upToDate.map(\.model) == ["Far"])
+        #expect(agenda.withoutHistory.map(\.model) == ["Blank"])
+    }
+
+    @Test func reopeningARepeatingReminderRemovesItsSuccessor() async throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        let context = container.mainContext
+        let watch = Watch(brand: "Brand", model: "Model")
+        context.insert(watch)
+        let task = ServiceTask(kind: .custom, title: "Battery", dueDate: .now)
+        task.repeatIntervalMonths = 12
+        context.insert(task)
+        task.watch = watch
+        try context.save()
+        let scheduler = FakeScheduler()
+
+        let next = try await ReminderService.complete(task, in: context, scheduler: scheduler)
+        #expect(next != nil)
+        try await ReminderService.reopen(task, removing: next, in: context, scheduler: scheduler)
+
+        #expect(!task.isCompleted && task.completedAt == nil)
+        #expect(try context.fetch(FetchDescriptor<ServiceTask>()).map(\.id) == [task.id])
+    }
+
     // MARK: Maintenance status
 
     @Test func statusReflectsRecordedFacts() throws {

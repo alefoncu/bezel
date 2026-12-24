@@ -2,12 +2,15 @@ import Foundation
 
 struct AttentionItem: Identifiable, Hashable {
     enum Kind: Hashable {
-        case serviceOverdue, serviceDue, dreamTarget, timingChange, staleValuation, missingValuation, noServiceHistory
+        case timingInProgress, serviceOverdue, serviceDue, dreamTarget, timingChange, staleValuation, missingValuation, noServiceHistory
     }
 
     var watchID: UUID
     var kind: Kind
+    /// The whole sentence, naming the watch.
     var message: String
+    /// The same, short and without the watch name, for rows that already show it.
+    var reason: String
 
     var id: String { "\(watchID)-\(kind)-\(message)" }
 }
@@ -24,31 +27,44 @@ enum AttentionService {
         noHistoryAfterYears: Int = 5,
         nearTargetFraction: Double = 0.05
     ) -> [AttentionItem] {
+        var measuring: [AttentionItem] = []
         var overdue: [(Date, AttentionItem)] = []
         var due: [(Date, AttentionItem)] = []
+        var rateChanges: [AttentionItem] = []
         var others: [AttentionItem] = []
         let horizon = calendar.date(byAdding: .day, value: horizonDays, to: now) ?? now
 
         for watch in watches where watch.ownershipStatus == .owned {
+            if watch.allTimingSessions.contains(where: { $0.status == .active }) {
+                measuring.append(AttentionItem(
+                    watchID: watch.id, kind: .timingInProgress,
+                    message: locf("%@ has a measurement in progress.", watch.displayName),
+                    reason: loc("Measurement in progress: take another reading")
+                ))
+            }
+
             if let task = watch.nextDueTask, let dueDate = task.dueDate, dueDate <= horizon {
                 let relative = RelativeDateFormatter.string(from: dueDate, relativeTo: now)
                 if dueDate < now {
                     overdue.append((dueDate, AttentionItem(
                         watchID: watch.id, kind: .serviceOverdue,
-                        message: "\(task.title) for \(watch.displayName) was due \(relative)."
+                        message: locf("%@ for %@ was due %@.", task.title, watch.displayName, relative),
+                        reason: locf("%@ · was due %@", task.title, relative)
                     )))
                 } else {
                     due.append((dueDate, AttentionItem(
                         watchID: watch.id, kind: .serviceDue,
-                        message: "\(task.title) for \(watch.displayName) is due \(relative)."
+                        message: locf("%@ for %@ is due %@.", task.title, watch.displayName, relative),
+                        reason: locf("%@ · due %@", task.title, relative)
                     )))
                 }
             }
 
             if let concern = WatchHealthService.assess(watch, now: now).concerns.first(where: { $0.area == .timing }) {
-                others.append(AttentionItem(
+                rateChanges.append(AttentionItem(
                     watchID: watch.id, kind: .timingChange,
-                    message: "\(watch.displayName): \(concern.text)"
+                    message: "\(watch.displayName): \(concern.text)",
+                    reason: watch.latestTimingRate.map { locf("Check accuracy: %@", TimingRateFormatter.string(secondsPerDay: $0)) } ?? concern.text
                 ))
             }
 
@@ -56,14 +72,16 @@ enum AttentionService {
                 let relative = RelativeDateFormatter.string(from: latest.date, relativeTo: now)
                 others.append(AttentionItem(
                     watchID: watch.id, kind: .staleValuation,
-                    message: "The estimated value of \(watch.displayName) was last updated \(relative)."
+                    message: locf("The estimated value of %@ was last updated %@.", watch.displayName, relative),
+                    reason: locf("Value last updated %@", relative)
                 ))
             }
 
             if watch.currentEstimatedValue == nil {
                 others.append(AttentionItem(
                     watchID: watch.id, kind: .missingValuation,
-                    message: "\(watch.displayName) has no estimated market value."
+                    message: locf("%@ has no estimated market value.", watch.displayName),
+                    reason: loc("No estimated value")
                 ))
             }
 
@@ -72,7 +90,8 @@ enum AttentionService {
                start <= threshold {
                 others.append(AttentionItem(
                     watchID: watch.id, kind: .noServiceHistory,
-                    message: "No service history is recorded for \(watch.displayName)."
+                    message: locf("No service history is recorded for %@.", watch.displayName),
+                    reason: loc("No service history")
                 ))
             }
         }
@@ -81,15 +100,19 @@ enum AttentionService {
             switch watch.dreamTargetStatus {
             case .reached:
                 others.append(AttentionItem(watchID: watch.id, kind: .dreamTarget,
-                                            message: "\(watch.displayName) has reached your target price."))
+                                            message: locf("%@ has reached your target price.", watch.displayName),
+                                            reason: loc("Reached your target price")))
             case .above(_, let fraction) where fraction <= nearTargetFraction:
                 others.append(AttentionItem(watchID: watch.id, kind: .dreamTarget,
-                                            message: "\(watch.displayName) is within \(Int(nearTargetFraction * 100))% of your target price."))
+                                            message: locf("%@ is within %lld%% of your target price.", watch.displayName, Int(nearTargetFraction * 100)),
+                                            reason: loc("Close to your target price")))
             default: break
             }
         }
 
-        return overdue.sorted { $0.0 < $1.0 }.map(\.1)
+        return measuring
+            + overdue.sorted { $0.0 < $1.0 }.map(\.1)
+            + rateChanges
             + due.sorted { $0.0 < $1.0 }.map(\.1)
             + others
     }

@@ -14,7 +14,11 @@ enum AppBootstrap {
     @MainActor
     static func container() throws -> ModelContainer {
         if let shared { return shared }
+        #if DEBUG
+        let container = try UISnapshot.isActive ? UISnapshot.makeContainer() : PersistenceController.makeAppContainer()
+        #else
         let container = try PersistenceController.makeAppContainer()
+        #endif
         shared = container
         return container
     }

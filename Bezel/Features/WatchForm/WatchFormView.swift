@@ -33,7 +33,7 @@ struct WatchFormView: View {
             Form {
                 Section("Basic") {
                     if mode == .add {
-                        CatalogWatchPicker(reference: draft.reference) { selected in
+                        CatalogWatchPicker { selected in
                             draft.brand = selected.brand
                             draft.model = selected.model
                             draft.reference = selected.reference
@@ -56,7 +56,6 @@ struct WatchFormView: View {
                     TextField("Purchase Price", value: $draft.purchasePrice, format: .number)
                     TextField("Purchased From", text: $draft.purchasedFrom)
                     TextField("Purchase Location", text: $draft.purchaseLocation)
-                    enumPicker("Condition at Purchase", $draft.conditionAtPurchase)
                 }
 
                 collapsible(loc("Set"), isExpanded: $showSet) {
@@ -109,9 +108,6 @@ struct WatchFormView: View {
             }
         }
         .frame(minWidth: 520, idealWidth: 560, minHeight: 360, idealHeight: 600)
-        .nativeDialogTouchBar("watchForm", confirmTitle: mode == .add ? loc("Add") : loc("Save"),
-                              canConfirm: draft.isValid && errorMessage == nil,
-                              cancel: { dismiss() }, confirm: save)
     }
 
     /// A section whose fields are hidden until its header is clicked.
@@ -165,11 +161,14 @@ struct WatchFormView: View {
 
 /// Presents the form for a new watch.
 struct AddWatchSheet: View {
+    /// Called with the saved watch, so the window can show it.
+    var onCreate: (Watch) -> Void = { _ in }
     @Environment(\.modelContext) private var context
 
     var body: some View {
         WatchFormView(mode: .add, draft: WatchDraft(currency: CurrencyPreference.stored)) { draft in
-            try WatchEditor.create(from: draft, in: context)
+            let watch = try WatchEditor.create(from: draft, in: context)
+            onCreate(watch)
         }
     }
 }

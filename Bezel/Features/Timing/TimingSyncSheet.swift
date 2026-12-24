@@ -54,43 +54,16 @@ struct TimingSyncSheet: View {
                 Text(errorMessage ?? "")
             }
         }
-        .frame(minWidth: 480, idealWidth: 520, minHeight: 420)
-        .nativeTouchBar(touchBarLayout)
+        .frame(minWidth: 480, idealWidth: 520, minHeight: 560)
         .onAppear { position = isFirstMeasurement ? .unknown : defaultPosition }
-    }
-
-    private var touchBarLayout: TouchBarLayout {
-        var controls: [TouchBarControl] = []
-        var defaults: [String] = []
-        switch step {
-        case .ready:
-            controls = [
-                .button("cancel", loc("Cancel")) { dismiss() },
-                TouchBarControl(id: "clock", title: loc("Reference time"), kind: .clock),
-                .button("primary", loc("SYNC"), symbol: "scope", prominent: true) { capture() },
-            ]
-            defaults = ["cancel", TouchBarLayout.space, "clock", "primary", TouchBarLayout.space]
-        case .captured(let reference):
-            controls = [
-                .button("cancel", loc("Cancel")) { dismiss() },
-                .button("retake", loc("Retake"), symbol: "arrow.counterclockwise") { step = .ready },
-                .button("primary", loc("Save Measurement"), symbol: "checkmark", prominent: true) {
-                    save(reference: reference, offset: TimingEngine.offset(atReference: reference))
-                },
-            ]
-            defaults = ["cancel", TouchBarLayout.space, "retake", "primary", TouchBarLayout.space]
-        case .saved:
-            controls = [.button("primary", loc("Done"), symbol: "checkmark", prominent: true) { dismiss() }]
-            defaults = [TouchBarLayout.space, "primary", TouchBarLayout.space]
-        }
-        return TouchBarLayout(id: "measurement", controls: controls, defaults: defaults,
-                              principal: "primary", customizable: false, enabled: errorMessage == nil)
     }
 
     // MARK: Steps
 
     private var ready: some View {
-        VStack(spacing: Spacing.xl) {
+        VStack(spacing: Spacing.l) {
+            // Shows the reference time as a dial: press when its second hand reaches 12 along with yours.
+            ClockIllustration(size: 120)
             VStack(spacing: Spacing.s) {
                 Text("Wait until the second hand reaches 12.")
                     .font(.title3.weight(.medium))
@@ -103,7 +76,7 @@ struct TimingSyncSheet: View {
 
             TimelineView(.periodic(from: .now, by: 0.05)) { timeline in
                 Text(timeline.date.formatted(.dateTime.hour().minute().second().secondFraction(.fractional(2))))
-                    .font(.system(size: 44, weight: .light, design: .monospaced))
+                    .font(.system(size: 36, weight: .light, design: .monospaced))
                     .monospacedDigit()
                     .accessibilityLabel("Reference time")
             }
@@ -113,9 +86,12 @@ struct TimingSyncSheet: View {
             } label: {
                 Text("SYNC")
                     .font(.system(size: 28, weight: .semibold))
-                    .frame(width: 220, height: 56)
+                    .foregroundStyle(Theme.onAccent)
+                    .frame(width: 240, height: 60)
+                    .background(Theme.accent, in: .capsule)
+                    .contentShape(.capsule)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.plain)
             .keyboardShortcut(.defaultAction)
             .accessibilityHint("Press when the second hand reaches 12. Return also works.")
 
@@ -166,7 +142,7 @@ struct TimingSyncSheet: View {
         VStack(spacing: Spacing.l) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 44))
-                .foregroundStyle(.green)
+                .foregroundStyle(Theme.good)
                 .accessibilityHidden(true)
             Text("Measurement saved.").font(.title3.weight(.medium))
             Text("Take another measurement later to calculate the watch's rate more accurately.")
@@ -192,7 +168,7 @@ struct TimingSyncSheet: View {
     private func offsetDescription(_ offset: Double) -> String {
         let magnitude = abs(offset).formatted(.number.precision(.fractionLength(2)))
         if abs(offset) < 0.005 { return loc("The watch matches the reference time.") }
-        return offset > 0 ? "The watch is \(magnitude) s ahead." : "The watch is \(magnitude) s behind."
+        return locf(offset > 0 ? "The watch is %@ s ahead." : "The watch is %@ s behind.", magnitude)
     }
 
     private func save(reference: Date, offset: Double) {

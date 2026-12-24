@@ -4,6 +4,7 @@ enum TimingRange: String, CaseIterable, Identifiable, Sendable {
     case sevenDays = "7D", thirtyDays = "30D", threeMonths = "3M", oneYear = "1Y", all = "ALL"
 
     var id: String { rawValue }
+    var label: String { loc(rawValue) }
 
     func startDate(now: Date, calendar: Calendar = .current) -> Date? {
         switch self {

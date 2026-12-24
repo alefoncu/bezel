@@ -19,6 +19,7 @@ protocol ImageStorage: Sendable {
     /// Normalises (orientation, size, JPEG) and stores the image; returns the stored file name.
     func store(imageData: Data) throws -> String
     func delete(fileName: String)
+    func fileURL(for fileName: String) -> URL
     /// A downsampled image no larger than `maxPixelSize` on its longest side, or `nil` if the file is missing.
     func thumbnail(fileName: String, maxPixelSize: Int) -> CGImage?
 }

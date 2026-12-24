@@ -30,7 +30,7 @@ struct ImportPlanSheet: View {
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel, action: onCancel).keyboardShortcut(.cancelAction)
-                Button(plan.readyCount == 1 ? loc("Import 1 Watch") : "Import \(plan.readyCount) Watches", action: onImport)
+                Button(plan.readyCount == 1 ? loc("Import 1 Watch") : locf("Import %lld Watches", plan.readyCount), action: onImport)
                     .keyboardShortcut(.defaultAction)
                     .disabled(plan.readyCount == 0)
             }
@@ -40,9 +40,9 @@ struct ImportPlanSheet: View {
     }
 
     private var summary: String {
-        var parts = ["\(plan.readyCount) ready to import"]
-        if plan.duplicateCount > 0 { parts.append("\(plan.duplicateCount) already in your collection (skipped)") }
-        if plan.failedCount > 0 { parts.append("\(plan.failedCount) with problems (skipped)") }
+        var parts = [locf("%lld ready to import", plan.readyCount)]
+        if plan.duplicateCount > 0 { parts.append(locf("%lld already in your collection (skipped)", plan.duplicateCount)) }
+        if plan.failedCount > 0 { parts.append(locf("%lld with problems (skipped)", plan.failedCount)) }
         return parts.joined(separator: ", ") + "."
     }
 

@@ -55,9 +55,8 @@ struct ReportsTests {
     @Test func everyReportHasAHeaderAndConsistentColumns() throws {
         let (container, watches) = try sampleWatches()
         for kind in ReportKind.allCases {
-            let rows = parse(ReportBuilder.csv(kind, watches: watches, documentStorage: nil, now: .now))
-            // This sample has no stored documents, so that inventory is header-only; the others have data rows.
-            #expect(rows.count >= (kind == .documentsInventory ? 1 : 2), "\(kind.title) has the expected rows")
+            let rows = parse(ReportBuilder.csv(kind, watches: watches, now: .now))
+            #expect(rows.count >= 2, "\(kind.title) has data rows")
             let width = rows[0].count
             #expect(rows.allSatisfy { $0.count == width }, "\(kind.title) rows all have \(width) columns")
             #expect(!kind.summary.isEmpty && !kind.fileName.isEmpty)
@@ -88,41 +87,6 @@ struct ReportsTests {
         let header = rows[0]
         #expect(rows.dropFirst().allSatisfy { !($0[header.firstIndex(of: "Serial Number") ?? 0]).isEmpty })
         #expect(rows.dropFirst().allSatisfy { !($0[header.firstIndex(of: "Insurance Value") ?? 0]).isEmpty })
-    }
-
-    @Test func maintenanceAndTimingReportsReflectTheData() throws {
-        let (container, watches) = try sampleWatches()
-        let maintenance = parse(ReportBuilder.csv(.maintenance, watches: watches))
-        let datejust = try #require(maintenance.first { $0.contains("126334") })
-        #expect(datejust[maintenance[0].firstIndex(of: "Status") ?? 0] == "Upcoming")
-        #expect(datejust[maintenance[0].firstIndex(of: "Service Records") ?? 0] == "1")
-        #expect(datejust[maintenance[0].firstIndex(of: "Total Service Cost") ?? 0] == "850")
-
-        let timing = parse(ReportBuilder.csv(.timing, watches: watches))
-        let hublot = try #require(timing.first { $0.contains("542.NX.1171.RX") })
-        #expect(hublot[timing[0].firstIndex(of: "Timing Health") ?? 0] == "Attention")
-        #expect(hublot[timing[0].firstIndex(of: "Sessions") ?? 0] == "5")
-        #expect(hublot[timing[0].firstIndex(of: "Measurements") ?? 0] == "25")
-        _ = container
-    }
-
-    @Test func documentsInventoryReportsMissingFiles() throws {
-        let storeDir = URL.temporaryDirectory.appending(path: "chrono-report-\(UUID().uuidString)", directoryHint: .isDirectory)
-        defer { try? FileManager.default.removeItem(at: storeDir) }
-        let storage = FileDocumentStorage(directory: storeDir)
-        let container = try PersistenceController.makeInMemoryContainer()
-        try SampleData.populate(container.mainContext, documentStorage: storage)
-        let watches = try container.mainContext.fetch(FetchDescriptor<Watch>())
-
-        var rows = parse(ReportBuilder.csv(.documentsInventory, watches: watches, documentStorage: storage))
-        #expect(rows.count == 1 + 4)
-        let present = rows[0].firstIndex(of: "File Present") ?? 0
-        #expect(rows.dropFirst().allSatisfy { $0[present] == "Yes" })
-
-        let first = try #require(watches.flatMap(\.allDocuments).first)
-        try storage.delete(fileName: try #require(first.storedFileName))
-        rows = parse(ReportBuilder.csv(.documentsInventory, watches: watches, documentStorage: storage))
-        #expect(rows.dropFirst().filter { $0[present] == "No" }.count == 1)
     }
 
     @Test func backupRoundTripsEveryRelationship() throws {
@@ -166,5 +130,13 @@ struct ReportsTests {
         let linked = try #require(datejust.documents.first)
         #expect(linked.serviceRecordID == datejust.serviceRecords.first?.id)
         #expect(linked.storedFileName != nil && linked.type == .serviceInvoice)
+    }
+
+    @Test func exportAsksForABackup() {
+        let router = AppRouter(section: .overview)
+        #expect(router.canPerform(.exportCollection))
+        router.perform(.exportCollection)
+        #expect(router.dataRequest == .saveBackup)
+        #expect(AppSection.allCases.count == 7)
     }
 }

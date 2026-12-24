@@ -1,4 +1,3 @@
-import Charts
 import SwiftUI
 
 struct BarItem: Identifiable, Equatable {
@@ -9,7 +8,8 @@ struct BarItem: Identifiable, Equatable {
     var id: String { label }
 }
 
-/// Horizontal bars with the value written at the end. Used instead of pie charts: lengths are easy to compare.
+/// Horizontal bars with the name and value above each one. Used instead of pie charts: lengths are easy
+/// to compare, and nothing is ever drawn over the text.
 struct HorizontalBarChart: View {
     let items: [BarItem]
     var accessibilityTitle: String
@@ -18,20 +18,29 @@ struct HorizontalBarChart: View {
         if items.isEmpty {
             Text("Nothing to show yet.").foregroundStyle(.secondary)
         } else {
-            Chart(items) { item in
-                BarMark(x: .value("Value", item.value), y: .value("Item", item.label))
-                    .foregroundStyle(Color.accentColor.opacity(0.75))
-                    .cornerRadius(3)
-                    .annotation(position: .trailing, spacing: 6) {
-                        Text(item.valueText).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            let top = max(items.map(\.value).max() ?? 1, 0.0001)
+            VStack(alignment: .leading, spacing: Spacing.m - 2) {
+                ForEach(items) { item in
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(item.label).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
+                            Spacer(minLength: Spacing.s)
+                            Text(item.valueText).font(.system(size: 12).monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        GeometryReader { proxy in
+                            Capsule().fill(Theme.surfaceRaised)
+                                .overlay(alignment: .leading) {
+                                    Capsule().fill(Theme.accent).frame(width: max(proxy.size.width * item.value / top, item.value > 0 ? 6 : 0))
+                                }
+                        }
+                        .frame(height: 6)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(item.label): \(item.valueText)")
+                }
             }
-            .chartYScale(domain: items.map(\.label))
-            .chartXAxis(.hidden)
-            .chartXScale(domain: 0...((items.map(\.value).max() ?? 1) * 1.35 + 0.0001))
-            .frame(height: CGFloat(items.count) * 30 + 12)
+            .accessibilityElement(children: .contain)
             .accessibilityLabel(accessibilityTitle)
-            .accessibilityValue(items.map { "\($0.label): \($0.valueText)" }.joined(separator: ". "))
         }
     }
 }

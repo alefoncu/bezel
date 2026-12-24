@@ -11,6 +11,7 @@ struct WatchTimingPanel: View {
     @State private var sessionSort = [KeyPathComparator(\SessionRow.date, order: .reverse)]
     @State private var errorMessage: String?
     @State private var confirmCancel = false
+    @State private var showsAnalysis = false
 
     var body: some View {
         let summary = TimingDashboard.summary(for: watch)
@@ -20,10 +21,17 @@ struct WatchTimingPanel: View {
             } else {
                 header(summary)
                 chartSection(summary)
-                averages(summary)
                 if summary.activeSession != nil { activeSessionCard(summary) }
                 sessionsSection(summary)
-                PositionAnalysisView(rates: summary.positionRates, suggestion: summary.overnight)
+                DisclosureGroup("Averages and Positions", isExpanded: $showsAnalysis) {
+                    VStack(alignment: .leading, spacing: Spacing.xxl) {
+                        averages(summary)
+                        PositionAnalysisView(rates: summary.positionRates, suggestion: summary.overnight)
+                    }
+                    .font(.body)
+                    .padding(.top, Spacing.m)
+                }
+                .font(.headline)
                 measurementsSection
             }
         }
@@ -59,7 +67,7 @@ struct WatchTimingPanel: View {
                     Text("Current Rate").font(.headline).accessibilityAddTraits(.isHeader).foregroundStyle(.secondary)
                     if let current = summary.current {
                         Text(TimingRateFormatter.string(secondsPerDay: current.rate))
-                            .font(.system(size: 40, weight: .semibold).monospacedDigit())
+                            .font(.figure(46))
                         Text("± \(current.uncertainty.formatted(.number.precision(.fractionLength(1)))) s/day · \(current.confidence.title) confidence")
                             .font(.callout).foregroundStyle(.secondary)
                     } else {
@@ -70,7 +78,8 @@ struct WatchTimingPanel: View {
                 Spacer()
                 Button(summary.activeSession == nil ? loc("Start Timing Session") : loc("Add Measurement"),
                        systemImage: summary.activeSession == nil ? "gauge.with.needle" : "plus") { syncSheet = true }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.cabinetPrimary)
+                .controlSize(.large)
             }
 
             VStack(alignment: .leading, spacing: Spacing.s) {
@@ -83,7 +92,7 @@ struct WatchTimingPanel: View {
                 Label("Rate moved from about \(TimingRateFormatter.string(secondsPerDay: baseline)) to \(TimingRateFormatter.string(secondsPerDay: recent)) (previous year versus the last 90 days).",
                       systemImage: "chart.line.uptrend.xyaxis")
                     .font(.callout)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.soon)
             }
         }
     }
@@ -123,7 +132,7 @@ struct WatchTimingPanel: View {
             Image(systemName: "record.circle").foregroundStyle(.red).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Session in progress").fontWeight(.medium)
-                Text("Started \(RelativeDateFormatter.string(from: session?.startDate ?? .now)) · \(session?.allMeasurements.count ?? 0) \(session?.allMeasurements.count == 1 ? "measurement" : "measurements")")
+                Text("Started \(RelativeDateFormatter.string(from: session?.startDate ?? .now)) · \(plural(session?.allMeasurements.count ?? 0, "%lld measurement", "%lld measurements"))")
                     .font(.callout).foregroundStyle(.secondary)
             }
             Spacer()
@@ -132,7 +141,7 @@ struct WatchTimingPanel: View {
             Button("Cancel…", role: .destructive) { confirmCancel = true }
         }
         .padding(Spacing.m)
-        .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 10))
+        .background(Theme.surfaceRaised, in: .rect(cornerRadius: 12))
         .confirmationDialog("Cancel this session?", isPresented: $confirmCancel, titleVisibility: .visible) {
             Button("Cancel Session", role: .destructive) { cancel(session) }
         } message: {

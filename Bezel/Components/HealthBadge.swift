@@ -6,9 +6,9 @@ struct HealthBadge: View {
 
     private var tint: Color {
         switch status {
-        case .excellent: .green
-        case .good: .blue
-        case .attention: .orange
+        case .excellent: Theme.good
+        case .good: Theme.good
+        case .attention: Theme.soon
         case .unknown: .secondary
         }
     }
@@ -31,7 +31,7 @@ struct HealthReasonsView: View {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Image(systemName: symbol(for: reason.tone))
                         .font(.caption)
-                        .foregroundStyle(reason.tone == .concern ? Color.orange : .secondary)
+                        .foregroundStyle(reason.tone == .concern ? Theme.soon : .secondary)
                         .frame(width: 14)
                     Text(reason.text)
                         .foregroundStyle(reason.tone == .concern ? .primary : .secondary)

@@ -68,11 +68,11 @@ struct ValueChart: View {
                     yStart: .value("Base", domain.lowerBound),
                     yEnd: .value("Value", point.value)
                 )
-                .foregroundStyle(Color.accentColor.opacity(0.12))
+                .foregroundStyle(Theme.accent.opacity(0.12))
                 .interpolationMethod(.monotone)
 
                 LineMark(x: .value("Date", point.date), y: .value("Value", point.value))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Theme.accent)
                     .interpolationMethod(.monotone)
             }
 
@@ -101,7 +101,7 @@ struct ValueChart: View {
                         .background(.regularMaterial, in: .rect(cornerRadius: 6))
                     }
                 PointMark(x: .value("Selected", selected.date), y: .value("Value", selected.value))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Theme.accent)
             }
         }
         .chartXSelection(value: $selectedDate)
@@ -129,7 +129,7 @@ struct RangePicker: View {
 
     var body: some View {
         Picker("Range", selection: $range) {
-            ForEach(HistoryRange.allCases) { Text($0.rawValue).tag($0) }
+            ForEach(HistoryRange.allCases) { Text($0.label).tag($0) }
         }
         .pickerStyle(.segmented)
         .labelsHidden()

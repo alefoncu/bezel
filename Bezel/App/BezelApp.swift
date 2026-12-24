@@ -50,13 +50,20 @@ struct BezelApp: App {
         .menuBarExtraStyle(.menu)
     }
 
+    private static var services: AppServices {
+        #if DEBUG
+        if UISnapshot.isActive { return UISnapshot.services }
+        #endif
+        return .live
+    }
+
     @ViewBuilder
     private func content<Content: View>(@ViewBuilder _ view: () -> Content) -> some View {
         switch bootstrap {
         case .ready(let container):
             view()
                 .modelContainer(container)
-                .environment(\.services, .live)
+                .environment(\.services, Self.services)
                 .appAppearance()
         case .failed(let message):
             StoreLoadFailureView(message: message)
@@ -66,6 +73,5 @@ struct BezelApp: App {
 
 final class BezelApplicationDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApplication.shared.isAutomaticCustomizeTouchBarMenuItemEnabled = true
     }
 }

@@ -22,22 +22,21 @@ struct MyWatchesView: View {
                 empty
             } else if router.viewMode == .gallery {
                 ScrollView {
-                    WatchGalleryView(watches: watches, router: router)
-                        .padding(Spacing.xl - Spacing.s)
+                    VStack(alignment: .leading, spacing: Spacing.l + 2) {
+                        header
+                        WatchGalleryView(watches: watches, router: router)
+                    }
+                    .padding(Spacing.xl)
                 }
             } else {
-                WatchTableView(watches: watches, router: router)
+                VStack(spacing: 0) {
+                    header.padding(.horizontal, Spacing.xl).padding(.vertical, Spacing.l)
+                    WatchTableView(watches: watches, router: router)
+                }
             }
         }
-        .navigationSubtitle(subtitle)
+        .cabinetBackground()
         .toolbar {
-            ToolbarItem {
-                Picker("Filter", selection: $router.collectionFilter) {
-                    ForEach(CollectionFilter.allCases) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.menu)
-                .help("Choose which watches to show")
-            }
             ToolbarItem {
                 Picker("View", selection: $router.viewMode) {
                     ForEach(CollectionViewMode.allCases) {
@@ -51,6 +50,12 @@ struct MyWatchesView: View {
         }
     }
 
+    private var header: some View {
+        ScreenHeader(title: loc("Watches"), eyebrow: subtitle) {
+            CollectionScopePicker(router: router).fixedSize()
+        }
+    }
+
     private var subtitle: String {
         String(format: loc(watches.count == 1 ? "%lld watch" : "%lld watches"), watches.count)
     }
@@ -60,12 +65,40 @@ struct MyWatchesView: View {
         if router.collectionFilter == .owned {
             NoWatchesView(router: router)
         } else {
-            ContentUnavailableView(
-                loc("Nothing Archived"),
-                systemImage: "archivebox",
-                description: Text("Archived and sold watches are kept here for your records.")
-            )
+            VStack(spacing: 0) {
+                header.padding(Spacing.xl)
+                ContentUnavailableView(
+                    loc("Nothing Archived"),
+                    systemImage: "archivebox",
+                    description: Text("Archived and sold watches are kept here for your records.")
+                )
+                .frame(maxHeight: .infinity)
+            }
         }
+    }
+}
+
+/// Owned, wanted and sold watches are one place; wanted ones have their own layout.
+struct CollectionScopePicker: View {
+    let router: AppRouter
+
+    private enum Scope: Hashable { case owned, wanted, sold }
+
+    var body: some View {
+        Picker("Show", selection: Binding(
+            get: { router.section == .dreamCollection ? Scope.wanted : router.collectionFilter == .owned ? .owned : .sold },
+            set: { scope in
+                router.selectedWatchIDs = []
+                if scope != .wanted { router.collectionFilter = scope == .owned ? .owned : .archived }
+                router.section = scope == .wanted ? .dreamCollection : .myWatches
+            }
+        )) {
+            Text("Owned").tag(Scope.owned)
+            Text("Wanted").tag(Scope.wanted)
+            Text("Sold").tag(Scope.sold)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
     }
 }
 

@@ -33,6 +33,17 @@ struct ServiceRecordDraft: Equatable {
 
     init(currency: String) { self.currency = currency }
 
+    /// A new record for `watch`. When a reminder is due soon, it starts as that kind of work, so saving
+    /// also completes the reminder that brought you here.
+    @MainActor
+    init(for watch: Watch, now: Date = .now) {
+        self.init(currency: watch.valuationCurrency)
+        let horizon = Calendar.current.date(byAdding: .day, value: MaintenanceOverview.upcomingHorizonDays, to: now) ?? now
+        guard let task = watch.nextDueTask, let due = task.dueDate, due <= horizon else { return }
+        if task.kind == .fullService { serviceType = .fullService }
+        if task.kind == .waterResistanceTest { serviceType = .waterResistanceTest }
+    }
+
     init(record: ServiceRecord) {
         self.init(currency: record.currency)
         date = record.date

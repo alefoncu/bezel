@@ -1,52 +1,29 @@
 import SwiftUI
 
-/// Selects the exact catalogue variant before Bezel starts tracking it.
+/// Finds the exact catalogue variant from inside the add sheet: type, pick, and the form is filled.
 struct CatalogWatchPicker: View {
-    var reference: String
     let select: (WatchIdentity) -> Void
 
     @Environment(\.services) private var services
-    @State private var showing = false
-
-    var body: some View {
-        if services.marketData.id == "dials" {
-            Button("Find in Watch Catalog…", systemImage: "magnifyingglass") { showing = true }
-                .sheet(isPresented: $showing) {
-                    CatalogWatchSearch(query: reference, select: select)
-                }
-        }
-    }
-}
-
-private struct CatalogWatchSearch: View {
-    let select: (WatchIdentity) -> Void
-    @Environment(\.services) private var services
-    @Environment(\.dismiss) private var dismiss
-    @State private var query: String
+    @State private var query = ""
     @State private var results: [WatchIdentity] = []
     @State private var status = ""
     @State private var isSearching = false
 
-    init(query: String, select: @escaping (WatchIdentity) -> Void) {
-        _query = State(initialValue: query)
-        self.select = select
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.m) {
-            Text("Find in Watch Catalog").font(.title2.bold())
-            TextField("Reference or model", text: $query)
-                .textFieldStyle(.roundedBorder)
+        if services.marketData.id == "dials" {
+            TextField("Search the catalog", text: $query, prompt: Text("Reference or model"))
+                .task(id: query.trimmed) { await search(query.trimmed) }
             if isSearching { ProgressView().controlSize(.small) }
             if !status.isEmpty { Text(status).foregroundStyle(.secondary) }
-            List(results, id: \.self) { watch in
+            ForEach(results.prefix(5), id: \.self) { watch in
                 Button {
                     select(watch)
-                    dismiss()
+                    query = ""
                 } label: {
                     HStack(spacing: Spacing.m) {
                         WatchImageView(fileName: nil, maxPixelSize: 112, identity: watch)
-                            .frame(width: 44, height: 44).clipShape(.rect(cornerRadius: 6))
+                            .frame(width: 36, height: 36).clipShape(.rect(cornerRadius: 6))
                         VStack(alignment: .leading) {
                             Text(watch.model)
                             Text("\(watch.brand) · \(watch.reference)").font(.caption).foregroundStyle(.secondary)
@@ -58,16 +35,10 @@ private struct CatalogWatchSearch: View {
                 }
                 .buttonStyle(.plain)
             }
-            Text("Bezel gets the catalog photo and current asking prices from Dials when available.")
-                .font(.callout).foregroundStyle(.secondary)
-            HStack {
-                Spacer()
-                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+            if results.count > 5 {
+                Text("Keep typing to narrow the results.").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .padding(Spacing.l)
-        .frame(width: 560, height: 460)
-        .task(id: query.trimmed) { await search(query.trimmed) }
     }
 
     private func search(_ query: String) async {

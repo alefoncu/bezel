@@ -29,8 +29,8 @@ enum CSVImporter {
         case missingColumns
         var errorDescription: String? {
             switch self {
-            case .empty: "The file is empty."
-            case .missingColumns: "The file needs at least a Brand column and a Model column in its first row."
+            case .empty: loc("The file is empty.")
+            case .missingColumns: loc("The file needs at least a Brand column and a Model column in its first row.")
             }
         }
     }
@@ -51,6 +51,8 @@ enum CSVImporter {
         guard columns[.brand] != nil, columns[.model] != nil else { throw ImportError.missingColumns }
 
         var known = Set(existing.map { identity($0.brand, $0.model, $0.reference, $0.serialNumber ?? "") })
+        // A file without serial numbers (our own Collection Summary) can only be matched on the rest.
+        let owned = Set(existing.map { identity($0.brand, $0.model, $0.reference, "") })
         var entries: [Entry] = []
         for (offset, row) in table.dropFirst().enumerated() {
             let number = offset + 2
@@ -61,8 +63,8 @@ enum CSVImporter {
             }
             let brand = unquote(cell(.brand)), model = unquote(cell(.model))
             let label = [brand, model].filter { !$0.isEmpty }.joined(separator: " ")
-            func fail(_ message: String) { entries.append(Entry(id: number, label: label.isEmpty ? "Row \(number)" : label, outcome: .failed(message))) }
-            if brand.isEmpty || model.isEmpty { fail("Brand and model are required."); continue }
+            func fail(_ message: String) { entries.append(Entry(id: number, label: label.isEmpty ? locf("Row %lld", number) : label, outcome: .failed(message))) }
+            if brand.isEmpty || model.isEmpty { fail(loc("Brand and model are required.")); continue }
 
             var draft = WatchDraft(currency: defaultCurrency)
             draft.brand = brand; draft.model = model; draft.reference = unquote(cell(.reference))
@@ -70,21 +72,21 @@ enum CSVImporter {
             draft.notes = unquote(cell(.notes))
 
             if !cell(.year).isEmpty {
-                guard let year = Int(cell(.year)) else { fail("The year “\(cell(.year))” isn't a number."); continue }
+                guard let year = Int(cell(.year)) else { fail(locf("The year “%@” isn't a number.", cell(.year))); continue }
                 draft.productionYear = year
             }
             let priceCell = cell(.price), valueCell = cell(.value)
             if let code = currencyCode(in: cell(.currency)) ?? currencyCode(in: priceCell) ?? currencyCode(in: valueCell) { draft.currency = code }
             if !priceCell.isEmpty {
-                guard let price = decimal(priceCell) else { fail("The purchase price “\(priceCell)” isn't a number."); continue }
+                guard let price = decimal(priceCell) else { fail(locf("The purchase price “%@” isn't a number.", priceCell)); continue }
                 draft.purchasePrice = price
             }
             if !valueCell.isEmpty {
-                guard let value = decimal(valueCell) else { fail("The value “\(valueCell)” isn't a number."); continue }
+                guard let value = decimal(valueCell) else { fail(locf("The value “%@” isn't a number.", valueCell)); continue }
                 draft.currentEstimatedValue = value
             }
             if !cell(.purchaseDate).isEmpty {
-                guard let date = date(cell(.purchaseDate)) else { fail("The date “\(cell(.purchaseDate))” isn't a date (use yyyy-mm-dd or dd/mm/yyyy)."); continue }
+                guard let date = date(cell(.purchaseDate)) else { fail(locf("The date “%@” isn't a date (use yyyy-mm-dd or dd/mm/yyyy).", cell(.purchaseDate))); continue }
                 draft.hasPurchaseDate = true; draft.purchaseDate = date
             }
             if let movement = match(MovementType.self, cell(.movement)) { draft.movementType = movement }
@@ -92,10 +94,10 @@ enum CSVImporter {
             let status = match(OwnershipStatus.self, cell(.status)) ?? .owned
 
             do { try draft.validate(now: now) } catch { fail(error.localizedDescription); continue }
-            if status == .dream, let value = draft.currentEstimatedValue, value <= 0 { fail("The estimated value must be greater than zero."); continue }
+            if status == .dream, let value = draft.currentEstimatedValue, value <= 0 { fail(loc("The estimated value must be greater than zero.")); continue }
 
             let key = identity(brand, model, draft.reference, draft.serialNumber)
-            if known.contains(key) { entries.append(Entry(id: number, label: label, outcome: .duplicate)); continue }
+            if known.contains(key) || (draft.serialNumber.trimmingCharacters(in: .whitespaces).isEmpty && owned.contains(key)) { entries.append(Entry(id: number, label: label, outcome: .duplicate)); continue }
             known.insert(key)
             entries.append(Entry(id: number, label: label, outcome: .ready(draft, status: status)))
         }
@@ -151,7 +153,7 @@ enum CSVImporter {
                 .year: ["year", "production year", "ano", "ano de produccion"],
                 .price: ["purchase price", "price", "precio de compra", "precio"],
                 .value: ["estimated value", "current value", "value", "valor estimado", "valor actual", "valor"],
-                .currency: ["currency", "purchase currency", "moneda", "divisa"],
+                .currency: ["currency", "purchase currency", "moneda", "moneda de compra", "divisa"],
                 .purchaseDate: ["purchase date", "date", "fecha de compra", "fecha"],
                 .purchasedFrom: ["purchased from", "seller", "vendedor", "comprado a"],
                 .status: ["status", "ownership", "estado"],

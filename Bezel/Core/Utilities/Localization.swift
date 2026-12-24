@@ -10,3 +10,13 @@ func loc(_ key: String) -> String {
     if forcesSourceLanguage { return key }
     return Bundle.main.localizedString(forKey: key, value: key, table: nil)
 }
+
+/// `loc` for text with placeholders: the catalog key holds the format.
+func locf(_ key: String, _ arguments: CVarArg...) -> String {
+    String(format: loc(key), arguments: arguments)
+}
+
+/// A counted phrase. Both forms are catalog keys containing `%lld`.
+func plural(_ count: Int, _ one: String, _ other: String) -> String {
+    locf(count == 1 ? one : other, count)
+}
