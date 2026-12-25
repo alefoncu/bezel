@@ -12,8 +12,7 @@ struct ClockIllustration: View {
                 let minute = Double(parts.minute ?? 0) + second / 60
                 let hour = Double((parts.hour ?? 0) % 12) + minute / 60
                 ZStack {
-                    Circle().strokeBorder(.secondary.opacity(0.5), lineWidth: size * 0.04)
-                    Circle().strokeBorder(.secondary.opacity(0.25), lineWidth: 1).padding(size * 0.12)
+                    Circle().strokeBorder(.secondary.opacity(0.45), lineWidth: 1)
                     ForEach(0..<12, id: \.self) { tick in
                         Capsule()
                             .fill(.secondary.opacity(tick % 3 == 0 ? 0.8 : 0.4))

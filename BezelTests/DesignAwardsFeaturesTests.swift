@@ -201,4 +201,16 @@ struct DesignAwardsFeaturesTests {
         #expect(router.activeSheet == .compare)
         #expect(AppAction.compareWatches.title == "Compare Watches…")
     }
+
+    @Test func watchWindowOnlyOffersActionsOnItsWatch() {
+        let id = UUID()
+        let router = AppRouter(pinnedTo: id)
+        #expect(router.selectedWatchID == id)
+        #expect(router.canPerform(.editWatch))
+        #expect(router.canPerform(.recordValuation))
+        #expect(router.canDeleteSelection)
+        #expect(!router.canPerform(.addWatch))
+        #expect(!router.canPerform(.importDocument))
+        #expect(!router.canPerform(.compareWatches))
+    }
 }

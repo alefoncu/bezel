@@ -62,21 +62,19 @@ struct WatchServiceTab: View {
     // MARK: Reminders
 
     private var remindersSection: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            HStack {
-                Text("Reminders").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Button("Add Reminder…", systemImage: "bell.badge") { sheet = .newReminder }
+        VStack(alignment: .leading, spacing: 0) {
+            ChapterHeading(title: loc("Reminders")) {
+                Button("Add Reminder…") { sheet = .newReminder }.buttonStyle(.cabinetLink)
             }
+            .padding(.bottom, Spacing.xs)
             if openTasks.isEmpty {
                 Text("No reminders. Add one to be told when a service or water resistance test is due.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.ink2)
+                    .padding(.top, Spacing.s)
             } else {
-                VStack(spacing: 0) {
-                    ForEach(openTasks, id: \.id) { task in
-                        reminderRow(task)
-                        if task.id != openTasks.last?.id { Divider() }
-                    }
+                ForEach(openTasks, id: \.id) { task in
+                    reminderRow(task)
+                    Hairline()
                 }
             }
         }
@@ -84,27 +82,45 @@ struct WatchServiceTab: View {
 
     private func reminderRow(_ task: ServiceTask) -> some View {
         let overdue = (task.dueDate ?? .distantFuture) < .now
-        return HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
+        return HStack(spacing: Spacing.m) {
             Image(systemName: overdue ? "exclamationmark.triangle.fill" : "bell")
-                .foregroundStyle(overdue ? Color.orange : .secondary)
+                .foregroundStyle(overdue ? Theme.overdue : Theme.ink2)
                 .frame(width: 22)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(task.title)
                 Text(reminderDetail(task, overdue: overdue))
-                    .font(.caption).foregroundStyle(overdue ? .orange : .secondary)
+                    .font(.caption).foregroundStyle(overdue ? Theme.overdue : Theme.ink2)
             }
+            .accessibilityElement(children: .combine)
             Spacer()
-            Button("Mark Done") { complete(task) }
-                .buttonStyle(.borderless)
+            Button("Log Service") { sheet = .newRecord }
+                .buttonStyle(.cabinet)
+            moreMenu { reminderActions(task) }
         }
         .padding(.vertical, Spacing.s)
         .contentShape(.rect)
-        .contextMenu {
-            Button("Mark Done", systemImage: "checkmark.circle") { complete(task) }
-            Button("Edit…", systemImage: "pencil") { sheet = .editReminder(task) }
-            Button("Delete…", systemImage: "trash", role: .destructive) { taskToDelete = task }
+        .contextMenu { reminderActions(task) }
+    }
+
+    @ViewBuilder
+    private func reminderActions(_ task: ServiceTask) -> some View {
+        Button("Mark Done", systemImage: "checkmark.circle") { complete(task) }
+        Button("Edit…", systemImage: "pencil") { sheet = .editReminder(task) }
+        Button("Delete…", systemImage: "trash", role: .destructive) { taskToDelete = task }
+    }
+
+    private func moreMenu<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        Menu {
+            content()
+        } label: {
+            Image(systemName: "ellipsis").frame(width: 20, height: 20).contentShape(.rect)
         }
-        .accessibilityElement(children: .combine)
+        .menuStyle(.button)
+        .buttonStyle(.borderless)
+        .menuIndicator(.hidden)
+        .fixedSize()
+        .accessibilityLabel("More Actions")
     }
 
     private func reminderDetail(_ task: ServiceTask, overdue: Bool) -> String {
@@ -121,69 +137,70 @@ struct WatchServiceTab: View {
     // MARK: History
 
     private var historySection: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            HStack {
-                Text("Service History").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Button("Add Service Record…", systemImage: "plus") { sheet = .newRecord }
+        VStack(alignment: .leading, spacing: 0) {
+            ChapterHeading(title: loc("Service History")) {
+                Button("Add Service Record…") { sheet = .newRecord }.buttonStyle(.cabinetLink)
             }
+            .padding(.bottom, Spacing.xs)
             if records.isEmpty {
-                VStack(spacing: Spacing.s) {
-                    Image(systemName: "wrench.and.screwdriver").font(.title).foregroundStyle(.secondary)
-                    Text("No service history recorded.").font(.headline).accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text("No service history recorded.").fontWeight(.medium)
                     Text("Record services, polishes and checks to keep a complete history.")
-                        .foregroundStyle(.secondary)
-                    Button("Add Service Record") { sheet = .newRecord }
+                        .foregroundStyle(Theme.ink2)
                 }
-                .frame(maxWidth: .infinity, minHeight: 160)
-                .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 12))
+                .padding(.top, Spacing.s)
             } else {
-                VStack(spacing: 0) {
-                    ForEach(records, id: \.id) { record in
-                        recordRow(record)
-                        if record.id != records.last?.id { Divider() }
-                    }
+                ForEach(records, id: \.id) { record in
+                    recordRow(record)
+                    Hairline()
                 }
             }
         }
     }
 
     private func recordRow(_ record: ServiceRecord) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(record.serviceType.title).fontWeight(.medium)
-                if !record.serviceProvider.isEmpty { Text(record.serviceProvider).foregroundStyle(.secondary) }
-                Spacer()
-                if let cost = record.cost {
-                    Text(MoneyFormatter(currencyCode: record.currency).string(from: cost)).monospacedDigit().sensitive()
+        HStack(alignment: .top, spacing: Spacing.m) {
+            Text(record.date.formatted(date: .abbreviated, time: .omitted))
+                .foregroundStyle(Theme.ink2).monospacedDigit()
+                .frame(width: 96, alignment: .leading)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(record.serviceType.title).fontWeight(.medium)
+                    if !record.serviceProvider.isEmpty { Text(record.serviceProvider).foregroundStyle(Theme.ink2) }
+                    Spacer()
+                    if let cost = record.cost {
+                        Text(MoneyFormatter(currencyCode: record.currency).string(from: cost)).monospacedDigit().sensitive()
+                    }
                 }
-                Text(record.date.formatted(date: .abbreviated, time: .omitted))
-                    .foregroundStyle(.secondary).monospacedDigit()
+                if !work(of: record).isEmpty {
+                    Text(work(of: record)).font(.caption).foregroundStyle(Theme.ink2)
+                }
+                if !record.descriptionText.isEmpty { Text(record.descriptionText).font(.callout) }
+                if !record.partsReplaced.isEmpty {
+                    Text(locf("Parts: %@", record.partsReplaced.joined(separator: ", "))).font(.caption).foregroundStyle(Theme.ink2)
+                }
+                if let count = record.documents?.count, count > 0 {
+                    Label(plural(count, "%lld document attached", "%lld documents attached"), systemImage: "paperclip")
+                        .font(.caption).foregroundStyle(Theme.ink2)
+                }
+                if let warranty = record.warrantyExpiration {
+                    Text("Warranty until \(warranty.formatted(date: .abbreviated, time: .omitted))").font(.caption).foregroundStyle(Theme.ink2)
+                }
             }
-            if !work(of: record).isEmpty {
-                Text(work(of: record)).font(.caption).foregroundStyle(.secondary)
-            }
-            if !record.descriptionText.isEmpty { Text(record.descriptionText).font(.callout) }
-            if !record.partsReplaced.isEmpty {
-                Text("Parts: " + record.partsReplaced.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
-            }
-            if let count = record.documents?.count, count > 0 {
-                Label(plural(count, "%lld document attached", "%lld documents attached"), systemImage: "paperclip")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if let warranty = record.warrantyExpiration {
-                Text("Warranty until \(warranty.formatted(date: .abbreviated, time: .omitted))").font(.caption).foregroundStyle(.secondary)
-            }
+            moreMenu { recordActions(record) }
         }
         .padding(.vertical, Spacing.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(.rect)
         .onTapGesture(count: 2) { sheet = .editRecord(record) }
         .accessibilityAction(named: loc("Edit")) { sheet = .editRecord(record) }
-        .contextMenu {
-            Button("Edit…", systemImage: "pencil") { sheet = .editRecord(record) }
-            Button("Delete…", systemImage: "trash", role: .destructive) { recordToDelete = record }
-        }
+        .contextMenu { recordActions(record) }
+    }
+
+    @ViewBuilder
+    private func recordActions(_ record: ServiceRecord) -> some View {
+        Button("Edit…", systemImage: "pencil") { sheet = .editRecord(record) }
+        Button("Delete…", systemImage: "trash", role: .destructive) { recordToDelete = record }
     }
 
     private func work(of record: ServiceRecord) -> String {

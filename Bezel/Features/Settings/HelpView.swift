@@ -5,8 +5,10 @@ struct HelpView: View {
     private let shortcuts: [(keys: String, action: String)] = [
         ("⌘N", loc("Add a watch")),
         ("⌘F / ⌘K", loc("Search the collection")),
+        ("↑ ↓ " + loc("Return"), loc("Move through search results and open one")),
         ("⌥⌘I", loc("Show or hide document details")),
-        ("⌘1 / ⌘2", loc("Gallery view / list view in Watches")),
+        ("⌘1 – ⌘7", loc("Go to a section")),
+        ("⌥⌘1 / ⌥⌘2", loc("Gallery view / list view in Watches")),
         ("⌘[", loc("Back")),
         ("⇧⌘O", loc("Open the selected watch in its own window")),
         ("⇧⌘I", loc("Import a document")),
@@ -17,8 +19,8 @@ struct HelpView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.xl) {
-                Text("Bezel Help").font(.largeTitle.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
+                ScreenHeader(title: loc("Bezel Help"))
 
                 block(loc("Your collection, in one place"), loc("Each watch shows its value, its health and its history. Open it to see everything."))
                 block(loc("Values are estimates"), loc("Yours, or the median asking price on Dials. They are not sale prices."))
@@ -26,30 +28,32 @@ struct HelpView: View {
                 block(loc("Wear"), loc("Use Wear Today to mark the watch you're wearing. Whole days are enough."))
                 block(loc("Your data and privacy"), loc("Your data stays on this Mac. For prices and photos, only the reference or your catalog search is sent to Dials."))
 
-                VStack(alignment: .leading, spacing: Spacing.s) {
-                    Text("Keyboard Shortcuts").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                    Grid(alignment: .leading, horizontalSpacing: Spacing.xl, verticalSpacing: Spacing.s) {
-                        ForEach(shortcuts, id: \.keys) { item in
-                            GridRow {
-                                Text(item.keys).font(.body.monospaced()).foregroundStyle(.secondary)
-                                Text(item.action)
-                            }
-                            .accessibilityElement(children: .combine)
+                VStack(alignment: .leading, spacing: 0) {
+                    ChapterHeading(loc("Keyboard Shortcuts")).padding(.bottom, Spacing.s)
+                    ForEach(shortcuts, id: \.keys) { item in
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(item.action)
+                            Spacer(minLength: Spacing.l)
+                            Text(item.keys).font(.system(size: 12).monospaced()).foregroundStyle(Theme.ink2)
                         }
+                        .padding(.vertical, 6)
+                        .accessibilityElement(children: .combine)
+                        Hairline()
                     }
                 }
             }
-            .padding(Spacing.xxl)
+            .padding(Theme.margin)
             .frame(maxWidth: 680, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .cabinetBackground()
         .frame(minWidth: 520, minHeight: 420)
     }
 
     private func block(_ title: String, _ text: String) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-            Text(text).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            ChapterHeading(title)
+            Text(text).foregroundStyle(Theme.ink2).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

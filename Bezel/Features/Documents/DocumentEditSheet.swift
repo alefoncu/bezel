@@ -45,7 +45,7 @@ struct DocumentEditSheet: View {
                     LabeledContent("Original name", value: document.originalFileName ?? "—")
                     switch DocumentService.availability(of: document, storage: services.documents) {
                     case .available: Label("Stored on this Mac", systemImage: "checkmark.circle").foregroundStyle(.secondary)
-                    case .missing: Label("The stored file is missing", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    case .missing: Label("The stored file is missing", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.overdue)
                     case .noFile: Label("No file attached", systemImage: "questionmark.circle").foregroundStyle(.secondary)
                     }
                     Button("Replace File…") { isReplacing = true }

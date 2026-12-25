@@ -97,9 +97,9 @@ enum SampleData {
             watch.movementName = spec.movementName
             watch.movementType = spec.movementType
             watch.caseDiameter = spec.diameter
-            watch.caseMaterial = spec.material
-            watch.dialDescription = spec.dial
-            watch.braceletOrStrap = spec.bracelet
+            watch.caseMaterial = loc(spec.material)
+            watch.dialDescription = loc(spec.dial)
+            watch.braceletOrStrap = loc(spec.bracelet)
             watch.waterResistance = spec.waterResistance
             watch.powerReserve = spec.powerReserve
             watch.boxStatus = spec.box
@@ -111,8 +111,8 @@ enum SampleData {
             let purchaseRecord = PurchaseRecord()
             context.insert(purchaseRecord)
             purchaseRecord.watch = watch
-            purchaseRecord.purchasedFrom = "Sample Retailer"
-            purchaseRecord.purchaseLocation = "Sample City"
+            purchaseRecord.purchasedFrom = loc("Sample Retailer")
+            purchaseRecord.purchaseLocation = loc("Sample City")
             purchaseRecord.conditionAtPurchase = .excellent
 
             addPriceHistory(for: watch, spec: spec, context: context, rng: &rng, monthsAgo: monthsAgo)
@@ -121,18 +121,18 @@ enum SampleData {
         }
 
         if let datejust = watches.first(where: { $0.reference == "126334" }) {
-            addService(.fullService, to: datejust, monthsAgo: 18, provider: "Sample Service Centre", cost: 850, context: context, monthsAgoFn: monthsAgo)
+            addService(.fullService, to: datejust, monthsAgo: 18, provider: loc("Sample Service Centre"), cost: 850, context: context, monthsAgoFn: monthsAgo)
             addTask(.waterResistanceTest, loc("Water resistance test"), due: monthsAgo(-2), to: datejust, context: context)
         }
         if let speedmaster = watches.first(where: { $0.reference.hasPrefix("310.30") }) {
-            addService(.inspection, to: speedmaster, monthsAgo: 14, provider: "Sample Watchmaker", cost: 120, context: context, monthsAgoFn: monthsAgo)
+            addService(.inspection, to: speedmaster, monthsAgo: 14, provider: loc("Sample Watchmaker"), cost: 120, context: context, monthsAgoFn: monthsAgo)
             addTask(.fullService, loc("Full service"), due: monthsAgo(-1), to: speedmaster, context: context)
         }
         if let hublot = watches.first(where: { $0.brand == "Hublot" }) {
-            addService(.regulation, to: hublot, monthsAgo: 26, provider: "Sample Watchmaker", cost: 180, context: context, monthsAgoFn: monthsAgo)
+            addService(.regulation, to: hublot, monthsAgo: 26, provider: loc("Sample Watchmaker"), cost: 180, context: context, monthsAgoFn: monthsAgo)
         }
         if let submariner = watches.first(where: { $0.reference == "126610LV" }) {
-            let note = WatchNote(body: "Sample note: bought as a gift to myself.", createdAt: monthsAgo(29))
+            let note = WatchNote(body: loc("Sample note: bought as a gift to myself."), createdAt: monthsAgo(29))
             context.insert(note)
             note.watch = submariner
         }
@@ -301,21 +301,21 @@ enum SampleData {
         }
 
         if let submariner = watches.first(where: { $0.reference == "126610LV" }) {
-            try DocumentService.importFiles([try make("Purchase Invoice.pdf", title: "Purchase Invoice", lines: ["Sample document", submariner.displayName, "Not a real invoice."])],
+            try DocumentService.importFiles([try make(loc("Purchase Invoice") + ".pdf", title: loc("Purchase Invoice"), lines: ["Sample document", submariner.displayName, "Not a real invoice."])],
                                             for: submariner, type: .purchaseInvoice, date: submariner.purchaseDate ?? .now,
                                             notes: "Sample data", storage: storage, context: context)
-            try DocumentService.importFiles([try make("Warranty Card.pdf", title: "Warranty Card", lines: ["Sample document", submariner.displayName, "Not a real warranty."])],
+            try DocumentService.importFiles([try make(loc("Warranty Card") + ".pdf", title: loc("Warranty Card"), lines: ["Sample document", submariner.displayName, "Not a real warranty."])],
                                             for: submariner, type: .warrantyCard, date: submariner.purchaseDate ?? .now,
                                             notes: "Sample data", storage: storage, context: context)
         }
         if let datejust = watches.first(where: { $0.reference == "126334" }),
            let record = datejust.allServiceRecords.first {
-            try DocumentService.importFiles([try make("Service Invoice.pdf", title: "Service Invoice", lines: ["Sample document", datejust.displayName, "Not a real invoice."])],
+            try DocumentService.importFiles([try make(loc("Service Invoice") + ".pdf", title: loc("Service Invoice"), lines: ["Sample document", datejust.displayName, "Not a real invoice."])],
                                             for: datejust, type: .serviceInvoice, date: record.date,
                                             notes: "Sample data", serviceRecord: record, storage: storage, context: context)
         }
         if let speedmaster = watches.first(where: { $0.reference.hasPrefix("310.30") }) {
-            try DocumentService.importFiles([try make("Insurance Valuation.pdf", title: "Insurance Valuation", lines: ["Sample document", speedmaster.displayName, "Not a real valuation."])],
+            try DocumentService.importFiles([try make(loc("Insurance Valuation") + ".pdf", title: loc("Insurance Valuation"), lines: ["Sample document", speedmaster.displayName, "Not a real valuation."])],
                                             for: speedmaster, type: .insuranceValuation, date: monthsAgo(6),
                                             notes: "Sample data", storage: storage, context: context)
         }

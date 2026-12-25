@@ -82,6 +82,8 @@ struct AppAppearanceModifier: ViewModifier {
     @AppStorage(SettingsKey.appearance) private var appearance: AppearancePreference = .system
 
     func body(content: Content) -> some View {
+        // No app-wide foregroundStyle: bordered buttons and form rules take their fills from the
+        // hierarchical levels, and overriding them turned every system button dark grey.
         content.preferredColorScheme(appearance.colorScheme)
     }
 }

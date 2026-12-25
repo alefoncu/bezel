@@ -19,6 +19,9 @@ struct DocumentBrowser: View {
     @Binding var isImporting: Bool
     /// Fixed height for use inside a scrolling page; `nil` fills the available space.
     var embeddedHeight: CGFloat?
+    /// Set when a type filter is active: names what is being filtered and offers to remove it.
+    var filteredType: DocumentType?
+    var clearFilter: () -> Void = {}
 
     @Environment(\.modelContext) private var context
     @Environment(\.services) private var services
@@ -28,6 +31,8 @@ struct DocumentBrowser: View {
     @State private var batch: ImportBatch?
     @State private var pendingDeletion: Set<UUID> = []
     @State private var errorMessage: String?
+    /// In a small window the columns shrink and Size gives way, so nothing needs sideways scrolling.
+    @State private var isNarrow = false
 
     private var rows: [DocumentRow] {
         documents.map { DocumentRow($0, storage: services.documents) }.sorted(using: sortOrder)
@@ -42,6 +47,7 @@ struct DocumentBrowser: View {
                 table(rows)
             }
         }
+        .onGeometryChange(for: Bool.self) { $0.size.width < 700 } action: { isNarrow = $0 }
         .quickLookPreview($previewURL)
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.pdf, .image], allowsMultipleSelection: true) { result in
             switch result {
@@ -79,40 +85,49 @@ struct DocumentBrowser: View {
             TableColumn("Name", value: \DocumentRow.name) { row in
                 HStack(spacing: Spacing.s) {
                     DocumentThumbnail(url: url(for: row), size: 28, fallbackSymbol: row.document.type.systemImage)
+                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Theme.hairline))
                     VStack(alignment: .leading, spacing: 1) {
                         Text(row.name).lineLimit(1)
                         if row.availability == .missing {
                             Label("File missing", systemImage: "exclamationmark.triangle.fill")
-                                .font(.caption).foregroundStyle(.orange)
+                                .font(.caption).foregroundStyle(Theme.overdue)
                         } else if let original = row.document.originalFileName, original != row.name {
                             Text(original).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         }
                     }
                 }
             }
-            .width(min: 140, ideal: 220)
+            .width(min: 140, ideal: isNarrow ? 200 : 220)
 
             TableColumn("Type", value: \DocumentRow.typeTitle) { row in
-                Label(row.typeTitle, systemImage: row.document.type.systemImage).labelStyle(.titleAndIcon).lineLimit(1)
+                if isNarrow {
+                    Image(systemName: row.document.type.systemImage).accessibilityLabel(row.typeTitle).help(row.typeTitle)
+                } else {
+                    Label(row.typeTitle, systemImage: row.document.type.systemImage).labelStyle(.titleAndIcon).lineLimit(1)
+                }
             }
-            .width(min: 110, ideal: 130)
+            .width(min: 40, ideal: isNarrow ? 44 : 130)
 
             TableColumn("Watch", value: \DocumentRow.watchName) { row in
                 Text(row.watchName).lineLimit(1)
             }
-            .width(min: 110, ideal: 150)
+            .width(min: 90, ideal: isNarrow ? 160 : 150)
             .defaultVisibility(watch == nil ? .automatic : .hidden)
 
             TableColumn("Date", value: \DocumentRow.date) { row in
                 Text(row.date.formatted(date: .abbreviated, time: .omitted)).monospacedDigit()
             }
-            .width(min: 90, ideal: 110)
+            .width(min: 80, ideal: isNarrow ? 90 : 110)
 
-            TableColumn("Size", value: \DocumentRow.size) { row in
-                Text(row.size > 0 ? ByteCountFormatStyle().format(row.size) : "—").monospacedDigit().foregroundStyle(.secondary)
+            if watch == nil && !isNarrow {
+                TableColumn("Size", value: \DocumentRow.size) { row in
+                    Text(row.size > 0 ? ByteCountFormatStyle().format(row.size) : "—").monospacedDigit().foregroundStyle(.secondary)
+                }
+                .width(min: 60, ideal: 80)
             }
-            .width(min: 60, ideal: 80)
         }
+        // AppKit keeps the widths a table was built with, so build a new one when the size class flips.
+        .id(isNarrow)
         .contextMenu(forSelectionType: UUID.self) { ids in
             contextMenu(for: ids)
         } primaryAction: { ids in
@@ -123,6 +138,8 @@ struct DocumentBrowser: View {
             quickLook(selection)
             return .handled
         }
+        .alternatingRowBackgrounds(.disabled)
+        .scrollContentBackground(.hidden)
         .overlay {
             if rows.isEmpty { emptyState }
         }
@@ -130,6 +147,18 @@ struct DocumentBrowser: View {
 
     @ViewBuilder
     private var emptyState: some View {
+        if let filteredType {
+            ContentUnavailableView {
+                Label(locf("No documents of type “%@”", filteredType.title), systemImage: filteredType.systemImage)
+            } actions: {
+                Button("Show All Types", action: clearFilter).buttonStyle(.cabinet)
+            }
+        } else {
+            noDocuments
+        }
+    }
+
+    private var noDocuments: some View {
         ContentUnavailableView {
             Label("No Documents", systemImage: "doc.text")
         } description: {
@@ -191,7 +220,7 @@ struct DocumentBrowser: View {
     private func reveal(_ selected: [WatchDocument]) {
         let urls = selected.compactMap(fileURL(of:))
         if urls.isEmpty {
-            errorMessage = DocumentStorageError.missing(selected.first?.name ?? "document").localizedDescription
+            errorMessage = DocumentStorageError.missing(selected.first?.name ?? loc("Document")).localizedDescription
         } else {
             NSWorkspace.shared.activateFileViewerSelecting(urls)
         }

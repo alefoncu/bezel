@@ -19,30 +19,38 @@ struct TimingView: View {
     var body: some View {
         if let watch = selected {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.l) {
-                    HStack(spacing: Spacing.l) {
-                        WatchThumbnail(watch: watch, size: 72)
-                        ScreenHeader(title: watch.model, eyebrow: watch.brand)
+                VStack(alignment: .leading, spacing: Spacing.xl) {
+                    VStack(alignment: .leading, spacing: Spacing.m) {
+                        Button("Care", systemImage: "chevron.left") { router.section = .maintenance }
+                            .buttonStyle(.cabinetLink)
+                            .keyboardShortcut("[", modifiers: .command)
+                            .help("Back to Care")
+                        HStack(spacing: Spacing.l) {
+                            WatchThumbnail(watch: watch, size: 72)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Eyebrow(watch.brand)
+                                ScreenHeader(title: watch.model) {
+                                    Picker("Watch", selection: Binding(get: { watch.id.uuidString }, set: { storedID = $0 })) {
+                                        ForEach(watches, id: \.id) { Text($0.displayName).tag($0.id.uuidString) }
+                                    }
+                                    .pickerStyle(.menu)
+                                    .labelsHidden()
+                                    .fixedSize()
+                                    .help("Choose a watch")
+                                }
+                            }
+                        }
                     }
                     WatchTimingPanel(watch: watch)
+                        .id(watch.id)
                 }
-                .padding(Spacing.xl)
-                .frame(maxWidth: 1000, alignment: .leading)
+                .padding(Theme.margin)
+                .frame(maxWidth: 1100, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
             .cabinetBackground()
-            .id(watch.id)
             .onAppear { router.timingWatchID = watch.id }
             .onChange(of: watch.id) { _, new in router.timingWatchID = new }
-            .toolbar {
-                ToolbarItem {
-                    Picker("Watch", selection: Binding(get: { watch.id.uuidString }, set: { storedID = $0 })) {
-                        ForEach(watches, id: \.id) { Text($0.displayName).tag($0.id.uuidString) }
-                    }
-                    .pickerStyle(.menu)
-                    .help("Choose a watch")
-                }
-            }
         } else {
             NoWatchesView(router: router)
         }

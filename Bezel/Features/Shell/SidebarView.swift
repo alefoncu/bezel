@@ -8,7 +8,8 @@ struct SidebarView: View {
     var body: some View {
         let owned = watches.count { $0.ownershipStatus == .owned }
         let wanted = watches.count { $0.ownershipStatus == .dream }
-        let due = MaintenanceOverview.agenda(for: watches).now.count
+        let agenda = MaintenanceOverview.agenda(for: watches)
+        let due = agenda.now.count + agenda.upcoming.count
         return List(selection: selection) {
             Section {
                 row(.overview)
@@ -39,6 +40,8 @@ struct SidebarView: View {
         Label(section.title, systemImage: section.systemImage)
             .badge(badge)
             .tag(section)
+            // Clicking the row already selected goes back to its first page (the list reports no change).
+            .simultaneousGesture(TapGesture().onEnded { router.go(to: section) })
     }
 
     /// Timing has no row of its own and lights up Care. The selection is never `nil`:

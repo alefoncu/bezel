@@ -8,11 +8,7 @@ struct MoneyFormatter: Sendable {
 
     /// "€14,650" (whole units; collectors think in whole currency units).
     func string(from value: Decimal) -> String {
-        value.formatted(
-            .currency(code: currencyCode)
-                .precision(.fractionLength(0))
-                .locale(locale)
-        )
+        grouped(value, signed: false)
     }
 
     /// "€14.7K" for chart axes.
@@ -27,12 +23,19 @@ struct MoneyFormatter: Sendable {
 
     /// "+€2,150" / "-€1,200".
     func signedString(from value: Decimal) -> String {
-        value.formatted(
-            .currency(code: currencyCode)
-                .precision(.fractionLength(0))
-                .sign(strategy: .always())
-                .locale(locale)
-        )
+        grouped(value, signed: true)
+    }
+
+    /// Thousands are always separated, four-digit sums too: in Spanish the default would write
+    /// "4900 €" next to "78.300 €", which reads as a mistake in a column of money.
+    private func grouped(_ value: Decimal, signed: Bool) -> String {
+        let style = Decimal.FormatStyle.Currency(code: currencyCode, locale: locale)
+            .precision(.fractionLength(0))
+        let text = (signed ? style.sign(strategy: .always()) : style).format(value)
+        guard let separator = locale.groupingSeparator, !separator.isEmpty else { return text }
+        // Only a bare run of exactly four digits is missing its separator.
+        return text.replacingOccurrences(of: #"(?<![\d.,\s])(\d)(\d{3})(?!\d)"#,
+                                         with: "$1\(separator)$2", options: .regularExpression)
     }
 }
 

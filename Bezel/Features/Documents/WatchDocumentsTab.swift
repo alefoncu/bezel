@@ -10,20 +10,18 @@ struct WatchDocumentsTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            HStack {
-                Text("Documents").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Button("Import Document…", systemImage: "plus") { isImporting = true }
+            ChapterHeading(title: loc("Documents")) {
+                Button("Import Document…", systemImage: "plus") { isImporting = true }.buttonStyle(.cabinet)
             }
             DocumentBrowser(
                 documents: documents,
                 watch: watch,
                 selection: $selection,
                 isImporting: $isImporting,
-                embeddedHeight: CGFloat(min(max(documents.count, 4), 10)) * 36 + 44
+                embeddedHeight: documents.isEmpty ? 200 : CGFloat(min(documents.count, 10)) * 40 + 36
             )
             Text("Select a document and press Space for Quick Look. Drag PDFs or images here to add them.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
         }
     }
 }

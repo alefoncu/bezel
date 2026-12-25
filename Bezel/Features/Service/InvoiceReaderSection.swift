@@ -19,7 +19,7 @@ struct InvoiceReaderSection: View {
                     if isWorking { ProgressView().controlSize(.small) }
                 }
                 if let message { Label(message, systemImage: "checkmark.circle").foregroundStyle(.secondary) }
-                if let errorMessage { Label(errorMessage, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
+                if let errorMessage { Label(errorMessage, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.soon) }
             } header: {
                 Text("Fill from a Document")
             } footer: {

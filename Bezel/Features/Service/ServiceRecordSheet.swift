@@ -48,9 +48,13 @@ struct ServiceRecordSheet: View {
                         ForEach(ServiceType.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                     DatePicker("Date", selection: $draft.date, in: ...Date.now, displayedComponents: .date)
-                    TextField("Service Provider", text: $draft.serviceProvider)
+                    TextField("Service Provider", text: $draft.serviceProvider, prompt: Text("Optional"))
                     LabeledContent("Cost") {
-                        TextField("Cost", value: $draft.cost, format: .number).labelsHidden()
+                        TextField("Cost", value: $draft.cost, format: .number, prompt: Text("Amount"))
+                            .labelsHidden()
+                            .textFieldStyle(.roundedBorder)
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 130)
                         Picker("Currency", selection: $draft.currency) {
                             ForEach(currencyCodes, id: \.self) { Text($0).tag($0) }
                         }
@@ -124,9 +128,9 @@ struct ServiceRecordSheet: View {
         }
 
         Section("Details") {
-            TextField("Description", text: $draft.descriptionText, axis: .vertical).lineLimit(1...4)
+            TextField("Description", text: $draft.descriptionText, prompt: Text("Optional"), axis: .vertical).lineLimit(1...4)
             TextField("Parts Replaced", text: $draft.partsText, prompt: Text("One per line"), axis: .vertical).lineLimit(1...5)
-            TextField("Notes", text: $draft.notes, axis: .vertical).lineLimit(1...5)
+            TextField("Notes", text: $draft.notes, prompt: Text("Optional"), axis: .vertical).lineLimit(1...5)
         }
 
         Section("Warranty") {

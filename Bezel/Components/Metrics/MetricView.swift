@@ -13,7 +13,7 @@ struct MetricView: View {
             Text(title).font(.caption).foregroundStyle(.secondary)
             Text(value)
                 .font(.title3.monospacedDigit())
-                .lineLimit(1)
+                .lineLimit(2)
                 .minimumScaleFactor(0.7)
                 .contentTransition(.numericText())
                 .modifier(OptionalSensitive(isOn: isSensitive))

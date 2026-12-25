@@ -1,54 +1,62 @@
 import SwiftData
 import SwiftUI
 
-/// Up to five watches side by side.
+/// Up to five watches side by side. Rows where they differ stand out; the columns keep the
+/// collection's order.
 struct CompareWatchesSheet: View {
     static let limit = 5
 
     @Query(sort: [SortDescriptor(\Watch.brand), SortDescriptor(\Watch.model)]) private var watches: [Watch]
     @Environment(\.dismiss) private var dismiss
-    @State private var selection: [UUID]
-    @AppStorage(SettingsKey.preferredCurrency) private var currency = CurrencyPreference.defaultCode
+    @State private var selection: Set<UUID>
+    @State private var onlyDifferences = false
 
     init(preselected: Set<UUID> = []) {
-        _selection = State(initialValue: Array(preselected.prefix(Self.limit)))
+        // A set has no order: take a repeatable five, and the grid orders them as the collection does.
+        _selection = State(initialValue: Set(preselected.sorted { $0.uuidString < $1.uuidString }.prefix(Self.limit)))
     }
 
     private var owned: [Watch] { watches.filter { $0.ownershipStatus == .owned } }
-    private var chosen: [Watch] { selection.compactMap { id in watches.first { $0.id == id } } }
+    private var chosen: [Watch] { watches.filter { selection.contains($0.id) } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
-            HStack {
-                Text("Compare Watches").font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            HStack(spacing: Spacing.m) {
+                Text("Compare Watches").font(.display(22)).accessibilityAddTraits(.isHeader)
                 Spacer()
+                Toggle("Only differences", isOn: $onlyDifferences)
+                    .toggleStyle(.checkbox)
+                    .disabled(chosen.count < 2)
                 Menu("Choose Watches", systemImage: "checklist") {
                     ForEach(owned, id: \.id) { watch in
                         Toggle(watch.displayName, isOn: binding(for: watch))
                             .disabled(!selection.contains(watch.id) && selection.count >= Self.limit)
                     }
                 }
+                .fixedSize()
                 Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }
             if chosen.count < 2 {
                 ContentUnavailableView("Choose Watches to Compare", systemImage: "rectangle.split.3x1",
                                        description: Text("Pick between two and five watches from the menu above."))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView([.horizontal, .vertical]) { grid }
             }
             Text("Up to five watches. Values are in each watch's own currency.")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
         }
-        .padding(Spacing.xl)
-        .frame(minWidth: 780, minHeight: 560)
+        .padding(Theme.margin)
+        .frame(minWidth: 780, idealWidth: 860, minHeight: 600, idealHeight: 700)
+        .background(Theme.canvas)
     }
 
     private func binding(for watch: Watch) -> Binding<Bool> {
         Binding(
             get: { selection.contains(watch.id) },
             set: { on in
-                if on { if selection.count < Self.limit { selection.append(watch.id) } }
-                else { selection.removeAll { $0 == watch.id } }
+                if on { if selection.count < Self.limit { selection.insert(watch.id) } }
+                else { selection.remove(watch.id) }
             }
         )
     }
@@ -65,36 +73,40 @@ struct CompareWatchesSheet: View {
             (loc("Power Reserve"), { $0.powerReserve.map { "\($0) h" } ?? "—" }, false),
             (loc("Purchase Price"), { watch in watch.purchasePrice.map { MoneyFormatter(currencyCode: watch.purchaseCurrency).string(from: $0) } ?? "—" }, true),
             (loc("Estimated Value"), { watch in watch.currentEstimatedValue.map { MoneyFormatter(currencyCode: watch.valuationCurrency).string(from: $0) } ?? "—" }, true),
-            (loc("Gain/Loss"), { $0.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) } ?? "—" }, true),
+            (loc("Gain/Loss"), { $0.gainFraction.map { PercentageFormatter.signedString(fromFraction: $0) } ?? "—" }, false),
             (loc("Latest Rate"), { $0.latestTimingRate.map { TimingRateFormatter.string(secondsPerDay: $0) } ?? "—" }, false),
             (loc("Days Worn"), { "\(Set($0.allWearLogs.map { Calendar.current.startOfDay(for: $0.date) }).count)" }, false),
         ]
     }
 
     private var grid: some View {
-        Grid(alignment: .leading, horizontalSpacing: Spacing.xl, verticalSpacing: Spacing.m) {
+        let chosen = chosen
+        let compared = rows.map { row in (row: row, differs: Set(chosen.map(row.value)).count > 1) }
+        let visible = compared.filter { !onlyDifferences || $0.differs }
+        return Grid(alignment: .leading, horizontalSpacing: Spacing.xl, verticalSpacing: Spacing.m) {
             GridRow {
                 Color.clear.frame(width: 120, height: 1)
                 ForEach(chosen, id: \.id) { watch in
                     VStack(alignment: .leading, spacing: Spacing.xs) {
-                        WatchImageView(watch: watch, maxPixelSize: 360)
-                            .frame(width: 140, height: 140)
-                            .clipShape(.rect(cornerRadius: 12))
+                        WatchImageView(watch: watch, maxPixelSize: 400)
+                            .frame(width: 140, height: 175)
+                            .clipShape(.rect(cornerRadius: Theme.plateRadius))
                         Eyebrow(watch.brand)
-                        Text(watch.model).font(.headline).lineLimit(2, reservesSpace: true)
+                        Text(watch.model).font(.display(15)).lineLimit(2, reservesSpace: true)
                     }
                     .frame(width: 140, alignment: .leading)
                 }
             }
-            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                Divider().gridCellUnsizedAxes(.horizontal)
+            ForEach(Array(visible.enumerated()), id: \.offset) { _, item in
+                Hairline().gridCellUnsizedAxes(.horizontal)
                 GridRow {
-                    Text(row.label).font(.callout).foregroundStyle(.secondary)
+                    Text(item.row.label).font(.system(size: 12)).foregroundStyle(Theme.ink2)
                     ForEach(chosen, id: \.id) { watch in
-                        Group {
-                            if row.sensitive { Text(row.value(watch)).sensitive() } else { Text(row.value(watch)) }
+                        SwiftUI.Group {
+                            if item.row.sensitive { Text(item.row.value(watch)).sensitive() } else { Text(item.row.value(watch)) }
                         }
-                        .font(.body.monospacedDigit())
+                        .font(.system(size: 13, weight: item.differs ? .semibold : .regular).monospacedDigit())
+                        .foregroundStyle(item.differs ? Theme.ink : Theme.ink3)
                         .frame(width: 140, alignment: .leading)
                     }
                 }

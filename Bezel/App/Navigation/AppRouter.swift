@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 enum WindowID {
+    static let main = "main"
     static let watchDetail = "watch-detail"
     static let help = "help"
 }
@@ -66,10 +67,18 @@ enum DataRequest: Equatable {
 @Observable
 final class AppRouter {
     var section: AppSection {
-        didSet { if section != oldValue { openWatchID = nil } }
+        didSet {
+            guard section != oldValue else { return }
+            openWatchID = nil
+            searchText = ""
+            // A selection left behind would let menus act on a watch that is no longer on screen.
+            selectedWatchIDs = []
+        }
     }
     /// The watch whose page is showing in the content area, over the current section.
     var openWatchID: UUID?
+    /// Set in a single-watch window: there is no collection there, only actions on this watch.
+    private(set) var pinnedWatchID: UUID?
     var selectedWatchIDs: Set<UUID> = []
     var isInspectorPresented = false
     var columnVisibility: NavigationSplitViewVisibility = .automatic
@@ -108,6 +117,13 @@ final class AppRouter {
         self.viewMode = stored.flatMap(CollectionViewMode.init(rawValue:)) ?? .gallery
     }
 
+    /// The router of a single-watch window.
+    convenience init(pinnedTo watchID: UUID) {
+        self.init(section: .myWatches)
+        pinnedWatchID = watchID
+        open(watchID)
+    }
+
     /// The selected watch when exactly one is selected.
     var selectedWatchID: UUID? {
         selectedWatchIDs.count == 1 ? selectedWatchIDs.first : nil
@@ -119,6 +135,13 @@ final class AppRouter {
     func open(_ id: UUID) {
         selectedWatchIDs = [id]
         openWatchID = id
+    }
+
+    /// The sidebar and View menu: always lands on the section's first page.
+    func go(to section: AppSection) {
+        searchText = ""
+        openWatchID = nil
+        self.section = section
     }
 
     // MARK: - Actions
@@ -144,17 +167,30 @@ final class AppRouter {
     }
 
     func canPerform(_ action: AppAction) -> Bool {
-        switch action {
+        if pinnedWatchID != nil {
+            // These need the collection window.
+            switch action {
+            case .addWatch, .addDreamWatch, .importDocument, .exportCollection, .compareWatches, .showGalleryView, .showListView:
+                return false
+            default: break
+            }
+        }
+        return switch action {
         case .importDocument, .addDreamWatch, .exportCollection: true
-        case .logWear, .logWearOnDate: watchExists(timingTargetWatchID) && section != .dreamCollection
-        case .startTimingSession: watchExists(timingTargetWatchID)
-        case .addServiceRecord, .addReminder: watchExists(selectedWatchID) && (openWatchID != nil || [.myWatches, .overview, .maintenance].contains(section))
+        case .logWear, .logWearOnDate: watchExists(timingTargetWatchID) && section != .dreamCollection && !isWanted(timingTargetWatchID)
+        case .startTimingSession: watchExists(timingTargetWatchID) && !isWanted(timingTargetWatchID)
+        case .addServiceRecord, .addReminder: watchExists(selectedWatchID) && !isWanted(selectedWatchID) && (openWatchID != nil || [.myWatches, .overview, .maintenance].contains(section))
         case .addMeasurement, .endTimingSession: activeSession(for: timingTargetWatchID) != nil
         case .addWatch: true
         case .editWatch, .archiveWatch, .recordValuation: watchExists(selectedWatchID) && (openWatchID != nil || section == .myWatches || section == .overview)
         case .showGalleryView, .showListView: section == .myWatches
         case .compareWatches: true
         }
+    }
+
+    private func isWanted(_ id: UUID?) -> Bool {
+        guard let id else { return false }
+        return watches(with: [id]).first?.ownershipStatus == .dream
     }
 
     func perform(_ action: AppAction) {

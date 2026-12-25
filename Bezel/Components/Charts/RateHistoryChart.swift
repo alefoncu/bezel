@@ -32,21 +32,24 @@ struct RateHistoryChart: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: height)
         } else {
-            chart
-                .chartReveal()
-                .frame(height: height)
-                .accessibilityLabel("Rate history chart")
-                .accessibilityValue(summary)
-                .accessibilityChartDescriptor(RateChartDescriptor(points: points))
-                .overlay(alignment: .topLeading) {
+            VStack(spacing: Spacing.s) {
+                chart
+                    .chartReveal()
+                    .frame(height: height)
+                    .accessibilityLabel("Rate history chart")
+                    .accessibilityValue(summary)
+                    .accessibilityChartDescriptor(RateChartDescriptor(points: points))
+                HStack {
+                    Text("Seconds per day").font(.system(size: 11.5)).foregroundStyle(Theme.ink2)
+                    Spacer(minLength: 0)
                     if allowsExpand {
                         Button("Expand Chart", systemImage: "arrow.up.left.and.arrow.down.right") { isExpanded = true }
                             .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                            .controlSize(.small)
+                            .buttonStyle(.cabinetLink)
                             .help("Expand Chart")
                     }
                 }
+            }
                 .sheet(isPresented: $isExpanded) {
                     ChartFocusSheet(title: "Rate history") { RateHistoryChart(points: points, height: 480) }
                 }
@@ -104,12 +107,11 @@ struct RateHistoryChart: View {
                 }
             }
         }
-        .chartYAxisLabel("s/day", position: .trailing, alignment: .top)
     }
 
     private var summary: String {
         guard let latest = points.last else { return "" }
-        return "\(points.count) sessions. Latest rate \(TimingRateFormatter.string(secondsPerDay: latest.rate))."
+        return "\(plural(points.count, "%lld session", "%lld sessions")). \(locf("Latest rate %@.", TimingRateFormatter.string(secondsPerDay: latest.rate)))"
     }
 }
 

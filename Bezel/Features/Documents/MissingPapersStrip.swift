@@ -17,30 +17,27 @@ struct MissingPapersStrip: View {
         let type: DocumentType?
     }
 
+    private let rowHeight: CGFloat = 44
+
     var body: some View {
         let gaps = DocumentGaps.gaps(in: watches)
         if !gaps.isEmpty {
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Label(plural(gaps.count, "Papers missing for %lld watch", "Papers missing for %lld watches"),
-                      systemImage: "exclamationmark.circle")
-                    .font(.system(size: 13.5, weight: .semibold)).accessibilityAddTraits(.isHeader)
-                ForEach(showsAll ? gaps : Array(gaps.prefix(3))) { gap in
-                    HStack {
-                        Text(gap.watch.displayName).fontWeight(.medium)
-                        Text(gap.missing.map(\.title).joined(separator: ", ")).foregroundStyle(.secondary).lineLimit(1)
-                        Spacer(minLength: Spacing.m)
-                        Button("Add…") { target = gap; isImporting = true }
-                            .accessibilityLabel("\(loc("Add")) \(gap.watch.displayName)")
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                ChapterHeading(title: plural(gaps.count, "Papers missing for %lld watch", "Papers missing for %lld watches")) {
+                    if gaps.count > 2 {
+                        Button(showsAll ? loc("Show Fewer") : loc("Show All")) { showsAll.toggle() }
+                            .buttonStyle(.cabinetLink)
                     }
                 }
-                if gaps.count > 3 {
-                    Button(showsAll ? loc("Show Fewer") : loc("Show All")) { showsAll.toggle() }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(Theme.accent)
+                // Never taller than a few rows, however many watches there are: the archive stays in view.
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(gaps) { gap in row(gap) }
+                    }
                 }
+                .frame(height: min(CGFloat(gaps.count), showsAll ? 5 : 2) * rowHeight)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .cabinetCard(padding: Spacing.l)
+            .padding(.bottom, Spacing.m)
             .fileImporter(isPresented: $isImporting, allowedContentTypes: [.pdf, .image], allowsMultipleSelection: true) { result in
                 switch result {
                 case .success(let urls):
@@ -57,6 +54,23 @@ struct MissingPapersStrip: View {
             } message: {
                 Text(errorMessage ?? "")
             }
+        }
+    }
+
+    private func row(_ gap: DocumentGaps.Gap) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: Spacing.m) {
+                WatchThumbnail(watch: gap.watch, size: 32)
+                Text(gap.watch.displayName).font(.display(14)).lineLimit(1)
+                Text(gap.missing.map(\.title).joined(separator: ", ")).font(.system(size: 12)).foregroundStyle(Theme.ink2).lineLimit(1)
+                Spacer(minLength: Spacing.m)
+                Button("Add…") { target = gap; isImporting = true }
+                    .buttonStyle(.cabinet)
+                    .controlSize(.small)
+                    .accessibilityLabel("\(loc("Add")) \(gap.watch.displayName)")
+            }
+            .frame(height: rowHeight - 1)
+            Hairline()
         }
     }
 }

@@ -12,7 +12,7 @@ struct DocumentThumbnail: View {
     var body: some View {
         RoundedRectangle(cornerRadius: size > 60 ? 8 : 4, style: .continuous)
             .fill(.quaternary)
-            .overlay {
+            .overlay(alignment: .top) {
                 if let image {
                     Image(decorative: image, scale: 2).resizable().scaledToFill()
                 } else {

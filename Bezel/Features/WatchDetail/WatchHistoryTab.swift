@@ -28,7 +28,7 @@ struct WatchHistoryTab: View {
                 LazyVStack(spacing: 0) {
                     ForEach(events) { event in
                         EventRow(event: event)
-                        Divider()
+                        Hairline()
                     }
                 }
             }

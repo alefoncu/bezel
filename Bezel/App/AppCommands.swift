@@ -5,6 +5,12 @@ struct AppCommands: Commands {
     @FocusedValue(\.appRouter) private var router: AppRouter?
     @Environment(\.openWindow) private var openWindow
 
+    /// Every screen, in sidebar order: ⌘1 to ⌘6, then Timing.
+    private static let places: [AppSection] = [.overview, .myWatches, .maintenance, .dreamCollection, .insights, .documents, .timing]
+
+    /// The router of a collection window; a single-watch window has no sections, search or files.
+    private var library: AppRouter? { router?.pinnedWatchID == nil ? router : nil }
+
     var body: some Commands {
         SidebarCommands()
         InspectorCommands()
@@ -19,19 +25,19 @@ struct AppCommands: Commands {
             ActionButton(.importDocument, router: router, shortcut: KeyboardShortcut("i", modifiers: [.command, .shift]))
             Divider()
             Menu("Export") {
-                Button("Collection Summary (CSV)…") { router?.dataRequest = .exportSummary }
-                Button("Insurance Inventory (CSV)…") { router?.dataRequest = .exportInsurance }
-                Button("Insurance Report (PDF)…") { router?.dataRequest = .exportPDF }
+                Button("Collection Summary (CSV)…") { library?.dataRequest = .exportSummary }
+                Button("Insurance Inventory (CSV)…") { library?.dataRequest = .exportInsurance }
+                Button("Insurance Report (PDF)…") { library?.dataRequest = .exportPDF }
             }
-            .disabled(router == nil)
+            .disabled(library == nil)
             Menu("Import") {
-                Button("From a Spreadsheet (CSV)…") { router?.dataRequest = .importCSV }
-                Button("From Chrono24…") { router?.isImportingChrono24 = true }
+                Button("From a Spreadsheet (CSV)…") { library?.dataRequest = .importCSV }
+                Button("From Chrono24…") { library?.isImportingChrono24 = true }
             }
-            .disabled(router == nil)
+            .disabled(library == nil)
             ActionButton(.exportCollection, router: router)
-            Button("Restore a Backup…", systemImage: "arrow.counterclockwise") { router?.dataRequest = .restoreBackup }
-                .disabled(router == nil)
+            Button("Restore a Backup…", systemImage: "arrow.counterclockwise") { library?.dataRequest = .restoreBackup }
+                .disabled(library == nil)
         }
 
         // View
@@ -43,21 +49,18 @@ struct AppCommands: Commands {
                 defaults.set(!defaults.bool(forKey: SettingsKey.hideValues), forKey: SettingsKey.hideValues)
             }
             .keyboardShortcut("h", modifiers: [.command, .shift])
-            Button("Search Collection", systemImage: "magnifyingglass") { router?.searchFocusRequest += 1 }
+            Button("Search Collection", systemImage: "magnifyingglass") { library?.searchFocusRequest += 1 }
                 .keyboardShortcut("f")
-                .disabled(router == nil)
+                .disabled(library == nil)
         }
         CommandGroup(before: .sidebar) {
-            ActionButton(.showGalleryView, router: router, shortcut: KeyboardShortcut("1"))
-            ActionButton(.showListView, router: router, shortcut: KeyboardShortcut("2"))
+            ActionButton(.showGalleryView, router: router, shortcut: KeyboardShortcut("1", modifiers: [.command, .option]))
+            ActionButton(.showListView, router: router, shortcut: KeyboardShortcut("2", modifiers: [.command, .option]))
             Divider()
-            ForEach(AppSection.secondary) { section in
-                Button(section.title, systemImage: section.systemImage) {
-                    router?.searchText = ""
-                    router?.openWatchID = nil
-                    router?.section = section
-                }
-                .disabled(router == nil)
+            ForEach(Array(Self.places.enumerated()), id: \.element) { index, section in
+                Button(section.title, systemImage: section.systemImage) { library?.go(to: section) }
+                    .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                    .disabled(library == nil)
             }
             Divider()
         }
@@ -75,6 +78,8 @@ struct AppCommands: Commands {
             ActionButton(.addWatch, router: router)
             ActionButton(.addDreamWatch, router: router)
             ActionButton(.editWatch, router: router)
+                .keyboardShortcut("e")
+            ActionButton(.compareWatches, router: router)
             ActionButton(.recordValuation, router: router)
             Divider()
             ActionButton(.logWear, router: router)

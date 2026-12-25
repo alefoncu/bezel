@@ -126,6 +126,7 @@
 		A5E653F001B5C5661B8652B0 /* ClockIllustration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449C136EFC1A66851DFFC166 /* ClockIllustration.swift */; };
 		A6083FA068764060C7D12193 /* MetricView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D9AC262B79F70A7C554602 /* MetricView.swift */; };
 		A65CDA30AFB3F6BD40B5C780 /* MissingPapersStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 897D8E2590B6F97639035027 /* MissingPapersStrip.swift */; };
+		A6D4F5E11CDBB2C8EA459456 /* RouterPresentations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9821E26CC1C3BA23D4C8A4C8 /* RouterPresentations.swift */; };
 		A794219A8DEF7F0F34C2917B /* DocumentText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F758CF98ADF5C6A26A3811A7 /* DocumentText.swift */; };
 		A82884F8AD527019C9D0D8D6 /* WatchTimingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD6C8107DE07338BECB1D23 /* WatchTimingPanel.swift */; };
 		A91AAF63D34E214DC48D0F53 /* WatchFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F64B8E8C4FC120CB0B41CB /* WatchFormView.swift */; };
@@ -327,6 +328,7 @@
 		95B5ECB29FC465887D9B69DF /* WatchWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWindowView.swift; sourceTree = "<group>"; };
 		96680AE890580809E9F953D0 /* TimingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingUITests.swift; sourceTree = "<group>"; };
 		971D3B7B8B48D1AA3C00D6DB /* DocumentEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentEditSheet.swift; sourceTree = "<group>"; };
+		9821E26CC1C3BA23D4C8A4C8 /* RouterPresentations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterPresentations.swift; sourceTree = "<group>"; };
 		9C388C820BC30188DE999F10 /* CollectionRestore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionRestore.swift; sourceTree = "<group>"; };
 		9C9B773F8AA724ED8569ADAA /* ReportsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsTests.swift; sourceTree = "<group>"; };
 		9DFE315EA91424646BADB10D /* TimingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingSession.swift; sourceTree = "<group>"; };
@@ -430,6 +432,7 @@
 			isa = PBXGroup;
 			children = (
 				B60F70D61852B8F19A476CAC /* RootView.swift */,
+				9821E26CC1C3BA23D4C8A4C8 /* RouterPresentations.swift */,
 				09F7FB4A3A5F7ABD8FAC5972 /* SidebarView.swift */,
 			);
 			path = Shell;
@@ -1214,6 +1217,7 @@
 				34875DEEC5AAD6A46873993A /* ReminderSheet.swift in Sources */,
 				FCB51B9B6B4D7E905A411EE3 /* ReportBuilder.swift in Sources */,
 				465C84D08BE9C84975CD03F9 /* RootView.swift in Sources */,
+				A6D4F5E11CDBB2C8EA459456 /* RouterPresentations.swift in Sources */,
 				4221EA53A9A3CCFE8ED5FD0B /* SampleData.swift in Sources */,
 				E505298747381818C22ACF2C /* ScreenHeader.swift in Sources */,
 				6AEF1EF1C20C6B71151C3565 /* SearchResultsView.swift in Sources */,

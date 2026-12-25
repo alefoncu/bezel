@@ -46,7 +46,7 @@ struct DocumentInspectorView: View {
                 Text(document.name).font(.title3.weight(.semibold))
                 if fileURL == nil {
                     Label("The stored file is missing", systemImage: "exclamationmark.triangle.fill")
-                        .font(.callout).foregroundStyle(.orange)
+                        .font(.callout).foregroundStyle(Theme.overdue)
                 }
             }
 

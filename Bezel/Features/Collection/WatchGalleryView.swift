@@ -1,24 +1,24 @@
 import SwiftUI
 
-/// Adaptive grid of watch cards with click-to-open and keyboard movement.
+/// Adaptive grid of plates with click-to-open and keyboard movement.
 struct WatchGalleryView: View {
     let watches: [Watch]
     @Bindable var router: AppRouter
 
-    private let columns = [GridItem(.adaptive(minimum: 210, maximum: 300), spacing: Spacing.l, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: 180, maximum: 270), spacing: Spacing.xl, alignment: .top)]
 
     var body: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.xxl) {
             ForEach(watches, id: \.id) { watch in
-                MotionReader { allowed in
-                    WatchCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
-                        .scrollTransition(.animated(.smooth).threshold(.visible(0.85))) { content, phase in
-                            content
-                                .opacity(allowed && !phase.isIdentity ? 0.55 : 1)
-                                .scaleEffect(allowed && !phase.isIdentity ? 0.96 : 1)
+                WatchCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
+                    .onTapGesture {
+                        // ⌘-click gathers several watches (to compare them or act on all); a click opens one.
+                        if NSEvent.modifierFlags.contains(.command) {
+                            router.selectedWatchIDs.formSymmetricDifference([watch.id])
+                        } else {
+                            router.open(watch.id)
                         }
-                }
-                    .onTapGesture { router.open(watch.id) }
+                    }
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { router.open(watch.id) }
                     .contextMenu {

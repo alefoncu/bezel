@@ -1,0 +1,51 @@
+{
+  "%@ since added": "%@ desde que lo añadiste",
+  "%@ to go": "Faltan %@",
+  "%lld result": {
+    "one": "%lld resultado",
+    "other": "%lld resultados"
+  },
+  "%lld results": {
+    "one": "%lld resultado",
+    "other": "%lld resultados"
+  },
+  "%lld session": {
+    "one": "%lld sesión",
+    "other": "%lld sesiones"
+  },
+  "%lld sessions": {
+    "one": "%lld sesión",
+    "other": "%lld sesiones"
+  },
+  "Adds one made-up watch you can delete at any time": "Añade un reloj inventado que puedes borrar cuando quieras",
+  "At your price": "A tu precio",
+  "Black": "Negra",
+  "Current Estimate": "Estimación actual",
+  "Difference": "Diferencia",
+  "From %@ on %@ to %@ on %@.": "De %@ el %@ a %@ el %@.",
+  "Go to Today": "Ir a Hoy",
+  "Import a List or Restore a Backup…": "Importar una lista o restaurar una copia…",
+  "Keep your watches, their papers and their value. Everything stays on this Mac.": "Guarda tus relojes, sus papeles y su valor. Todo se queda en este Mac.",
+  "Latest rate %@.": "Última marcha: %@.",
+  "Leather strap": "Correa de piel",
+  "Move through search results and open one": "Recorrer los resultados de búsqueda y abrir uno",
+  "No Watches in Your Collection": "No tienes relojes en la colección",
+  "No documents of type “%@”": "No hay documentos de tipo «%@»",
+  "No price history yet": "Aún no hay historial de precios",
+  "No wear logged in this period. Mark what you're wearing on Today.": "No hay usos en este periodo. Marca en Hoy el reloj que llevas.",
+  "Not worn": "Sin uso",
+  "One watch": "Un reloj",
+  "Several": "Varios",
+  "Only differences": "Solo diferencias",
+  "Past year · dashed line: your target": "Último año · línea discontinua: tu objetivo",
+  "Price and Value": "Precio y valor",
+  "Purchase Details": "Detalles de la compra",
+  "Search": "Búsqueda",
+  "Seconds per day": "Segundos por día",
+  "See Sold & Archived": "Ver vendidos y archivados",
+  "Serial Number, Insurance and Notes": "Número de serie, seguro y notas",
+  "Show All Types": "Ver todos los tipos",
+  "Stainless steel": "Acero inoxidable",
+  "Today %@": "Hoy %@",
+  "Wear distribution": "Reparto de uso"
+}

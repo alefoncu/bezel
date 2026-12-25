@@ -5,7 +5,7 @@ extension WatchImageView {
     init(watch: Watch, maxPixelSize: Int, showsCatalogCredit: Bool = false) {
         self.init(fileName: watch.primaryImageFileName, maxPixelSize: maxPixelSize, identity: watch.marketIdentity,
                   showsCatalogCredit: showsCatalogCredit, dialDescription: watch.dialDescription,
-                  caseMaterial: watch.caseMaterial)
+                  caseMaterial: watch.caseMaterial, brand: watch.brand)
     }
 }
 
@@ -17,7 +17,7 @@ struct WatchThumbnail: View {
     var body: some View {
         WatchImageView(watch: watch, maxPixelSize: Int(size * 3))
             .frame(width: size, height: size)
-            .clipShape(.rect(cornerRadius: size * 0.22, style: .continuous))
+            .clipShape(.rect(cornerRadius: 4, style: .continuous))
     }
 }
 
@@ -25,7 +25,7 @@ struct WatchThumbnail: View {
 struct WatchTaskRow<Actions: View>: View {
     let watch: Watch
     let reason: String
-    var reasonColor: Color = .secondary
+    var reasonColor: Color = Theme.ink2
     let open: () -> Void
     @ViewBuilder var actions: Actions
 
@@ -49,8 +49,8 @@ struct WatchTaskRow<Actions: View>: View {
             HStack(spacing: Spacing.m) {
                 WatchThumbnail(watch: watch)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(watch.displayName).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
-                    Text(reason).font(.system(size: 12.5)).foregroundStyle(reasonColor).lineLimit(2)
+                    Text(watch.displayName).font(.display(15)).lineLimit(1)
+                    Text(reason).font(.system(size: 13)).foregroundStyle(reasonColor).lineLimit(2)
                 }
                 Spacer(minLength: 0)
             }

@@ -8,6 +8,10 @@ struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.services) private var services
     @FocusState private var isSearching: Bool
+    #if DEBUG
+    @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
+    #endif
 
     init() {
         let stored = UserDefaults.standard.string(forKey: SettingsKey.startupSection)
@@ -49,6 +53,12 @@ struct RootView: View {
             guard UISnapshot.isActive else { return }
             try? await Task.sleep(for: .milliseconds(600))
             UISnapshot.apply(to: router, context: modelContext)
+            if let screen = UISnapshot.screen, screen == "settings" || screen == "help" {
+                let main = NSApp.keyWindow ?? NSApp.windows.first { $0.isVisible && $0.styleMask.contains(.titled) }
+                if screen == "settings" { openSettings() } else { openWindow(id: WindowID.help) }
+                try? await Task.sleep(for: .milliseconds(900))
+                UISnapshot.raiseSecondaryWindows(besides: main)
+            }
         }
         #endif
         .task { await ReminderService.syncAll(in: modelContext, scheduler: services.notifications) }
@@ -63,45 +73,7 @@ struct RootView: View {
         .sheet(isPresented: $router.isImportingChrono24) {
             Chrono24ImportView { router.reveal($0) }
         }
-        .sheet(item: $router.activeSheet) { sheet in
-            switch sheet {
-            case .addWatch: AddWatchSheet { router.reveal($0) }
-            case .editWatch(let id): EditWatchSheet(watchID: id)
-            case .recordValuation(let id): RecordValuationHost(watchID: id)
-            case .timing(let id): TimingSyncHost(watchID: id)
-            case .serviceRecord(let id): ServiceRecordHost(watchID: id)
-            case .reminder(let id): ReminderHost(watchID: id)
-            case .addDream: DreamWatchSheet()
-            case .wearLog(let id): WearLogHost(watchID: id)
-            case .compare: CompareWatchesSheet(preselected: router.selectedWatchIDs)
-            }
-        }
-        .confirmationDialog(
-            deletionTitle,
-            isPresented: Binding(get: { !router.pendingDeletion.isEmpty }, set: { if !$0 { router.pendingDeletion = [] } }),
-            titleVisibility: .visible
-        ) {
-            Button("Delete", role: .destructive) { router.confirmDeletion() }
-        } message: {
-            Text("This permanently deletes the watch with its valuations, timing, service history and documents. This can't be undone.")
-        }
-        .confirmationDialog(
-            loc("Move this watch to My Watches?"),
-            isPresented: Binding(get: { router.pendingAcquisition != nil }, set: { if !$0 { router.pendingAcquisition = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button("Move to My Watches") { router.confirmAcquisition() }
-        } message: {
-            Text("It joins your collection with its price history. Its target and alerts are removed, and you can add the purchase details next.")
-        }
-        .alert(
-            loc("Something Went Wrong"),
-            isPresented: Binding(get: { router.errorMessage != nil }, set: { if !$0 { router.errorMessage = nil } })
-        ) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(router.errorMessage ?? "")
-        }
+        .routerPresentations(router)
     }
 }
 
@@ -180,12 +152,6 @@ private struct MarketRefreshCoordinator: View {
     }
 }
 
-private extension RootView {
-    var deletionTitle: String {
-        router.pendingDeletion.count == 1 ? loc("Delete this watch?") : plural(router.pendingDeletion.count, "Delete %lld watch?", "Delete %lld watches?")
-    }
-}
-
 /// Routes the selected sidebar section to its screen.
 struct SectionContentView: View {
     @Bindable var router: AppRouter
@@ -237,7 +203,7 @@ private struct OpenWatchView: View {
     var body: some View {
         Group {
             if let watch = matches.first {
-                WatchDetailView(watch: watch, onAcquire: { router.pendingAcquisition = watch.id })
+                WatchDetailView(watch: watch, onAcquire: { router.pendingAcquisition = watch.id }, router: router)
                     .navigationTitle(watch.windowTitle)
             } else {
                 ContentUnavailableView("Watch Not Found", systemImage: "clock.badge.questionmark")
@@ -259,14 +225,21 @@ struct MainToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarSpacer(.flexible)
-        ToolbarItem(placement: .primaryAction) {
-            let action: AppAction = switch router.section {
-            case .dreamCollection: .addDreamWatch
-            case .documents: .importDocument
-            default: .addWatch
+        // Only where adding something is what the screen is about; a watch's page and Care carry their own.
+        if router.openWatchID == nil, let action {
+            ToolbarItem(placement: .primaryAction) {
+                ActionButton(action, router: router)
+                    .help(action.title)
             }
-            ActionButton(action, router: router)
-                .help(action.title)
+        }
+    }
+
+    private var action: AppAction? {
+        switch router.section {
+        case .overview, .myWatches: .addWatch
+        case .dreamCollection: .addDreamWatch
+        case .documents: .importDocument
+        case .maintenance, .timing, .insights: nil
         }
     }
 }

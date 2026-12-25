@@ -36,7 +36,7 @@ struct DetailSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(title).font(.system(size: 13, weight: .semibold)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                     HStack(alignment: .firstTextBaseline) {
@@ -51,7 +51,7 @@ struct DetailSection: View {
                     }
                     .padding(.vertical, 7)
                     .accessibilityElement(children: .combine)
-                    if index < rows.count - 1 { Divider() }
+                    if index < rows.count - 1 { Hairline() }
                 }
             }
             if let footnote {

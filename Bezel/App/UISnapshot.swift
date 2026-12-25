@@ -56,6 +56,7 @@ enum UISnapshot {
         case "insights": router.section = .insights
         case "timing": router.section = .timing; router.timingWatchID = featured?.id
         case "search": router.searchText = "Rolex"
+        case "settings", "help": break
         case "detail-overview", "detail-value", "detail-care", "detail-files":
             router.section = .myWatches
             if let featured { router.open(featured.id) }
@@ -80,6 +81,17 @@ enum UISnapshot {
             router.selectedWatchIDs = screen == "sheet-compare" ? Set(owned.prefix(3).map(\.id)) : [featured.id]
             router.activeSheet = sheet
         }
+    }
+
+    /// Brings a secondary window (Settings, Help) in front of the floating main window.
+    @MainActor
+    static func raiseSecondaryWindows(besides main: NSWindow?) {
+        for window in NSApp.windows where window.isVisible && window.styleMask.contains(.titled) && window !== main {
+            window.level = .modalPanel
+            window.setFrameOrigin(NSPoint(x: 80, y: 80))
+            window.makeKeyAndOrderFront(nil)
+        }
+        main?.orderOut(nil)
     }
 
     @MainActor

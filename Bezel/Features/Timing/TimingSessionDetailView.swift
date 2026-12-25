@@ -50,7 +50,7 @@ struct TimingSessionDetailView: View {
                 Text("Its measurements are kept, but they no longer count toward the watch's rate.")
             }
             .confirmationDialog(
-                pendingDeletion.count == 1 ? loc("Delete this measurement?") : "Delete \(pendingDeletion.count) measurements?",
+                pendingDeletion.count == 1 ? loc("Delete this measurement?") : locf("Delete %lld measurements?", pendingDeletion.count),
                 isPresented: Binding(get: { !pendingDeletion.isEmpty }, set: { if !$0 { pendingDeletion = [] } }),
                 titleVisibility: .visible
             ) {
@@ -64,6 +64,7 @@ struct TimingSessionDetailView: View {
                 Text(errorMessage ?? "")
             }
         }
+        .background(Theme.canvas)
         .frame(minWidth: 680, idealWidth: 720, minHeight: 560, idealHeight: 680)
     }
 
@@ -74,9 +75,9 @@ struct TimingSessionDetailView: View {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
                 if let analysis {
                     Text(TimingRateFormatter.string(secondsPerDay: analysis.rate))
-                        .font(.system(size: 36, weight: .semibold).monospacedDigit())
+                        .font(.figure(46))
                     Text("± \(analysis.uncertainty.formatted(.number.precision(.fractionLength(1)))) s/day")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.ink2)
                 } else {
                     Text("Not enough measurements yet")
                         .font(.title2.weight(.medium))
@@ -84,14 +85,13 @@ struct TimingSessionDetailView: View {
                 Spacer()
                 Text(session.status.title)
                     .font(.callout)
-                    .padding(.horizontal, 10).padding(.vertical, 3)
-                    .background(.quaternary, in: .capsule)
+                    .foregroundStyle(Theme.ink2)
             }
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
                 MetricView(title: loc("Confidence"), value: session.confidenceLevel.title)
                 MetricView(title: loc("Measurements"), value: "\(session.allMeasurements.count)",
-                           detail: analysis.flatMap { $0.excludedCount > 0 ? "\($0.excludedCount) excluded as outlier" : nil })
+                           detail: analysis.flatMap { $0.excludedCount > 0 ? plural($0.excludedCount, "%lld excluded as outlier", "%lld excluded as outliers") : nil })
                 MetricView(title: loc("Duration"), value: analysis.map { ElapsedFormatter.string(seconds: $0.duration) } ?? "—")
                 MetricView(title: loc("Consistency"),
                            value: analysis?.residualStdDev.map { "± \($0.formatted(.number.precision(.fractionLength(2)))) s" } ?? "—")
@@ -100,7 +100,7 @@ struct TimingSessionDetailView: View {
             if let analysis {
                 Text(explanation(for: analysis))
                     .font(.callout)
-                    .foregroundStyle(analysis.confidence == .low ? .orange : .secondary)
+                    .foregroundStyle(analysis.confidence == .low ? Theme.soon : Theme.ink2)
             } else {
                 Text("Take at least two measurements, hours or days apart, to calculate a rate.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -123,7 +123,11 @@ struct TimingSessionDetailView: View {
 
     private func measurementTable(_ rows: [MeasurementRow]) -> some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Measurements").font(.headline).accessibilityAddTraits(.isHeader)
+            ChapterHeading(title: loc("Measurements")) {
+                Button("Delete Measurement…") { pendingDeletion = selection }
+                    .buttonStyle(.cabinetLink)
+                    .disabled(selection.isEmpty)
+            }
             Table(rows, selection: $selection) {
                 TableColumn("Date") { row in
                     Text(row.date.formatted(date: .abbreviated, time: .standard)).monospacedDigit()
@@ -142,13 +146,16 @@ struct TimingSessionDetailView: View {
                 }
                 .width(min: 90, ideal: 110)
                 TableColumn("Note") { row in
-                    Text(noteText(for: row)).foregroundStyle(row.isExcluded ? .orange : .secondary).lineLimit(1)
+                    Text(noteText(for: row)).foregroundStyle(row.isExcluded ? Theme.soon : Theme.ink2).lineLimit(1)
                 }
             }
             .contextMenu(forSelectionType: UUID.self) { ids in
                 Button("Delete Measurement…", systemImage: "trash", role: .destructive) { pendingDeletion = ids }
                     .disabled(ids.isEmpty)
             }
+            .onDeleteCommand { pendingDeletion = selection }
+            .alternatingRowBackgrounds(.disabled)
+            .scrollContentBackground(.hidden)
             .frame(height: CGFloat(min(max(rows.count, 2), 9)) * 26 + 40)
         }
     }
@@ -184,7 +191,7 @@ private struct OffsetChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Offset Over Time").font(.headline).accessibilityAddTraits(.isHeader)
+            ChapterHeading(loc("Offset Over Time"))
             Chart {
                 if let analysis, let first = rows.first {
                     let startHours = analysis.origin.timeIntervalSince(first.date) / 3600
@@ -193,13 +200,13 @@ private struct OffsetChart: View {
                         LineMark(x: .value("Hours", hours),
                                  y: .value("Fit", analysis.fit.intercept + analysis.fit.slope * (hours - startHours) * 3600),
                                  series: .value("Series", "Fit"))
-                            .foregroundStyle(Color.accentColor.opacity(0.6))
+                            .foregroundStyle(Theme.accent.opacity(0.6))
                     }
                 }
                 ForEach(rows) { row in
                     PointMark(x: .value("Hours", row.elapsed / 3600), y: .value("Offset", row.offset))
                         .symbol(row.isExcluded ? .cross : .circle)
-                        .foregroundStyle(row.isExcluded ? Color.orange : Color.accentColor)
+                        .foregroundStyle(row.isExcluded ? Theme.soon : Theme.accent)
                 }
             }
             .chartYScale(domain: .automatic(includesZero: false))

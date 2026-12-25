@@ -6,6 +6,7 @@ import SwiftUI
 struct MenuBarContent: View {
     @Query(sort: [SortDescriptor(\Watch.brand), SortDescriptor(\Watch.model)]) private var watches: [Watch]
     @Environment(\.modelContext) private var context
+    @Environment(\.openWindow) private var openWindow
     @State private var errorMessage: String?
 
     private var owned: [Watch] { watches.filter { $0.ownershipStatus == .owned } }
@@ -26,6 +27,10 @@ struct MenuBarContent: View {
         if let errorMessage { Text(errorMessage) }
         Divider()
         Button("Open Bezel", systemImage: "macwindow") {
+            // Reopen the main window if it was closed; activating alone would show nothing.
+            if !NSApp.windows.contains(where: { $0.isVisible && $0.identifier?.rawValue.hasPrefix(WindowID.main) == true }) {
+                openWindow(id: WindowID.main)
+            }
             NSApplication.shared.activate(ignoringOtherApps: true)
         }
     }

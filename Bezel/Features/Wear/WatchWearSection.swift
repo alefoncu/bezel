@@ -27,10 +27,10 @@ struct WatchWearSection: View {
 
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
-                Text("Wear").font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Wear").font(.system(size: 13, weight: .semibold)).accessibilityAddTraits(.isHeader)
                 Spacer()
-                if watch.ownershipStatus != .owned { WearTodayButton(watch: watch) }
-                Button("Log Another Day…", systemImage: "calendar.badge.plus") { showingLog = true }
+                Button("Log Another Day…") { showingLog = true }
+                    .buttonStyle(.cabinet)
             }
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .topLeading)], alignment: .leading, spacing: Spacing.l) {
@@ -43,7 +43,7 @@ struct WatchWearSection: View {
                 VStack(spacing: 0) {
                     ForEach(recentLogs, id: \.id) { log in
                         HStack {
-                            Text(log.date.formatted(date: .complete, time: .omitted))
+                            Text(log.date.formatted(.dateTime.weekday(.abbreviated).day().month(.wide).year()))
                             if !log.notes.isEmpty { Text(log.notes).foregroundStyle(.secondary).lineLimit(1) }
                             Spacer()
                         }
@@ -52,7 +52,7 @@ struct WatchWearSection: View {
                         .contextMenu {
                             Button("Remove This Day…", systemImage: "trash", role: .destructive) { logToDelete = log }
                         }
-                        if log.id != recentLogs.last?.id { Divider() }
+                        if log.id != recentLogs.last?.id { Hairline() }
                     }
                 }
             }

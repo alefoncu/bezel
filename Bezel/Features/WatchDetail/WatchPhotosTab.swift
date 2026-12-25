@@ -42,7 +42,7 @@ struct WatchPhotosTab: View {
                         .foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity, minHeight: 220)
-                .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 12))
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.plateRadius))
             } else {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
                     if let primary = watch.primaryImageFileName {
@@ -85,7 +85,7 @@ struct WatchPhotosTab: View {
     private func tile(fileName: String, isPrimary: Bool) -> some View {
         WatchImageView(fileName: fileName, maxPixelSize: 700)
             .aspectRatio(1, contentMode: .fit)
-            .clipShape(.rect(cornerRadius: 10))
+            .clipShape(.rect(cornerRadius: Theme.plateRadius))
             .overlay(alignment: .topLeading) {
                 if isPrimary {
                     Label("Primary", systemImage: "star.fill")

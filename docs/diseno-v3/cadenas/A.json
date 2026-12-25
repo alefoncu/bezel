@@ -1,0 +1,26 @@
+{
+  "%@ · %@ done.": "%1$@ · %2$@: hecho.",
+  "%lld excluded as outlier": {
+    "one": "%lld excluida por atípica",
+    "other": "%lld excluidas por atípicas"
+  },
+  "%lld excluded as outliers": {
+    "one": "%lld excluida por atípica",
+    "other": "%lld excluidas por atípicas"
+  },
+  "Add a reminder or a service record": "Añadir un recordatorio o un registro de servicio",
+  "Amount": "Importe",
+  "Back to Care": "Volver a Cuidado",
+  "Come back in a few hours, ideally tomorrow, and take another reading without setting the watch.": "Vuelve dentro de unas horas, mejor mañana, y toma otra lectura sin ponerlo en hora.",
+  "For the first reading it only needs to be roughly right, within 30 seconds. Take the next one hours or days later.": "Para la primera lectura basta con que esté aproximadamente en hora (30 segundos de margen). Toma la siguiente horas o días después.",
+  "Human timing is accurate to about a quarter of a second. This isn't a substitute for a watchmaker's equipment.": "La medición a mano tiene una precisión de un cuarto de segundo aproximadamente. No sustituye al equipo de un relojero.",
+  "Open a session to see its readings and delete a wrong one.": "Abre una sesión para ver sus lecturas y borrar una equivocada.",
+  "Parts: %@": "Piezas: %@",
+  "Rate is how many seconds your watch gains or loses each day. Take two readings, hours or days apart, to find it.": "La marcha es cuántos segundos adelanta o atrasa tu reloj al día. Para saberla, toma dos lecturas separadas por horas o días.",
+  "Seconds your watch gains (+) or loses (−) each day.": "Segundos que tu reloj adelanta (+) o atrasa (−) al día.",
+  "See Watch": "Ver reloj",
+  "Show Session": "Ver sesión",
+  "The rate is how many seconds your watch gains or loses each day. Don't set the watch between readings: leave the crown alone until the next one.": "La marcha es cuántos segundos adelanta o atrasa tu reloj al día. No lo pongas en hora entre lecturas: no toques la corona hasta la siguiente.",
+  "Value and Wanted": "Valor y deseados",
+  "Wait until the second hand of your watch reaches 12.": "Espera a que el segundero de tu reloj llegue a las 12."
+}

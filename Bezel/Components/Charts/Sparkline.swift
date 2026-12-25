@@ -20,12 +20,12 @@ struct Sparkline: View {
                         AreaMark(x: .value("Date", point.date), yStart: .value("Base", low - pad), yEnd: .value("Value", point.value))
                             .foregroundStyle(LinearGradient(colors: [Theme.accent.opacity(0.28), Theme.accent.opacity(0.02)],
                                                             startPoint: .top, endPoint: .bottom))
-                            .interpolationMethod(.monotone)
+                            .interpolationMethod(.linear)
                     }
                     LineMark(x: .value("Date", point.date), y: .value("Value", point.value))
                         .foregroundStyle(Theme.accent)
-                        .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
-                        .interpolationMethod(.monotone)
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                        .interpolationMethod(.linear)
                 }
             }
             .chartXAxis(.hidden)

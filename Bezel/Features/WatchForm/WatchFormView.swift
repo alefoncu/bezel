@@ -11,7 +11,7 @@ struct WatchFormView: View {
     let onSave: (WatchDraft) throws -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var showOwnership: Bool
+    @State private var showPurchaseDetails: Bool
     @State private var showSet: Bool
     @State private var showTechnical: Bool
     @State private var showOptional: Bool
@@ -22,7 +22,7 @@ struct WatchFormView: View {
         self.onSave = onSave
         _draft = State(initialValue: draft)
         let expand = mode == .edit
-        _showOwnership = State(initialValue: expand)
+        _showPurchaseDetails = State(initialValue: expand)
         _showSet = State(initialValue: false)
         _showTechnical = State(initialValue: false)
         _showOptional = State(initialValue: expand)
@@ -37,25 +37,31 @@ struct WatchFormView: View {
                             draft.brand = selected.brand
                             draft.model = selected.model
                             draft.reference = selected.reference
+                            if let dial = selected.dial { draft.dialDescription = dial }
                         }
                     }
                     TextField("Brand", text: $draft.brand, prompt: Text("Required"))
                     TextField("Model", text: $draft.model, prompt: Text("Required"))
-                    TextField("Reference", text: $draft.reference)
-                    TextField("Year", value: $draft.productionYear, format: .number.grouping(.never))
+                    TextField("Reference", text: $draft.reference, prompt: Text("Optional"))
+                    TextField("Year", value: $draft.productionYear, format: .number.grouping(.never), prompt: Text("Optional"))
                 }
 
-                collapsible(loc("Ownership"), isExpanded: $showOwnership) {
+                // What the collection's figures and the insurer need: never folded away.
+                Section("Price and Value") {
+                    Picker("Currency", selection: $draft.currency) {
+                        ForEach(currencyCodes, id: \.self) { Text("\($0) — \(CurrencyPreference.name(for: $0))").tag($0) }
+                    }
+                    AmountField(loc("Purchase Price"), value: $draft.purchasePrice, currency: draft.currency)
+                    AmountField(loc("Estimated Market Value"), value: $draft.currentEstimatedValue, currency: draft.currency)
                     Toggle("Purchase date", isOn: $draft.hasPurchaseDate)
                     if draft.hasPurchaseDate {
                         DatePicker("Date", selection: $draft.purchaseDate, in: ...Date.now, displayedComponents: .date)
                     }
-                    Picker("Currency", selection: $draft.currency) {
-                        ForEach(currencyCodes, id: \.self) { Text("\($0) — \(CurrencyPreference.name(for: $0))").tag($0) }
-                    }
-                    TextField("Purchase Price", value: $draft.purchasePrice, format: .number)
-                    TextField("Purchased From", text: $draft.purchasedFrom)
-                    TextField("Purchase Location", text: $draft.purchaseLocation)
+                }
+
+                collapsible(loc("Purchase Details"), isExpanded: $showPurchaseDetails) {
+                    TextField("Purchased From", text: $draft.purchasedFrom, prompt: Text("Optional"))
+                    TextField("Purchase Location", text: $draft.purchaseLocation, prompt: Text("Optional"))
                 }
 
                 collapsible(loc("Set"), isExpanded: $showSet) {
@@ -79,12 +85,11 @@ struct WatchFormView: View {
                     TextField("Power Reserve (h)", value: $draft.powerReserve, format: .number.grouping(.never))
                 }
 
-                collapsible(loc("Optional"), isExpanded: $showOptional) {
+                collapsible(loc("Serial Number, Insurance and Notes"), isExpanded: $showOptional) {
                     TextField("Serial Number", text: $draft.serialNumber)
                     TextField("Nickname", text: $draft.nickname)
                     enumPicker("Condition", $draft.condition)
-                    TextField("Estimated Market Value", value: $draft.currentEstimatedValue, format: .number)
-                    TextField("Insurance Value", value: $draft.insuranceValue, format: .number)
+                    AmountField(loc("Insurance Value"), value: $draft.insuranceValue, currency: draft.currency)
                     TextField("Notes", text: $draft.notes, axis: .vertical)
                         .lineLimit(3...8)
                 }
@@ -107,7 +112,7 @@ struct WatchFormView: View {
                 Text(errorMessage ?? "")
             }
         }
-        .frame(minWidth: 520, idealWidth: 560, minHeight: 360, idealHeight: 600)
+        .frame(minWidth: 520, idealWidth: 560, minHeight: 420, idealHeight: 680)
     }
 
     /// A section whose fields are hidden until its header is clicked.
@@ -156,6 +161,44 @@ struct WatchFormView: View {
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+}
+
+/// A money field you can see and that keeps what is typed as it is typed, so pressing Save without
+/// leaving the field never loses the figure.
+struct AmountField: View {
+    let title: String
+    @Binding var value: Decimal?
+    let currency: String
+    @State private var text: String
+
+    init(_ title: String, value: Binding<Decimal?>, currency: String) {
+        self.title = title
+        _value = value
+        self.currency = currency
+        _text = State(initialValue: value.wrappedValue.map { $0.formatted(.number.grouping(.never)) } ?? "")
+    }
+
+    var body: some View {
+        LabeledContent(title) {
+            HStack(spacing: Spacing.s) {
+                TextField(title, text: $text, prompt: Text(verbatim: "0"))
+                    .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                    .frame(width: 140)
+                Text(currency).font(.system(size: 12)).foregroundStyle(Theme.ink2)
+            }
+        }
+        .onChange(of: text) { value = Self.parse(text) }
+    }
+
+    /// `nil` for an empty or unreadable field.
+    static func parse(_ text: String) -> Decimal? {
+        let cleaned = text.filter { !$0.isWhitespace }
+        guard !cleaned.isEmpty, cleaned.allSatisfy({ $0.isNumber || ".,'-’".contains($0) }) else { return nil }
+        return try? Decimal(cleaned, format: .number)
     }
 }
 

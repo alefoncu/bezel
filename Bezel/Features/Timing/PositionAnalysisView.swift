@@ -7,7 +7,6 @@ struct PositionAnalysisView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            Text("Position Analysis").font(.headline).accessibilityAddTraits(.isHeader)
             if rates.isEmpty {
                 Text("Rates by position appear once you record measurements with a position, such as on the wrist overnight and dial up.")
                     .foregroundStyle(.secondary)
@@ -15,7 +14,7 @@ struct PositionAnalysisView: View {
                 VStack(spacing: 0) {
                     ForEach(Array(rates.enumerated()), id: \.offset) { index, rate in
                         row(rate)
-                        if index < rates.count - 1 { Divider() }
+                        if index < rates.count - 1 { Hairline() }
                     }
                 }
                 if let suggestion {
@@ -55,8 +54,7 @@ struct PositionAnalysisView: View {
             Text("An estimate from your own data, not regulation advice.")
                 .font(.caption).foregroundStyle(.secondary)
         }
-        .padding(Spacing.m)
+        .padding(.top, Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 10))
     }
 }

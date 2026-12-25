@@ -36,7 +36,7 @@ struct WatchValueTab: View {
             DetailSection(title: loc("Target"), rows: [
                 (loc("Target Price"), watch.dreamTarget.map { money($0, currency) }),
                 (loc("Distance to Target"), status.summary(currencyCode: currency)),
-            ], footnote: loc("The price you'd be glad to see this watch reach."))
+            ], footnote: loc("The price you'd be glad to see this watch reach."), sensitiveLabels: [loc("Target Price"), loc("Distance to Target")])
 
             DetailSection(title: loc("Market Value"), rows: [
                 (loc("Estimated Market Value"), watch.currentEstimatedValue.map { money($0, currency) }),
@@ -46,7 +46,7 @@ struct WatchValueTab: View {
                 (loc("Change Since Added"), watch.dreamChangeSinceAdded.map { change in
                     "\(MoneyFormatter(currencyCode: currency).signedString(from: change))" + (watch.dreamChangeFraction.map { " (\(PercentageFormatter.signedString(fromFraction: $0)))" } ?? "")
                 }),
-            ], footnote: marketFootnote)
+            ], footnote: marketFootnote, sensitiveLabels: [loc("Estimated Market Value"), loc("Gain/Loss"), loc("Value When Added"), loc("Change Since Added")])
 
             historySection
         }
@@ -60,18 +60,18 @@ struct WatchValueTab: View {
             DetailSection(title: loc("Purchase Value"), rows: [
                 (loc("Purchase Price"), watch.purchasePrice.map { money($0, watch.purchaseCurrency) }),
                 (loc("Purchase Date"), watch.purchaseDate?.formatted(date: .abbreviated, time: .omitted)),
-            ], footnote: loc("What you paid. This is a fact you recorded, not an estimate."))
+            ], footnote: loc("What you paid. This is a fact you recorded, not an estimate."), sensitiveLabels: [loc("Purchase Price")])
 
             DetailSection(title: loc("Market Value"), rows: [
                 (loc("Estimated Market Value"), watch.currentEstimatedValue.map { money($0, watch.valuationCurrency) }),
                 (loc("As of"), latestEstimate?.date.formatted(date: .abbreviated, time: .omitted)),
                 (loc("Source"), latestEstimate.map(PriceSourceLabel.text(for:))),
                 (loc("Gain/Loss"), gainText),
-            ], footnote: marketFootnote)
+            ], footnote: marketFootnote, sensitiveLabels: [loc("Estimated Market Value"), loc("Gain/Loss"), loc("Value When Added"), loc("Change Since Added")])
 
             DetailSection(title: loc("Insurance Value"), rows: [
                 (loc("Insurance Value"), watch.insuranceValue.map { money($0, watch.valuationCurrency) }),
-            ], footnote: loc("The amount you insure it for. It is not a market value."))
+            ], footnote: loc("The amount you insure it for. It is not a market value."), sensitiveLabels: [loc("Insurance Value")])
 
             historySection
         }
@@ -92,10 +92,9 @@ struct WatchValueTab: View {
         let all = ValueHistory.points(for: watch)
         let visible = ValueHistory.downsample(ValueHistory.clip(all, to: range, now: .now), maxCount: 200)
         return VStack(alignment: .leading, spacing: Spacing.s) {
+            Text("Estimated Value").font(.system(size: 13, weight: .semibold)).accessibilityAddTraits(.isHeader)
+            RangePicker(range: $range)
             HStack {
-                Text("Estimated Value").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
-                RangePicker(range: $range)
                 if !watch.reference.trimmed.isEmpty, services.marketData.id == "dials" {
                     Button("Refresh Market Price", systemImage: "arrow.clockwise") { Task { await refreshMarket() } }
                         .disabled(isRefreshing)
@@ -109,11 +108,12 @@ struct WatchValueTab: View {
                 reference: referenceLine,
                 allowsExpand: true
             )
+            .sensitive()
             if MarketValueService.isStale(watch), let latest = MarketValueService.latestEstimate(of: watch) {
                 Label("The latest estimate is from \(RelativeDateFormatter.string(from: latest.date)). Record a new valuation to keep this current.",
                       systemImage: "clock.badge.exclamationmark")
                     .font(.callout)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.soon)
             }
         }
     }
@@ -178,7 +178,7 @@ struct WatchValueTab: View {
                             Text(point.date.formatted(date: .abbreviated, time: .omitted))
                                 .monospacedDigit()
                                 .frame(width: 120, alignment: .leading)
-                            Text(money(point.value, point.currency)).monospacedDigit()
+                            Text(money(point.value, point.currency)).monospacedDigit().sensitive()
                             Spacer(minLength: Spacing.m)
                             Text(PriceSourceLabel.text(for: point))
                                 .font(.callout).foregroundStyle(.secondary).lineLimit(1)
@@ -191,11 +191,11 @@ struct WatchValueTab: View {
                                 Button("Delete Valuation…", systemImage: "trash", role: .destructive) { pointToDelete = point }
                             }
                         }
-                        if point.id != visible.last?.id { Divider() }
+                        if point.id != visible.last?.id { Hairline() }
                     }
                 }
                 if history.count > 12 {
-                    Button(showAllHistory ? loc("Show Fewer") : "Show All \(history.count)") { showAllHistory.toggle() }
+                    Button(showAllHistory ? loc("Show Fewer") : locf("Show All %lld", history.count)) { showAllHistory.toggle() }
                         .buttonStyle(.link)
                 }
             }

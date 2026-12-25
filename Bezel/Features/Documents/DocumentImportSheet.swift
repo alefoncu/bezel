@@ -39,7 +39,7 @@ struct DocumentImportSheet: View {
                     if urls.count == 1 {
                         TextField("Name", text: $name)
                     } else {
-                        LabeledContent("Files", value: "\(urls.count) documents")
+                        LabeledContent("Files", value: plural(urls.count, "%lld document", "%lld documents"))
                     }
                     if fixedWatch == nil {
                         Picker("Watch", selection: $watchID) {

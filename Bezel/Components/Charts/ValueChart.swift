@@ -36,21 +36,32 @@ struct ValueChart: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: height, alignment: .center)
         } else {
-            chart
-                .chartReveal()
-                .frame(height: height)
-                .accessibilityLabel("Value history chart")
-                .accessibilityValue(summary)
-                .accessibilityChartDescriptor(ValueChartDescriptor(points: points, currencyCode: currencyCode))
-                .overlay(alignment: .topLeading) {
-                    if allowsExpand {
-                        Button("Expand Chart", systemImage: "arrow.up.left.and.arrow.down.right") { isExpanded = true }
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.glass)
-                            .controlSize(.small)
-                            .help("Expand Chart")
+            VStack(spacing: Spacing.s) {
+                chart
+                    .chartReveal()
+                    .frame(height: height)
+                    .accessibilityLabel("Value history chart")
+                    .accessibilityValue(summary)
+                    .accessibilityChartDescriptor(ValueChartDescriptor(points: points, currencyCode: currencyCode))
+                // The reference is named here, outside the plot, so it can never cross the line.
+                if reference != nil || allowsExpand {
+                    HStack(spacing: Spacing.s) {
+                        if let reference {
+                            Line().stroke(Theme.ink2, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                                .frame(width: 22, height: 1)
+                            Text("\(reference.label) \(money.string(from: Decimal(reference.value)))")
+                                .font(.system(size: 11.5).monospacedDigit()).foregroundStyle(Theme.ink2)
+                        }
+                        Spacer(minLength: 0)
+                        if allowsExpand {
+                            Button("Expand Chart", systemImage: "arrow.up.left.and.arrow.down.right") { isExpanded = true }
+                                .labelStyle(.iconOnly)
+                                .buttonStyle(.cabinetLink)
+                                .help("Expand Chart")
+                        }
                     }
                 }
+            }
                 .sheet(isPresented: $isExpanded) {
                     ChartFocusSheet(title: "Value history") {
                         ValueChart(points: points, currencyCode: currencyCode, reference: reference, height: 480)
@@ -68,23 +79,25 @@ struct ValueChart: View {
                     yStart: .value("Base", domain.lowerBound),
                     yEnd: .value("Value", point.value)
                 )
-                .foregroundStyle(Theme.accent.opacity(0.12))
-                .interpolationMethod(.monotone)
+                .foregroundStyle(Theme.accent.opacity(0.07))
+                .interpolationMethod(.linear)
 
+                // Straight between real valuations: a curve would invent values in between.
                 LineMark(x: .value("Date", point.date), y: .value("Value", point.value))
                     .foregroundStyle(Theme.accent)
-                    .interpolationMethod(.monotone)
+                    .interpolationMethod(.linear)
+
+                if points.count <= 24 {
+                    PointMark(x: .value("Date", point.date), y: .value("Value", point.value))
+                        .foregroundStyle(Theme.accent)
+                        .symbolSize(22)
+                }
             }
 
             if let reference {
                 RuleMark(y: .value(reference.label, reference.value))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                    .foregroundStyle(.secondary)
-                    .annotation(position: .top, alignment: .leading, spacing: 2) {
-                        Text("\(reference.label) \(money.string(from: Decimal(reference.value)))")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
+                    .foregroundStyle(Theme.ink2)
             }
 
             if let selected = selectedPoint {
@@ -120,7 +133,7 @@ struct ValueChart: View {
         guard let first = points.first, let last = points.last else { return "" }
         let from = first.date.formatted(date: .abbreviated, time: .omitted)
         let to = last.date.formatted(date: .abbreviated, time: .omitted)
-        return "From \(money.string(from: Decimal(first.value))) on \(from) to \(money.string(from: Decimal(last.value))) on \(to)."
+        return locf("From %@ on %@ to %@ on %@.", money.string(from: Decimal(first.value)), from, money.string(from: Decimal(last.value)), to)
     }
 }
 
@@ -148,7 +161,7 @@ struct ChartFocusSheet<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
             HStack {
-                Text(title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Text(title).font(.display(22)).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }
@@ -158,5 +171,11 @@ struct ChartFocusSheet<Content: View>: View {
         }
         .padding(Spacing.xl)
         .frame(minWidth: 760, minHeight: 600)
+    }
+}
+
+private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { $0.move(to: CGPoint(x: rect.minX, y: rect.midY)); $0.addLine(to: CGPoint(x: rect.maxX, y: rect.midY)) }
     }
 }

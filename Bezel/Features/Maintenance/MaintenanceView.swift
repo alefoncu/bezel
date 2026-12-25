@@ -30,7 +30,8 @@ struct MaintenanceRow: Identifiable, Hashable {
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
-/// What needs care, most urgent first, each with its button. Clicking a watch opens its page.
+/// The complete list of what is pending, laid out as an agenda: when, which watch, why, and what to do
+/// about it. Clicking a watch opens its page.
 struct MaintenanceView: View {
     @Bindable var router: AppRouter
     @Environment(\.modelContext) private var context
@@ -42,10 +43,12 @@ struct MaintenanceView: View {
     @State private var lastDone: (task: ServiceTask, next: ServiceTask?, message: String)?
     @State private var errorMessage: String?
 
+    private var owned: [Watch] { allWatches.filter { $0.ownershipStatus == .owned } }
+
     var body: some View {
         let agenda = MaintenanceOverview.agenda(for: allWatches)
         Group {
-            if !allWatches.contains(where: { $0.ownershipStatus == .owned }) {
+            if owned.isEmpty {
                 NoWatchesView(router: router)
             } else {
                 list(agenda)
@@ -61,18 +64,22 @@ struct MaintenanceView: View {
     }
 
     private func list(_ agenda: CareAgenda) -> some View {
-        ScrollView {
+        // The same figure as the sidebar badge and Today.
+        let pending = agenda.now.count + agenda.upcoming.count
+        let notes = notes(excluding: agenda.withoutHistory)
+        return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
-                ScreenHeader(title: loc("Care"), eyebrow: agenda.now.isEmpty ? loc("Nothing due now")
-                             : plural(agenda.now.count, "%lld thing to do now", "%lld things to do now"))
-                group(loc("Now"), color: Theme.soon, items: agenda.now)
-                group(loc("Next 90 Days"), color: .secondary, items: agenda.upcoming)
-                if agenda.now.isEmpty && agenda.upcoming.isEmpty {
-                    Label("Nothing due now", systemImage: "checkmark.circle")
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .cabinetCard()
+                ScreenHeader(title: loc("Care"), eyebrow: pending == 0 ? loc("Nothing due now")
+                             : plural(pending, "%lld thing to do", "%lld things to do")) {
+                    addMenu
                 }
+                chapter(loc("Now"), items: agenda.now)
+                chapter(loc("Next 90 Days"), items: agenda.upcoming)
+                if pending == 0 {
+                    Label("Nothing due now", systemImage: "checkmark.circle")
+                        .foregroundStyle(Theme.ink2)
+                }
+                notesChapter(notes)
                 if !DocumentGaps.gaps(in: allWatches).isEmpty {
                     MissingPapersStrip()
                 }
@@ -83,54 +90,150 @@ struct MaintenanceView: View {
                        title: plural(agenda.upToDate.count, "%lld watch up to date", "%lld watches up to date"),
                        offersLogging: false)
             }
-            .padding(Spacing.xl)
-            .frame(maxWidth: 900, alignment: .leading)
+            .padding(Theme.margin)
+            .frame(maxWidth: 1100, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
 
-    @ViewBuilder
-    private func group(_ title: String, color: Color, items: [CareItem]) -> some View {
-        if !items.isEmpty {
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Eyebrow(title, color: color).accessibilityAddTraits(.isHeader)
-                VStack(spacing: 0) {
-                    ForEach(items) { item in
-                        itemRow(item)
-                        if item.id != items.last?.id { Divider() }
-                    }
+    private var addMenu: some View {
+        Menu("Add") {
+            Menu("Add Reminder…") {
+                ForEach(owned, id: \.id) { watch in
+                    Button(watch.displayName) { router.activeSheet = .reminder(watch.id) }
                 }
-                .cabinetCard(padding: Spacing.l)
-                .padding(.vertical, 0)
+            }
+            Menu("Add Service Record…") {
+                ForEach(owned, id: \.id) { watch in
+                    Button(watch.displayName) { router.activeSheet = .serviceRecord(watch.id) }
+                }
+            }
+        }
+        .menuStyle(.button)
+        .buttonStyle(.cabinet)
+        .fixedSize()
+        .help("Add a reminder or a service record")
+    }
+
+    // MARK: Pending
+
+    @ViewBuilder
+    private func chapter(_ title: String, items: [CareItem]) -> some View {
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                ChapterHeading(title: title) { Text(items.count.formatted()) }
+                    .padding(.bottom, Spacing.xs)
+                ForEach(items) { item in
+                    itemRow(item)
+                    Hairline()
+                }
             }
         }
     }
 
     private func itemRow(_ item: CareItem) -> some View {
-        WatchTaskRow(watch: item.watch, reason: item.reason, reasonColor: item.isOverdue ? Theme.overdue : .secondary) {
+        let date: String
+        let reason: String
+        var reasonColor = item.isOverdue ? Theme.overdue : Theme.soon
+        if let due = item.dueDate {
+            date = Self.shortDate(due)
+        } else {
+            date = loc("Today")
+        }
+        switch item.kind {
+        case .task(let task) where !item.isOverdue:
+            // The date column already says when.
+            reason = task.title
+            reasonColor = Theme.ink
+        default:
+            reason = item.reason
+        }
+        return CareRow(watch: item.watch, date: date, dateColor: item.isOverdue ? Theme.overdue : Theme.ink2,
+                       reason: reason, reasonColor: reasonColor) {
             router.open(item.watch.id)
         } actions: {
-            HStack(spacing: Spacing.s) {
-                switch item.kind {
-                case .measurement, .timing:
-                    Button("Measure") { router.activeSheet = .timing(item.watch.id) }
-                        .buttonStyle(.cabinetPrimary)
-                case .task(let task):
-                    Button("Mark as Done") { markDone(task, watch: item.watch) }
-                        .buttonStyle(.cabinet)
-                        .help("Marks the reminder as done today")
-                    Button("Log Service") { router.activeSheet = .serviceRecord(item.watch.id) }
-                        .buttonStyle(.cabinet)
-                        .help("Records the work and completes the reminder")
-                }
+            switch item.kind {
+            case .measurement, .timing:
+                Button("Measure") { router.activeSheet = .timing(item.watch.id) }
+                    .buttonStyle(.cabinet)
+            case .task:
+                Button("Log Service") { router.activeSheet = .serviceRecord(item.watch.id) }
+                    .buttonStyle(.cabinet)
+                    .help("Records the work and completes the reminder")
             }
-            .controlSize(.large)
-        }
-        .contextMenu {
-            Button("Add Service Record…", systemImage: "wrench.and.screwdriver") { router.activeSheet = .serviceRecord(item.watch.id) }
-            Button("Add Reminder…", systemImage: "bell.badge") { router.activeSheet = .reminder(item.watch.id) }
+        } menu: {
+            if case .task(let task) = item.kind {
+                Button("Mark Done", systemImage: "checkmark.circle") { markDone(task, watch: item.watch) }
+                Hairline()
+            }
+            watchActions(item.watch)
         }
     }
+
+    @ViewBuilder
+    private func watchActions(_ watch: Watch) -> some View {
+        Button("Add Service Record…", systemImage: "wrench.and.screwdriver") { router.activeSheet = .serviceRecord(watch.id) }
+        Button("Add Reminder…", systemImage: "bell.badge") { router.activeSheet = .reminder(watch.id) }
+        Button("See Watch", systemImage: "arrow.right") { router.open(watch.id) }
+    }
+
+    private static func shortDate(_ date: Date) -> String {
+        Calendar.current.isDate(date, equalTo: .now, toGranularity: .year) || date > .now
+            ? date.formatted(.dateTime.day().month(.abbreviated))
+            : date.formatted(.dateTime.month(.abbreviated).year(.twoDigits))
+    }
+
+    // MARK: Value and wanted
+
+    /// The rest of what Today mentions, so nothing is only announced and never listed.
+    private func notes(excluding withoutHistory: [Watch]) -> [(item: AttentionItem, watch: Watch)] {
+        let listed = Set(withoutHistory.map(\.id))
+        let byID = Dictionary(allWatches.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return AttentionService.items(for: allWatches).compactMap { item in
+            switch item.kind {
+            case .staleValuation, .missingValuation, .dreamTarget: break
+            case .noServiceHistory: if listed.contains(item.watchID) { return nil }
+            case .timingInProgress, .serviceOverdue, .serviceDue, .timingChange: return nil
+            }
+            return byID[item.watchID].map { (item, $0) }
+        }
+    }
+
+    @ViewBuilder
+    private func notesChapter(_ notes: [(item: AttentionItem, watch: Watch)]) -> some View {
+        if !notes.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                ChapterHeading(title: loc("Value and Wanted")) { Text(notes.count.formatted()) }
+                    .padding(.bottom, Spacing.xs)
+                ForEach(notes, id: \.item.id) { note in
+                    CareRow(watch: note.watch, date: "", reason: note.item.reason) {
+                        router.open(note.watch.id)
+                    } actions: {
+                        switch note.item.kind {
+                        case .staleValuation, .missingValuation:
+                            Button("Add Value") { router.activeSheet = .recordValuation(note.watch.id) }
+                                .buttonStyle(.cabinet)
+                        case .noServiceHistory:
+                            Button("Log Service") { router.activeSheet = .serviceRecord(note.watch.id) }
+                                .buttonStyle(.cabinet)
+                        default:
+                            Button("See Watch") { router.open(note.watch.id) }
+                                .buttonStyle(.cabinet)
+                        }
+                    } menu: {
+                        if note.watch.ownershipStatus == .owned {
+                            watchActions(note.watch)
+                        } else {
+                            Button("See Watch", systemImage: "arrow.right") { router.open(note.watch.id) }
+                        }
+                    }
+                    Hairline()
+                }
+            }
+        }
+    }
+
+    // MARK: Nothing pending
 
     @ViewBuilder
     private func folded(_ watches: [Watch], isExpanded: Binding<Bool>, title: String, offersLogging: Bool) -> some View {
@@ -138,42 +241,51 @@ struct MaintenanceView: View {
             DisclosureGroup(isExpanded: isExpanded) {
                 VStack(spacing: 0) {
                     ForEach(watches, id: \.id) { watch in
-                        WatchTaskRow(watch: watch, reason: watch.reference) {
+                        CareRow(watch: watch, date: "", reason: watch.reference) {
                             router.open(watch.id)
                         } actions: {
                             if offersLogging {
                                 Button("Log Service") { router.activeSheet = .serviceRecord(watch.id) }
                                     .buttonStyle(.cabinet)
                             }
+                        } menu: {
+                            watchActions(watch)
                         }
+                        Hairline()
                     }
                 }
                 .padding(.top, Spacing.s)
             } label: {
-                Text(title).font(.system(size: 13.5, weight: .semibold))
+                Text(title).font(.system(size: 13, weight: .semibold))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .cabinetCard(padding: Spacing.l)
+            .cabinetCard()
         }
     }
+
+    // MARK: Undo
 
     @ViewBuilder
     private var undoBar: some View {
         if let done = lastDone {
-            HStack(spacing: Spacing.m) {
-                Label(done.message, systemImage: "checkmark.circle.fill").lineLimit(2)
-                Spacer(minLength: Spacing.m)
-                Button("Undo") { undo() }
-                Button("Close", systemImage: "xmark") { lastDone = nil }
-                    .labelStyle(.iconOnly).buttonStyle(.borderless)
+            VStack(spacing: 0) {
+                Hairline()
+                HStack(spacing: Spacing.m) {
+                    Label(done.message, systemImage: "checkmark.circle.fill").lineLimit(2)
+                    Spacer(minLength: Spacing.m)
+                    Button("Undo") { undo() }.buttonStyle(.cabinet)
+                    Button("Close", systemImage: "xmark") { lastDone = nil }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless)
+                }
+                .padding(.horizontal, Theme.margin)
+                .padding(.vertical, Spacing.m)
             }
-            .padding(Spacing.m)
-            .background(.bar)
+            .background(Theme.surface)
         }
     }
 
     private func markDone(_ task: ServiceTask, watch: Watch) {
-        let message = locf("%@ · %@ marked as done.", watch.displayName, task.title)
+        let message = locf("%@ · %@ done.", watch.displayName, task.title)
         Task {
             do {
                 let next = try await ReminderService.complete(task, in: context, scheduler: services.notifications)
@@ -195,5 +307,74 @@ struct MaintenanceView: View {
                 errorMessage = error.localizedDescription
             }
         }
+    }
+}
+
+/// One line of the agenda: date in a fixed column, watch, reason, and the actions at the right.
+private struct CareRow<Actions: View, MenuItems: View>: View {
+    let watch: Watch
+    let date: String
+    var dateColor: Color = Theme.ink2
+    let reason: String
+    var reasonColor: Color = Theme.ink2
+    let open: () -> Void
+    @ViewBuilder var actions: Actions
+    @ViewBuilder var menu: MenuItems
+
+    var body: some View {
+        HStack(spacing: Spacing.m) {
+            Button(action: open) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Spacing.m) {
+                        lead
+                        name.frame(width: 230, alignment: .leading)
+                        reasonText.frame(minWidth: 180, idealWidth: 180, maxWidth: .infinity, alignment: .leading)
+                    }
+                    HStack(spacing: Spacing.m) {
+                        lead
+                        VStack(alignment: .leading, spacing: 3) {
+                            name
+                            reasonText
+                        }
+                        .frame(minWidth: 150, idealWidth: 150, maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            actions.fixedSize()
+            Menu {
+                menu
+            } label: {
+                Image(systemName: "ellipsis").frame(width: 20, height: 20).contentShape(.rect)
+            }
+            .menuStyle(.button)
+            .buttonStyle(.borderless)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .accessibilityLabel("More Actions")
+        }
+        .padding(.vertical, Spacing.s)
+        .contextMenu { menu }
+    }
+
+    private var lead: some View {
+        HStack(spacing: Spacing.m) {
+            Text(date)
+                .font(.system(size: 13).monospacedDigit())
+                .foregroundStyle(dateColor)
+                .lineLimit(1)
+                .frame(width: 56, alignment: .leading)
+            WatchThumbnail(watch: watch, size: 40)
+        }
+    }
+
+    private var name: some View {
+        Text(watch.displayName).font(.display(15)).lineLimit(2)
+    }
+
+    private var reasonText: some View {
+        Text(reason).font(.system(size: 13)).foregroundStyle(reasonColor).lineLimit(2).help(reason)
     }
 }

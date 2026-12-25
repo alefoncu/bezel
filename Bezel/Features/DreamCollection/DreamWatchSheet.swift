@@ -38,8 +38,8 @@ struct DreamWatchSheet: View {
                     Picker("Currency", selection: $draft.currency) {
                         ForEach(currencyCodes, id: \.self) { Text("\($0) — \(CurrencyPreference.name(for: $0))").tag($0) }
                     }
-                    TextField("Estimated Market Value", value: $draft.estimatedValue, format: .number)
-                    TextField("Target Price", value: $draft.targetPrice, format: .number)
+                    AmountField(loc("Estimated Market Value"), value: $draft.estimatedValue, currency: draft.currency)
+                    AmountField(loc("Target Price"), value: $draft.targetPrice, currency: draft.currency)
                 } header: {
                     Text("Value and Target")
                 } footer: {

@@ -13,12 +13,23 @@ struct RecordValuationSheet: View {
     @State private var errorMessage: String?
 
     private var isValid: Bool { (value ?? 0) > 0 }
+    private var money: MoneyFormatter { MoneyFormatter(currencyCode: watch.valuationCurrency) }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Estimated Market Value (\(watch.valuationCurrency))", value: $value, format: .number)
+                    if let current = watch.currentEstimatedValue {
+                        LabeledContent("Current Estimate") {
+                            Text(money.string(from: current)).monospacedDigit().sensitive()
+                        }
+                    }
+                    AmountField(loc("Estimated Market Value"), value: $value, currency: watch.valuationCurrency)
+                    if let current = watch.currentEstimatedValue, let value, value > 0, value != current {
+                        LabeledContent("Difference") {
+                            Text(money.signedString(from: value - current)).monospacedDigit().sensitive()
+                        }
+                    }
                     DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
                     TextField("Note", text: $note, prompt: Text("Optional, e.g. where the estimate came from"))
                 } footer: {
@@ -42,7 +53,7 @@ struct RecordValuationSheet: View {
                 Text(errorMessage ?? "")
             }
         }
-        .frame(minWidth: 440, idealWidth: 460, minHeight: 280)
+        .frame(minWidth: 440, idealWidth: 460, minHeight: 340)
     }
 
     private func save() {

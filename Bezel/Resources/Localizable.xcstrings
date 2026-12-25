@@ -2096,7 +2096,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Colección deseada"
+            "value": "Deseados"
           }
         }
       }
@@ -10667,6 +10667,968 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marcar como vendido"
+          }
+        }
+      }
+    },
+    "%@ · %@ done.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@: hecho."
+          }
+        }
+      }
+    },
+    "%lld excluded as outlier": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld excluida por atípica"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld excluidas por atípicas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld excluded as outliers": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld excluida por atípica"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld excluidas por atípicas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add a reminder or a service record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir un recordatorio o un registro de servicio"
+          }
+        }
+      }
+    },
+    "Amount": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe"
+          }
+        }
+      }
+    },
+    "Back to Care": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a Cuidado"
+          }
+        }
+      }
+    },
+    "Come back in a few hours, ideally tomorrow, and take another reading without setting the watch.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve dentro de unas horas, mejor mañana, y toma otra lectura sin ponerlo en hora."
+          }
+        }
+      }
+    },
+    "For the first reading it only needs to be roughly right, within 30 seconds. Take the next one hours or days later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para la primera lectura basta con que esté aproximadamente en hora (30 segundos de margen). Toma la siguiente horas o días después."
+          }
+        }
+      }
+    },
+    "Human timing is accurate to about a quarter of a second. This isn't a substitute for a watchmaker's equipment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La medición a mano tiene una precisión de un cuarto de segundo aproximadamente. No sustituye al equipo de un relojero."
+          }
+        }
+      }
+    },
+    "Open a session to see its readings and delete a wrong one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre una sesión para ver sus lecturas y borrar una equivocada."
+          }
+        }
+      }
+    },
+    "Parts: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piezas: %@"
+          }
+        }
+      }
+    },
+    "Rate is how many seconds your watch gains or loses each day. Take two readings, hours or days apart, to find it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha es cuántos segundos adelanta o atrasa tu reloj al día. Para saberla, toma dos lecturas separadas por horas o días."
+          }
+        }
+      }
+    },
+    "Seconds your watch gains (+) or loses (−) each day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundos que tu reloj adelanta (+) o atrasa (−) al día."
+          }
+        }
+      }
+    },
+    "See Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver reloj"
+          }
+        }
+      }
+    },
+    "Show Session": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver sesión"
+          }
+        }
+      }
+    },
+    "The rate is how many seconds your watch gains or loses each day. Don't set the watch between readings: leave the crown alone until the next one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La marcha es cuántos segundos adelanta o atrasa tu reloj al día. No lo pongas en hora entre lecturas: no toques la corona hasta la siguiente."
+          }
+        }
+      }
+    },
+    "Value and Wanted": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor y deseados"
+          }
+        }
+      }
+    },
+    "Wait until the second hand of your watch reaches 12.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que el segundero de tu reloj llegue a las 12."
+          }
+        }
+      }
+    },
+    "%@ since added": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ desde que lo añadiste"
+          }
+        }
+      }
+    },
+    "%@ to go": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan %@"
+          }
+        }
+      }
+    },
+    "%lld result": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld results": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld session": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sesión"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sesiones"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sessions": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sesión"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sesiones"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Adds one made-up watch you can delete at any time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un reloj inventado que puedes borrar cuando quieras"
+          }
+        }
+      }
+    },
+    "At your price": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tu precio"
+          }
+        }
+      }
+    },
+    "Black": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negra"
+          }
+        }
+      }
+    },
+    "Current Estimate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimación actual"
+          }
+        }
+      }
+    },
+    "Difference": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diferencia"
+          }
+        }
+      }
+    },
+    "From %@ on %@ to %@ on %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ el %@ a %@ el %@."
+          }
+        }
+      }
+    },
+    "Go to Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir a Hoy"
+          }
+        }
+      }
+    },
+    "Import a List or Restore a Backup…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar una lista o restaurar una copia…"
+          }
+        }
+      }
+    },
+    "Keep your watches, their papers and their value. Everything stays on this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tus relojes, sus papeles y su valor. Todo se queda en este Mac."
+          }
+        }
+      }
+    },
+    "Latest rate %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última marcha: %@."
+          }
+        }
+      }
+    },
+    "Leather strap": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correa de piel"
+          }
+        }
+      }
+    },
+    "Move through search results and open one": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorrer los resultados de búsqueda y abrir uno"
+          }
+        }
+      }
+    },
+    "No Watches in Your Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes relojes en la colección"
+          }
+        }
+      }
+    },
+    "No documents of type “%@”": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay documentos de tipo «%@»"
+          }
+        }
+      }
+    },
+    "No price history yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay historial de precios"
+          }
+        }
+      }
+    },
+    "No wear logged in this period. Mark what you're wearing on Today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay usos en este periodo. Marca en Hoy el reloj que llevas."
+          }
+        }
+      }
+    },
+    "Not worn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin uso"
+          }
+        }
+      }
+    },
+    "One watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un reloj"
+          }
+        }
+      }
+    },
+    "Several": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varios"
+          }
+        }
+      }
+    },
+    "Only differences": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo diferencias"
+          }
+        }
+      }
+    },
+    "Past year · dashed line: your target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último año · línea discontinua: tu objetivo"
+          }
+        }
+      }
+    },
+    "Price and Value": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio y valor"
+          }
+        }
+      }
+    },
+    "Purchase Details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles de la compra"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsqueda"
+          }
+        }
+      }
+    },
+    "Seconds per day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundos por día"
+          }
+        }
+      }
+    },
+    "See Sold & Archived": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver vendidos y archivados"
+          }
+        }
+      }
+    },
+    "Serial Number, Insurance and Notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de serie, seguro y notas"
+          }
+        }
+      }
+    },
+    "Show All Types": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todos los tipos"
+          }
+        }
+      }
+    },
+    "Stainless steel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acero inoxidable"
+          }
+        }
+      }
+    },
+    "Today %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy %@"
+          }
+        }
+      }
+    },
+    "Wear distribution": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparto de uso"
+          }
+        }
+      }
+    },
+    "%lld note about values and wanted watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aviso sobre valores y deseados"
+          }
+        }
+      }
+    },
+    "%lld notes about values and wanted watches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld avisos sobre valores y deseados"
+          }
+        }
+      }
+    },
+    "Also Wearing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llevo además"
+          }
+        }
+      }
+    },
+    "Change Watch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar de reloj"
+          }
+        }
+      }
+    },
+    "Check Accuracy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medir precisión"
+          }
+        }
+      }
+    },
+    "Choose Watch…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir reloj…"
+          }
+        }
+      }
+    },
+    "It moves to Sold & Archived with its history. You can restore it at any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasa a Vendidos y archivados con su historial. Puedes recuperarlo cuando quieras."
+          }
+        }
+      }
+    },
+    "Mark as Sold…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar como vendido…"
+          }
+        }
+      }
+    },
+    "Mark this watch as sold?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Marcar este reloj como vendido?"
+          }
+        }
+      }
+    },
+    "Nothing Sold or Archived": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay vendidos ni archivados"
+          }
+        }
+      }
+    },
+    "Past year · See Insights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último año · Ver estadísticas"
+          }
+        }
+      }
+    },
+    "Price Against Your Target": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio frente a tu objetivo"
+          }
+        }
+      }
+    },
+    "See All": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todo"
+          }
+        }
+      }
+    },
+    "Sold & Archived": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendidos y archivados"
+          }
+        }
+      }
+    },
+    "Sort By": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar por"
+          }
+        }
+      }
+    },
+    "Switch between gallery (⌥⌘1) and list (⌥⌘2)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar entre galería (⌥⌘1) y lista (⌥⌘2)"
+          }
+        }
+      }
+    },
+    "Oystersteel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acero Oystersteel"
+          }
+        }
+      }
+    },
+    "Oystersteel and white gold": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acero Oystersteel y oro blanco"
+          }
+        }
+      }
+    },
+    "Titanium": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titanio"
+          }
+        }
+      }
+    },
+    "Green sunray": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verde satinado"
+          }
+        }
+      }
+    },
+    "Blue fluted": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azul estriado"
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azul"
+          }
+        }
+      }
+    },
+    "Grey": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gris"
+          }
+        }
+      }
+    },
+    "Oyster": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyster"
+          }
+        }
+      }
+    },
+    "Jubilee": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jubilee"
+          }
+        }
+      }
+    },
+    "Steel bracelet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brazalete de acero"
+          }
+        }
+      }
+    },
+    "Integrated steel bracelet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brazalete de acero integrado"
+          }
+        }
+      }
+    },
+    "Rubber strap": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correa de caucho"
+          }
+        }
+      }
+    },
+    "Sample Retailer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienda de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample City": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciudad de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample Service Centre": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio técnico de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample Watchmaker": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relojero de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample note: bought as a gift to myself.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota de ejemplo: me lo regalé a mí mismo."
+          }
+        }
+      }
+    },
+    "Go to a section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir a una sección"
           }
         }
       }

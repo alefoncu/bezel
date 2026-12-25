@@ -56,7 +56,7 @@ struct ReminderSheet: View {
                     }
                 }
                 Section("Notes") {
-                    TextField("Notes", text: $notes, axis: .vertical).lineLimit(1...5).labelsHidden()
+                    TextField("Notes", text: $notes, prompt: Text("Optional"), axis: .vertical).lineLimit(1...5).labelsHidden()
                 }
             }
             .formStyle(.grouped)

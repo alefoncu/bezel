@@ -22,8 +22,6 @@ struct DreamCollectionView: View {
     @Query private var allWatches: [Watch]
     @AppStorage(SettingsKey.dreamSort) private var sort: DreamSort = .distanceToTarget
 
-    private let columns = [GridItem(.adaptive(minimum: 250, maximum: 340), spacing: Spacing.l, alignment: .top)]
-
     private var dreams: [Watch] {
         let all = allWatches.filter { $0.ownershipStatus == .dream }
         switch sort {
@@ -42,35 +40,38 @@ struct DreamCollectionView: View {
                 } description: {
                     Text("Build the collection you want next. Track what each watch is worth and the price you're waiting for.")
                 } actions: {
-                    Button("Add Dream Watch") { router.perform(.addDreamWatch) }.buttonStyle(.borderedProminent)
+                    Button("Add Dream Watch") { router.perform(.addDreamWatch) }.buttonStyle(.cabinetPrimary)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: Spacing.l + 2) {
-                    ScreenHeader(title: loc("Wanted"), eyebrow: plural(dreams.count, "%lld watch", "%lld watches")) {
-                        CollectionScopePicker(router: router).fixedSize()
-                    }
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.l) {
-                        ForEach(dreams, id: \.id) { watch in
-                            DreamCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
-                                .onTapGesture { router.open(watch.id) }
-                                .accessibilityAddTraits(.isButton)
-                                .accessibilityAction { router.open(watch.id) }
-                                .contextMenu {
-                                    DreamContextMenu(ids: router.selectedWatchIDs.contains(watch.id) ? router.selectedWatchIDs : [watch.id], router: router)
-                                }
+                    VStack(alignment: .leading, spacing: Spacing.xl) {
+                        ScreenHeader(title: loc("Wanted"), eyebrow: plural(dreams.count, "%lld watch", "%lld watches"))
+                        LazyVStack(spacing: 0) {
+                            ForEach(dreams, id: \.id) { watch in
+                                Hairline()
+                                DreamCard(watch: watch, isSelected: router.selectedWatchIDs.contains(watch.id))
+                                    .onTapGesture { router.open(watch.id) }
+                                    .accessibilityAddTraits(.isButton)
+                                    .accessibilityAction { router.open(watch.id) }
+                                    .contextMenu {
+                                        DreamContextMenu(ids: router.selectedWatchIDs.contains(watch.id) ? router.selectedWatchIDs : [watch.id], router: router)
+                                    }
+                            }
+                            Hairline()
+                        }
+                        .focusable()
+                        .focusEffectDisabled()
+                        .onMoveCommand { move($0, in: dreams) }
+                        .onKeyPress(.return) {
+                            guard let id = router.selectedWatchID else { return .ignored }
+                            router.open(id)
+                            return .handled
                         }
                     }
-                    .focusable()
-                    .focusEffectDisabled()
-                    .onMoveCommand { move($0, in: dreams) }
-                    .onKeyPress(.return) {
-                        guard let id = router.selectedWatchID else { return .ignored }
-                        router.open(id)
-                        return .handled
-                    }
-                    }
-                    .padding(Spacing.xl)
+                    .padding(Theme.margin)
+                    .frame(maxWidth: 1100, alignment: .leading)
+                    .frame(maxWidth: .infinity)
                 }
             }
         }
@@ -112,7 +113,7 @@ struct DreamContextMenu: View {
                 if let id = ids.first { router.open(id) }
             }
             .disabled(ids.count != 1)
-            Divider()
+            Hairline()
             Button("Record Valuation…", systemImage: "chart.line.uptrend.xyaxis") {
                 if let id = ids.first { router.activeSheet = .recordValuation(id) }
             }
@@ -125,7 +126,7 @@ struct DreamContextMenu: View {
                 router.pendingAcquisition = ids.first
             }
             .disabled(ids.count != 1)
-            Divider()
+            Hairline()
             Button("Delete…", systemImage: "trash", role: .destructive) { router.requestDelete(ids) }
         }
     }

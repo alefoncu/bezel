@@ -10,7 +10,7 @@ struct BezelApp: App {
 
     var body: some Scene {
         // Main collection window.
-        WindowGroup {
+        WindowGroup(id: WindowID.main) {
             content { RootView() }
         }
         .defaultSize(width: 1200, height: 760)

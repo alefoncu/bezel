@@ -23,7 +23,7 @@ struct WatchOverviewTab: View {
             if watch.ownershipStatus != .dream { WatchWearSection(watch: watch) }
 
             VStack(alignment: .leading, spacing: Spacing.s) {
-                Text("Recent Activity").font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Recent Activity").font(.system(size: 13, weight: .semibold)).accessibilityAddTraits(.isHeader)
                 if recentEvents.isEmpty {
                     Text("Nothing recorded yet. Valuations, timing, service and documents will appear here.")
                         .foregroundStyle(.secondary)
@@ -31,14 +31,14 @@ struct WatchOverviewTab: View {
                     VStack(spacing: 0) {
                         ForEach(recentEvents) { event in
                             EventRow(event: event)
-                            if event.id != recentEvents.last?.id { Divider() }
+                            if event.id != recentEvents.last?.id { Hairline() }
                         }
                     }
                 }
             }
 
             VStack(alignment: .leading, spacing: Spacing.s) {
-                Text("Notes").font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Notes").font(.system(size: 13, weight: .semibold)).accessibilityAddTraits(.isHeader)
                 if !watch.notes.isEmpty {
                     Text(watch.notes).textSelection(.enabled)
                 }
